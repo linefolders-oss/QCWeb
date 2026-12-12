@@ -1,0 +1,32 @@
+---
+import { getCourses } from '../../lib/learning/catalog';
+
+const courses = getCourses();
+---
+
+<section class="qm-home__section" id="courses" aria-labelledby="qm-courses-heading">
+	<h2 id="qm-courses-heading">Explore Courses</h2>
+	<p class="qm-home__lead">
+		<strong>Basic Mathematics</strong> is a recommended foundation, not a mandatory gate. Jump into
+		Quantum Mechanics when you are ready and use supplementary pages for extra context.
+	</p>
+	<div class="qm-course-grid">
+		{
+			courses.map((course) => (
+				<article class="qm-course-card">
+					<h3>{course.title}</h3>
+					<p class="qm-course-card__meta">
+						<span>{course.lessonCount} lessons</span>
+					</p>
+					<p>{course.description}</p>
+					<p class="qm-course-card__prereq">
+						<strong>Prerequisites:</strong> {course.prerequisites}
+					</p>
+					<a class="qm-home__button qm-home__button--secondary" href={course.href}>
+						Open course
+					</a>
+				</article>
+			))
+		}
+	</div>
+</section>

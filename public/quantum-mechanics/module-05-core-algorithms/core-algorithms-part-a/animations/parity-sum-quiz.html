@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parity sum S(a) — check your understanding</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, sans-serif;
+    background: #f3f5f9;
+    color: #202938;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 24px 16px 32px;
+    line-height: 1.6;
+  }
+  h1 { color: #193b68; margin: 0 0 8px; font-size: 1.35rem; }
+  .intro { color: #667085; margin: 0 0 20px; }
+  .lesson {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.06);
+  }
+  .question { border-top: 1px solid #ddd; padding: 16px 0; }
+  .question:first-of-type { border-top: none; }
+  h3 { font-size: 1.05rem; margin: 0 0 10px; }
+  .option {
+    display: block;
+    padding: 9px;
+    margin: 7px 0;
+    background: #f4f6fa;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .option:hover { background: #e6edfa; }
+  button {
+    background: #245bb5;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 8px 5px 8px 0;
+  }
+  .feedback { display: none; padding: 12px; margin-top: 9px; border-radius: 7px; }
+  .correct { background: #e0f5e8; color: #176b39; }
+  .incorrect { background: #fde8e8; color: #a12828; }
+  .score { font-size: 20px; font-weight: bold; margin-top: 18px; }
+</style>
+</head>
+<body>
+<h1>Check your understanding</h1>
+<p class="intro">Parity sum identity S(a) — §12</p>
+<div id="quiz" class="lesson"></div>
+<script>
+const questions = [
+  {
+    q: "For n = 3 and a = 000, what is S(a)?",
+    options: ["0", "3", "8", "6"],
+    answer: 2,
+    explanation: "There are 2³ = 8 possible inputs. The mask is all zeros, so every term is +1."
+  },
+  {
+    q: "For n = 3 and a = 101, what is S(a)?",
+    options: ["8", "4", "0", "−8"],
+    answer: 2,
+    explanation: "The mask is non-zero. Flip a bit where a has 1; each pair of inputs gives opposite signs that cancel."
+  },
+  {
+    q: "Why does a non-zero mask always produce S(a) = 0?",
+    options: [
+      "There are no possible inputs",
+      "Every term is negative",
+      "Every +1 term pairs with an opposite −1 term",
+      "The dot product is always zero"
+    ],
+    answer: 2,
+    explanation: "Flipping x at a position where a has 1 toggles a·x and reverses the sign."
+  }
+];
+const root = document.getElementById("quiz");
+const form = document.createElement("div");
+const feedbacks = [];
+questions.forEach((q, qi) => {
+  const div = document.createElement("div");
+  div.className = "question";
+  const title = document.createElement("h3");
+  title.textContent = `${qi + 1}. ${q.q}`;
+  div.appendChild(title);
+  q.options.forEach((option, oi) => {
+    const label = document.createElement("label");
+    label.className = "option";
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = `q${qi}`;
+    radio.value = oi;
+    label.appendChild(radio);
+    label.append(" " + option);
+    div.appendChild(label);
+  });
+  const feedback = document.createElement("div");
+  feedback.className = "feedback";
+  div.appendChild(feedback);
+  feedbacks.push(feedback);
+  form.appendChild(div);
+});
+const result = document.createElement("div");
+result.className = "score";
+const submit = document.createElement("button");
+submit.textContent = "Check answers";
+const retry = document.createElement("button");
+retry.textContent = "Try again";
+retry.style.display = "none";
+submit.onclick = () => {
+  let score = 0;
+  questions.forEach((q, qi) => {
+    const selected = form.querySelector(`input[name="q${qi}"]:checked`);
+    const feedback = feedbacks[qi];
+    if (!selected) {
+      feedback.className = "feedback incorrect";
+      feedback.textContent = "Please answer this question.";
+      feedback.style.display = "block";
+      return;
+    }
+    const correct = Number(selected.value) === q.answer;
+    if (correct) score++;
+    feedback.className = "feedback " + (correct ? "correct" : "incorrect");
+    feedback.textContent =
+      (correct ? "Correct! " : "Incorrect. Correct answer: " + q.options[q.answer] + ". ") + q.explanation;
+    feedback.style.display = "block";
+  });
+  result.textContent = `Your score: ${score} / ${questions.length}`;
+  submit.style.display = "none";
+  retry.style.display = "inline-block";
+  form.querySelectorAll("input").forEach((i) => { i.disabled = true; });
+};
+retry.onclick = () => {
+  form.querySelectorAll("input").forEach((i) => { i.checked = false; i.disabled = false; });
+  feedbacks.forEach((f) => { f.style.display = "none"; });
+  result.textContent = "";
+  submit.style.display = "inline-block";
+  retry.style.display = "none";
+};
+root.appendChild(form);
+root.appendChild(submit);
+root.appendChild(retry);
+root.appendChild(result);
+</script>
+<script src="/embed/qm-embed-child.js" defer></script>
+</body>
+</html>

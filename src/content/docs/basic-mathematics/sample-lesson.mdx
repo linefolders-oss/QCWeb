@@ -1,0 +1,53 @@
+---
+title: Sample lesson — complex amplitudes
+description: Demonstrates Markdown, KaTeX equations, and an embedded interactive component.
+sidebar:
+  order: 1
+---
+
+import InteractivePhaseDemo from '../../../components/InteractivePhaseDemo.astro';
+
+This sample lesson shows how future content from **Basic Mathematics** will look on the platform.
+
+## Reading and notation
+
+A single-qubit state is often written as a linear combination of basis kets:
+
+$$
+|\psi\rangle = \alpha\,|0\rangle + \beta\,|1\rangle,
+\quad \text{with } |\alpha|^2 + |\beta|^2 = 1.
+$$
+
+Inline math works in a sentence: the phase factor $e^{i\phi}$ rotates an amplitude on the complex plane without changing its probability $|\alpha|^2$.
+
+## Derivation sketch
+
+If $\alpha = \cos\frac{\theta}{2}$ and $\beta = e^{i\phi}\sin\frac{\theta}{2}$, then
+
+$$
+|\psi\rangle = \cos\frac{\theta}{2}\,|0\rangle + e^{i\phi}\sin\frac{\theta}{2}\,|1\rangle
+$$
+
+parametrises the Bloch sphere (up to global phase). Expanding $e^{i\phi} = \cos\phi + i\sin\phi$ connects the geometry to measurable relative phase.
+
+<div class="learning-callout">
+
+**Study tip:** Read the equation, then move the interactive dial below to match a chosen $\phi$.
+
+</div>
+
+## Interactive section
+
+<div class="learning-interactive">
+
+### Try it — phase on the unit circle
+
+<InteractivePhaseDemo />
+
+</div>
+
+## What comes next
+
+When migration begins, linear algebra and summation topics will appear under **Basic Mathematics**,
+each with diagrams and optional HTML interactives served from `public/` or Astro components — without
+duplicating the full animation library until each lesson is curated.

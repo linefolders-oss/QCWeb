@@ -1,0 +1,16 @@
+---
+import AuthLayout from '../../components/auth/AuthLayout.astro';
+
+const message =
+	Astro.url.searchParams.get('message') ??
+	'This confirmation link is invalid or has expired.';
+---
+
+<AuthLayout title="Email verification">
+	<p class="qm-auth-message qm-auth-message--error">{message}</p>
+	<p>
+		Request a new link from the
+		<a href="/auth/check-email/">verification help</a> page, or
+		<a href="/login/">log in</a> if you already confirmed your email.
+	</p>
+</AuthLayout>

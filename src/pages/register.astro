@@ -1,0 +1,77 @@
+---
+import AuthLayout from '../components/auth/AuthLayout.astro';
+
+const params = Astro.url.searchParams;
+const error = params.get('error');
+const fieldErrors: Record<string, string> = {};
+for (const key of ['displayName', 'email', 'password', 'confirmPassword']) {
+	const v = params.get(key);
+	if (v) fieldErrors[key] = v;
+}
+---
+
+<AuthLayout title="Create your account">
+	{error && error !== 'validation' && (
+		<p class="qm-auth-message qm-auth-message--error">{error}</p>
+	)}
+
+	<form action="/api/auth/register/" method="post" class="qm-auth-form" id="register-form">
+		<label>
+			<span>Display name</span>
+			<input
+				type="text"
+				name="displayName"
+				required
+				maxlength="120"
+				autocomplete="name"
+				aria-invalid={fieldErrors.displayName ? 'true' : undefined}
+			/>
+			{fieldErrors.displayName && <span class="qm-auth-field-error">{fieldErrors.displayName}</span>}
+		</label>
+		<label>
+			<span>Email</span>
+			<input type="email" name="email" required autocomplete="email" />
+			{fieldErrors.email && <span class="qm-auth-field-error">{fieldErrors.email}</span>}
+		</label>
+		<label>
+			<span>Password</span>
+			<input
+				type="password"
+				name="password"
+				required
+				minlength="8"
+				autocomplete="new-password"
+			/>
+			{fieldErrors.password && <span class="qm-auth-field-error">{fieldErrors.password}</span>}
+		</label>
+		<label>
+			<span>Confirm password</span>
+			<input
+				type="password"
+				name="confirmPassword"
+				required
+				minlength="8"
+				autocomplete="new-password"
+			/>
+			{fieldErrors.confirmPassword && (
+				<span class="qm-auth-field-error">{fieldErrors.confirmPassword}</span>
+			)}
+		</label>
+		<button type="submit" class="qm-auth-button" data-submit>Register</button>
+	</form>
+
+	<p class="qm-auth-footer-link">
+		Already have an account? <a href="/login/">Log in</a>
+	</p>
+</AuthLayout>
+
+<script>
+	const form = document.getElementById('register-form');
+	form?.addEventListener('submit', () => {
+		const btn = form.querySelector('[data-submit]');
+		if (btn instanceof HTMLButtonElement) {
+			btn.disabled = true;
+			btn.textContent = 'Creating account…';
+		}
+	});
+</script>

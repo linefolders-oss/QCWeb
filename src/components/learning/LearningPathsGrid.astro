@@ -1,0 +1,28 @@
+---
+import { LEARNING_PATHS } from '../../lib/learning/catalog';
+---
+
+<section class="qm-home__section" id="learning-paths" aria-labelledby="qm-paths-heading">
+	<h2 id="qm-paths-heading">Explore Learning Paths</h2>
+	<p class="qm-home__lead">
+		Choose a direction that matches your background. You do not need to finish Basic Mathematics before
+		opening quantum modules — use the paths as guides, not rigid prerequisites.
+	</p>
+	<div class="qm-path-grid">
+		{
+			LEARNING_PATHS.map((path) => (
+				<article class="qm-path-card">
+					<h3>{path.title}</h3>
+					<p>{path.description}</p>
+					<ul>
+						{path.links.map((link) => (
+							<li>
+								<a href={link.href}>{link.label}</a>
+							</li>
+						))}
+					</ul>
+				</article>
+			))
+		}
+	</div>
+</section>

@@ -1,0 +1,32 @@
+---
+export const prerender = false;
+
+import { createSupabaseFromAstro } from '../../lib/supabase/server';
+
+const code = Astro.url.searchParams.get('code');
+const linkType = Astro.url.searchParams.get('type');
+const errorDescription = Astro.url.searchParams.get('error_description');
+
+if (errorDescription) {
+	return Astro.redirect(`/auth/verify-error/?message=${encodeURIComponent(errorDescription)}`);
+}
+
+if (!code) {
+	return Astro.redirect('/auth/verify-error/?message=Missing+verification+code.');
+}
+
+const supabase = createSupabaseFromAstro(Astro);
+const { error } = await supabase.auth.exchangeCodeForSession(code);
+
+if (error) {
+	return Astro.redirect(
+		`/auth/verify-error/?message=${encodeURIComponent(error.message)}`,
+	);
+}
+
+if (linkType === 'recovery') {
+	return Astro.redirect('/auth/reset-password/?ready=1');
+}
+
+return Astro.redirect('/account/?verified=1');
+---

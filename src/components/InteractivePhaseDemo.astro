@@ -1,0 +1,109 @@
+---
+/** Small inline interactive demo — no external JS files. */
+---
+<section class="phase-demo" aria-label="Interactive phase dial">
+	<p class="phase-demo__lead">
+		Drag the slider to rotate a unit complex amplitude <em>e<sup>iφ</sup></em> on the complex
+		plane.
+	</p>
+	<label class="phase-demo__label" for="qm-phase-slider">
+		Phase φ (radians): <output id="qm-phase-out" for="qm-phase-slider">0.00</output>
+	</label>
+	<input
+		id="qm-phase-slider"
+		class="phase-demo__slider"
+		type="range"
+		min="0"
+		max="6.283"
+		step="0.01"
+		value="0"
+	/>
+	<svg
+		class="phase-demo__plot"
+		viewBox="0 0 320 280"
+		role="img"
+		aria-label="Complex plane with rotating unit phasor"
+	>
+		<defs>
+			<marker id="qm-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+				<path d="M0,0 L6,3 L0,6 Z" fill="var(--sl-color-accent)" />
+			</marker>
+		</defs>
+		<circle cx="160" cy="140" r="90" fill="none" stroke="var(--sl-color-gray-5)" stroke-width="2" />
+		<line x1="70" y1="140" x2="250" y2="140" stroke="var(--sl-color-gray-5)" stroke-width="1" />
+		<line x1="160" y1="50" x2="160" y2="230" stroke="var(--sl-color-gray-5)" stroke-width="1" />
+		<line
+			id="qm-phasor"
+			x1="160"
+			y1="140"
+			x2="250"
+			y2="140"
+			stroke="var(--sl-color-accent)"
+			stroke-width="4"
+			marker-end="url(#qm-arrow)"
+		/>
+		<circle id="qm-tip" cx="250" cy="140" r="6" fill="var(--sl-color-accent)" />
+	</svg>
+	<p class="phase-demo__caption" id="qm-phase-caption">
+		φ = 0 — amplitude points along the positive real axis.
+	</p>
+</section>
+
+<script>
+	const slider = document.getElementById('qm-phase-slider');
+	const out = document.getElementById('qm-phase-out');
+	const phasor = document.getElementById('qm-phasor');
+	const tip = document.getElementById('qm-tip');
+	const caption = document.getElementById('qm-phase-caption');
+	const cx = 160;
+	const cy = 140;
+	const r = 90;
+
+	function update() {
+		const phi = Number(slider.value);
+		const x = cx + r * Math.cos(phi);
+		const y = cy - r * Math.sin(phi);
+		phasor.setAttribute('x2', String(x));
+		phasor.setAttribute('y2', String(y));
+		tip.setAttribute('cx', String(x));
+		tip.setAttribute('cy', String(y));
+		out.textContent = phi.toFixed(2);
+		const deg = ((phi * 180) / Math.PI).toFixed(0);
+		caption.textContent = `φ = ${phi.toFixed(2)} rad (${deg}°) — tip at (${Math.cos(phi).toFixed(2)}, ${Math.sin(phi).toFixed(2)}) on the unit circle.`;
+	}
+
+	slider.addEventListener('input', update);
+	update();
+</script>
+
+<style>
+	.phase-demo__lead {
+		margin: 0 0 1rem;
+		line-height: 1.65;
+	}
+
+	.phase-demo__label {
+		display: block;
+		font-weight: 600;
+		margin-bottom: 0.5rem;
+	}
+
+	.phase-demo__slider {
+		width: 100%;
+		margin-bottom: 1rem;
+	}
+
+	.phase-demo__plot {
+		width: 100%;
+		max-width: 360px;
+		display: block;
+		margin: 0 auto;
+	}
+
+	.phase-demo__caption {
+		margin: 1rem 0 0;
+		font-size: 0.95rem;
+		color: var(--sl-color-gray-3);
+		line-height: 1.5;
+	}
+</style>

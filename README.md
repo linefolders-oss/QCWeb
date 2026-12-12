@@ -1,49 +1,40 @@
-# Starlight Starter Kit: Basics
+# Quantum Mechanics Learning
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Standalone Astro + Starlight site for mathematics and quantum mechanics lessons. Developed and maintained as a normal web project (Markdown, MDX, components, static assets).
 
-```
-npm create astro@latest -- --template starlight
-```
+## Prerequisites
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- Node.js 22+
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+| Command | Action |
+|---------|--------|
+| `npm install` | Install dependencies |
+| `npm run dev` | Dev server — default http://localhost:4321 |
+| `npm run build` | Production build + Pagefind search index |
+| `npm run preview` | Preview `dist/` locally |
 
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
-```
+Stop the dev server with **Ctrl+C**.
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+## Stack
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+- [Astro](https://astro.build/) 7
+- [Starlight](https://starlight.astro.build/) (navigation, search, themes)
+- KaTeX via `remark-math`, `rehype-katex`, and `@astrojs/markdown-remark` (`$...$`, `$$...$$`)
 
-Static assets, like favicons, can be placed in the `public/` directory.
+## Content layout
 
-## 🧞 Commands
+| Path | Purpose |
+|------|---------|
+| `src/content/docs/` | Lessons and course pages (`.md` / `.mdx`) |
+| `src/components/` | Reusable interactives and quizzes |
+| `public/` | Static HTML, images, and other assets (relative URLs) |
 
-All commands are run from the root of the project, from a terminal:
+## Interactives
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Use Astro components (see `src/components/InteractivePhaseDemo.astro`) or files under `public/`. No special embed host or iframe auto-resize layer.
 
-## 👀 Want to learn more?
+## Migration (future)
 
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+Legacy course material will be brought in lesson by lesson as Starlight docs and/or `public/` assets. This repo does not depend on any note-taking app.

@@ -1,0 +1,46 @@
+---
+import '../../styles/custom.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title} · Quantum Mechanics Learning</title>
+		{description && <meta name="description" content={description} />}
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<script is:inline>
+			const stored = typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+			const theme =
+				stored === 'light' || stored === 'dark'
+					? stored
+					: matchMedia('(prefers-color-scheme: light)').matches
+						? 'light'
+						: 'dark';
+			document.documentElement.dataset.theme = theme;
+		</script>
+	</head>
+	<body class="qm-auth-body">
+		<header class="qm-auth-header">
+			<a class="qm-auth-brand" href="/">Quantum Mechanics Learning</a>
+			<nav class="qm-auth-header-nav" aria-label="Account shortcuts">
+				<a href="/login/">Log in</a>
+				<a href="/register/">Register</a>
+			</nav>
+		</header>
+		<main class="qm-auth-main">
+			<div class="qm-auth-card">
+				<h1>{title}</h1>
+				<slot />
+			</div>
+		</main>
+	</body>
+</html>

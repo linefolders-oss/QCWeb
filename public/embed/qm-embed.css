@@ -1,0 +1,33 @@
+/* Shared embed mode (?embed=1 / iframe). No overflow hacks or viewport heights. */
+
+html.is-embed {
+  margin: 0;
+}
+
+html.is-embed body {
+  margin: 0;
+  padding: 12px 14px 14px;
+  height: auto;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+html.is-embed [data-qm-embed-chrome],
+html.is-embed .page-title,
+html.is-embed .page-sub {
+  display: none !important;
+}
+
+html.is-embed body > header:not([data-qm-embed-keep]) {
+  display: none;
+}
+
+html.is-embed main {
+  max-width: none;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+html.is-embed .wrap {
+  max-width: none;
+}

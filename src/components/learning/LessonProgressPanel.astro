@@ -1,0 +1,167 @@
+---
+interface Props {
+	lessonId: string;
+}
+
+const { lessonId } = Astro.props;
+const loginHref = `/login/?redirect=${encodeURIComponent(lessonId ? `/${lessonId}/` : '/')}`;
+---
+
+<section
+	class="qm-lesson-progress"
+	aria-label="Learning progress"
+	data-lesson-id={lessonId}
+	data-login-href={loginHref}
+>
+	<div class="qm-lesson-progress__guest" data-progress-guest hidden>
+		<p class="qm-lesson-progress__hint">
+			<a href={loginHref}>Log in</a> to save your progress and mark lessons complete across devices.
+		</p>
+	</div>
+	<div class="qm-lesson-progress__user" data-progress-user hidden>
+		<p class="qm-lesson-progress__status" data-progress-status>Loading progress…</p>
+		<div class="qm-lesson-progress__actions">
+			<button type="button" class="qm-lesson-progress__btn" data-mark-complete hidden>
+				Mark as completed
+			</button>
+			<button type="button" class="qm-lesson-progress__btn qm-lesson-progress__btn--secondary" data-mark-incomplete hidden>
+				Mark as incomplete
+			</button>
+		</div>
+	</div>
+</section>
+
+<script>
+	function qs<T extends HTMLElement>(root: ParentNode, selector: string): T | null {
+		return root.querySelector(selector);
+	}
+
+	function formatDate(iso: string | null | undefined): string {
+		if (!iso) return '';
+		try {
+			return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+		} catch {
+			return '';
+		}
+	}
+
+	let visitRecordedFor: string | null = null;
+
+	async function initLessonProgress() {
+		const section = document.querySelector<HTMLElement>('.qm-lesson-progress[data-lesson-id]');
+		if (!section) return;
+		const lessonId = section.dataset.lessonId;
+		const loginHref = section.dataset.loginHref ?? '/login/';
+		if (!lessonId) return;
+
+		const guest = qs<HTMLElement>(section, '[data-progress-guest]');
+		const userPanel = qs<HTMLElement>(section, '[data-progress-user]');
+		const statusEl = qs<HTMLElement>(section, '[data-progress-status]');
+		const completeBtn = qs<HTMLButtonElement>(section, '[data-mark-complete]');
+		const incompleteBtn = qs<HTMLButtonElement>(section, '[data-mark-incomplete]');
+
+		let me;
+		try {
+			const meRes = await fetch('/api/auth/me/', { credentials: 'same-origin' });
+			me = await meRes.json();
+		} catch {
+			me = { authenticated: false };
+		}
+
+		if (!me?.authenticated) {
+			if (guest) guest.hidden = false;
+			return;
+		}
+
+		if (guest) guest.hidden = true;
+		if (userPanel) userPanel.hidden = false;
+
+		async function refreshProgress() {
+			const res = await fetch(`/api/learning/progress/?lessonId=${encodeURIComponent(lessonId)}`, {
+				credentials: 'same-origin',
+			});
+			if (!res.ok) throw new Error('progress');
+			const body = await res.json();
+			return body.progress as {
+				completed?: boolean;
+				completedAt?: string | null;
+				lastAccessedAt?: string;
+			} | null;
+		}
+
+		function render(progress: Awaited<ReturnType<typeof refreshProgress>>) {
+			if (!statusEl) return;
+			if (progress?.completed) {
+				statusEl.textContent = progress.completedAt
+					? `Completed on ${formatDate(progress.completedAt)}.`
+					: 'Completed.';
+				if (completeBtn) completeBtn.hidden = true;
+				if (incompleteBtn) incompleteBtn.hidden = false;
+			} else if (progress) {
+				statusEl.textContent = 'In progress — mark complete when you are finished with this lesson.';
+				if (completeBtn) completeBtn.hidden = false;
+				if (incompleteBtn) incompleteBtn.hidden = true;
+			} else {
+				statusEl.textContent = 'Visit recorded. Mark complete when you are finished with this lesson.';
+				if (completeBtn) completeBtn.hidden = false;
+				if (incompleteBtn) incompleteBtn.hidden = true;
+			}
+		}
+
+		try {
+			if (visitRecordedFor !== lessonId) {
+				await fetch('/api/learning/visit/', {
+					method: 'POST',
+					credentials: 'same-origin',
+					headers: { 'Content-Type': 'application/json' },
+					body: JSON.stringify({ lessonId }),
+				});
+				visitRecordedFor = lessonId;
+			}
+			const progress = await refreshProgress();
+			render(progress);
+		} catch {
+			if (statusEl) statusEl.textContent = 'Could not load progress. Try refreshing the page.';
+		}
+
+		async function patchCompleted(completed: boolean) {
+			const res = await fetch('/api/learning/progress/', {
+				method: 'PATCH',
+				credentials: 'same-origin',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ lessonId, completed }),
+			});
+			if (!res.ok) throw new Error('patch');
+			const body = await res.json();
+			render({
+				completed: body.completed,
+				completedAt: body.completedAt,
+				lastAccessedAt: body.lastAccessedAt,
+			});
+		}
+
+		completeBtn?.addEventListener('click', () => {
+			completeBtn.disabled = true;
+			patchCompleted(true)
+				.catch(() => {
+					if (statusEl) statusEl.textContent = 'Could not save. Try again.';
+				})
+				.finally(() => {
+					completeBtn.disabled = false;
+				});
+		});
+		incompleteBtn?.addEventListener('click', () => {
+			incompleteBtn.disabled = true;
+			patchCompleted(false)
+				.catch(() => {
+					if (statusEl) statusEl.textContent = 'Could not save. Try again.';
+				})
+				.finally(() => {
+					incompleteBtn.disabled = false;
+				});
+		});
+	}
+
+	initLessonProgress();
+	document.addEventListener('astro:page-load', initLessonProgress);
+</script>

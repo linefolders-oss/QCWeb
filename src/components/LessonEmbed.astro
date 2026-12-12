@@ -1,0 +1,47 @@
+---
+/**
+ * Embeds legacy interactive HTML lessons with qm-embed-child height reporting.
+ * Protocol: postMessage { type: "qm-embed-height", id, height } — see public/embed/qm-embed-host.js
+ */
+import { randomUUID } from 'node:crypto';
+
+interface Props {
+	/** Site path to the HTML file (no query); e.g. /basic-mathematics/.../animation-01.html */
+	src: string;
+	title: string;
+	/** Starting height before the host receives measurements */
+	minHeight?: number;
+	/** Label for the independent full-page link */
+	openLabel?: string;
+}
+
+const { src, title, minHeight = 480, openLabel } = Astro.props;
+
+const basePath = src.split('?')[0];
+const separator = basePath.includes('?') ? '&' : '?';
+const embedSrc = `${basePath}${separator}embed=1`;
+const embedId = randomUUID();
+const linkText = openLabel ?? `Open ${title} in a new tab`;
+---
+
+<div class="lesson-embed learning-interactive">
+	<p class="lesson-embed__lead">
+		<strong>Interactive:</strong> {title}
+	</p>
+	<iframe
+		data-qm-embed
+		data-embed-id={embedId}
+		class="lesson-embed__frame"
+		src={embedSrc}
+		title={title}
+		width="100%"
+		loading="lazy"
+		style={`min-height: ${minHeight}px; height: ${minHeight}px;`}
+	></iframe>
+	<p class="lesson-embed__fallback">
+		<a href={basePath} target="_blank" rel="noopener noreferrer">{linkText}</a>
+		if the embed does not load.
+	</p>
+</div>
+
+<script is:inline src="/embed/qm-embed-host.js"></script>

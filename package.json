@@ -6,12 +6,26 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "start:production": "node ./dist/server/entry.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "vitest run",
+    "sync:catalog": "tsx scripts/sync-learning-catalog.ts"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/node": "^11.2.0",
     "@astrojs/starlight": "^0.43.3",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "astro": "^7.3.6",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
     "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0",
+    "vitest": "^4.0.15"
   }
 }

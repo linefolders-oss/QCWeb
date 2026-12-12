@@ -1,0 +1,12 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import LessonProgressPanel from '../learning/LessonProgressPanel.astro';
+import { isTrackableLessonId } from '../../lib/learning/trackable';
+
+const route = Astro.locals.starlightRoute;
+const lessonId = route?.id ?? '';
+const trackable = isTrackableLessonId(lessonId);
+---
+
+<Default />
+{trackable && <LessonProgressPanel lessonId={lessonId} />}

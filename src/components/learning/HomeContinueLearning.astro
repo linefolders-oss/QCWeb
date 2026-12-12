@@ -1,0 +1,97 @@
+---
+/** Loads recent lessons for authenticated users via /api/learning/recent (prerender-safe). */
+---
+
+<section class="qm-home__section qm-continue" id="continue-learning" aria-labelledby="qm-continue-heading">
+	<h2 id="qm-continue-heading">Continue Learning</h2>
+	<div class="qm-continue__panel" data-continue-panel>
+		<p class="qm-continue__message" data-continue-message>Your learning journey starts here.</p>
+		<p class="qm-continue__hint" data-continue-hint>
+			Explore a course below, or log in to resume where you left off across devices.
+		</p>
+		<ul class="qm-continue__list" data-continue-list hidden></ul>
+		<a class="qm-home__button qm-home__button--primary" data-continue-cta href="#courses">Explore courses</a>
+	</div>
+</section>
+
+<script>
+	async function loadContinueLearning() {
+		const panel = document.querySelector('[data-continue-panel]');
+		if (!panel) return;
+		const message = panel.querySelector('[data-continue-message]');
+		const hint = panel.querySelector('[data-continue-hint]');
+		const list = panel.querySelector('[data-continue-list]');
+		const cta = panel.querySelector<HTMLAnchorElement>('[data-continue-cta]');
+
+		let me;
+		try {
+			const meRes = await fetch('/api/auth/me/', { credentials: 'same-origin' });
+			me = await meRes.json();
+		} catch {
+			me = { authenticated: false };
+		}
+
+		if (!me?.authenticated) {
+			return;
+		}
+
+		try {
+			const res = await fetch('/api/learning/recent/?limit=4', { credentials: 'same-origin' });
+			if (!res.ok) throw new Error('recent');
+			const body = await res.json();
+			const recent = (body.recentLessons ?? []) as Array<{
+				title: string;
+				path: string;
+				lastAccessedAt: string;
+				completed: boolean;
+			}>;
+
+			if (!recent.length) {
+				if (message) message.textContent = 'Welcome back.';
+				if (hint) {
+					hint.textContent =
+						'You have not opened any lessons yet. Pick a course below to start tracking progress.';
+				}
+				if (cta) {
+					cta.href = '#courses';
+					cta.textContent = 'Explore courses';
+				}
+				return;
+			}
+
+			if (message) message.textContent = 'Pick up where you left off';
+			if (hint) hint.hidden = true;
+			if (list) {
+				list.hidden = false;
+				list.innerHTML = '';
+				for (const item of recent) {
+					const li = document.createElement('li');
+					const a = document.createElement('a');
+					a.href = item.path;
+					a.textContent = item.title;
+					const meta = document.createElement('span');
+					meta.className = 'qm-continue__meta';
+					const when = new Date(item.lastAccessedAt).toLocaleString(undefined, {
+						dateStyle: 'medium',
+						timeStyle: 'short',
+					});
+					meta.textContent = item.completed ? `Completed · last opened ${when}` : `Last opened ${when}`;
+					li.append(a, meta);
+					list.append(li);
+				}
+			}
+			if (cta) {
+				cta.href = recent[0].path;
+				cta.textContent = 'Resume latest lesson';
+			}
+		} catch {
+			if (hint) {
+				hint.textContent =
+					'Progress is temporarily unavailable. You can still browse all courses below.';
+			}
+		}
+	}
+
+	loadContinueLearning();
+	document.addEventListener('astro:page-load', loadContinueLearning);
+</script>

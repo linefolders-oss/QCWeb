@@ -1,40 +1,62 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Quantum Mechanics Learning
+description: Explore quantum mechanics with clear math, interactive lessons and structured courses.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
-  image:
-    file: ../../assets/houston.webp
+  title: Quantum Mechanics Learning
+  tagline: Explore quantum mechanics through intuitive explanations, mathematical derivations and interactive demonstrations. Learn at your own pace, build your foundations and track your progress.
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Explore Courses
+      link: '#courses'
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
+      variant: primary
+    - text: Browse Learning Paths
+      link: '#learning-paths'
+      icon: document
+      variant: secondary
+    - text: Quantum Mechanics Overview
+      link: /quantum-mechanics/
+      icon: open-book
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
+import HomeContinueLearning from '../../components/learning/HomeContinueLearning.astro';
+import LearningPathsGrid from '../../components/learning/LearningPathsGrid.astro';
+import CourseDiscoveryGrid from '../../components/learning/CourseDiscoveryGrid.astro';
 
-## Next steps
+<div class="qm-home">
+
+<HomeContinueLearning />
+
+<LearningPathsGrid />
+
+<CourseDiscoveryGrid />
+
+## Platform features
 
 <CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
+  <Card title="Structured courses" icon="open-book">
+    Modules 01–08, Basic Mathematics and supplementary reference — organized in the sidebar for
+    linear study or selective jumps.
+  </Card>
+  <Card title="Readable mathematics" icon="pencil">
+    KaTeX-rendered equations in every lesson, from intuition-building prose to full IIT-style
+    derivations.
+  </Card>
+  <Card title="Interactive visualizations" icon="laptop">
+    HTML demonstrations embedded with <code>LessonEmbed</code> — circuits, Bloch sphere, QFT builders
+    and more.
+  </Card>
+  <Card title="Search" icon="magnifier">
+    Pagefind full-text search across all lessons after each build.
+  </Card>
+  <Card title="Responsive layout" icon="laptop">
+    Comfortable reading on desktop, tablet and phone with Starlight light/dark themes.
+  </Card>
+  <Card title="Learning progress" icon="setting">
+    Log in to save visits, mark lessons complete, and resume on any device via Supabase PostgreSQL.
+  </Card>
 </CardGrid>
+
+</div>

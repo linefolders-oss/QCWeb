@@ -1,0 +1,43 @@
+---
+import AuthLayout from '../components/auth/AuthLayout.astro';
+import { safeRedirectPath } from '../lib/auth/redirect';
+
+const params = Astro.url.searchParams;
+const error = params.get('error');
+const redirect = safeRedirectPath(params.get('redirect'), '/account/');
+---
+
+<AuthLayout title="Log in">
+	{error && <p class="qm-auth-message qm-auth-message--error">{error}</p>}
+
+	<form action="/api/auth/login/" method="post" class="qm-auth-form" id="login-form">
+		<input type="hidden" name="redirect" value={redirect} />
+		<label>
+			<span>Email</span>
+			<input type="email" name="email" required autocomplete="email" />
+		</label>
+		<label>
+			<span>Password</span>
+			<input type="password" name="password" required autocomplete="current-password" />
+		</label>
+		<button type="submit" class="qm-auth-button" data-submit>Log in</button>
+	</form>
+
+	<p class="qm-auth-footer-link">
+		<a href="/auth/forgot-password/">Forgot password?</a>
+	</p>
+	<p class="qm-auth-footer-link">
+		New here? <a href="/register/">Create an account</a>
+	</p>
+</AuthLayout>
+
+<script>
+	const form = document.getElementById('login-form');
+	form?.addEventListener('submit', () => {
+		const btn = form.querySelector('[data-submit]');
+		if (btn instanceof HTMLButtonElement) {
+			btn.disabled = true;
+			btn.textContent = 'Signing in…';
+		}
+	});
+</script>

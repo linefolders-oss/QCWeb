@@ -1,0 +1,42 @@
+---
+/** Header auth links; hydrated via /api/auth/me for prerendered Starlight pages. */
+---
+
+<nav class="qm-auth-nav" id="qm-auth-nav" aria-label="Account">
+	<div class="qm-auth-nav__guest" data-auth-guest>
+		<a href="/login/">Log in</a>
+		<a href="/register/">Register</a>
+	</div>
+	<div class="qm-auth-nav__user" data-auth-user hidden>
+		<a href="/account/">Account</a>
+		<form action="/api/auth/logout/" method="post" class="qm-auth-nav__logout">
+			<button type="submit">Log out</button>
+		</form>
+	</div>
+</nav>
+
+<script>
+	async function refreshAuthNav() {
+		const guest = document.querySelector('[data-auth-guest]');
+		const user = document.querySelector('[data-auth-user]');
+		if (!guest || !user) return;
+
+		try {
+			const res = await fetch('/api/auth/me/', { credentials: 'same-origin' });
+			if (!res.ok) throw new Error('session');
+			const body = await res.json();
+			if (body.authenticated) {
+				guest.hidden = true;
+				user.hidden = false;
+			} else {
+				guest.hidden = false;
+				user.hidden = true;
+			}
+		} catch {
+			guest.hidden = false;
+			user.hidden = true;
+		}
+	}
+	refreshAuthNav();
+	document.addEventListener('astro:page-load', refreshAuthNav);
+</script>

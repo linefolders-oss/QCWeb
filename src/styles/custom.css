@@ -1,0 +1,651 @@
+/* Educational platform styling — complements Starlight light/dark themes */
+
+/*
+ * Starlight layout (defaults in @astrojs/starlight props.css):
+ * --sl-sidebar-width 18.75rem, --sl-content-width 45rem.
+ * Desktop .main-pane sets --sl-content-margin-inline: auto 0, which pins the
+ * article away from the nav and leaves a wide empty band beside the sidebar.
+ * We widen the article column slightly and align it to the start of .main-pane.
+ */
+:root {
+	--qm-interactive-border: var(--sl-color-accent);
+	--qm-interactive-bg: color-mix(
+		in srgb,
+		var(--sl-color-accent-low) 35%,
+		var(--sl-color-bg)
+	);
+
+	/* Slightly wider than Starlight default 45rem; scales up on large screens */
+	--sl-content-width: 50rem;
+	--sl-content-pad-x: 1.25rem;
+}
+
+@media (min-width: 72rem) {
+	:root {
+		--sl-content-width: 56rem;
+		--sl-sidebar-width: 18rem;
+		--sl-content-pad-x: 1.5rem;
+	}
+
+	.main-pane {
+		--sl-content-margin-inline: 0;
+	}
+}
+
+@media (min-width: 96rem) {
+	:root {
+		--sl-content-width: 62rem;
+	}
+}
+
+/* Extra-wide monitors: grow with viewport but cap line length for prose */
+@media (min-width: 120rem) {
+	:root {
+		--sl-content-width: min(68rem, calc(100vw - var(--sl-sidebar-width) - 20rem));
+	}
+}
+
+/* Comfortable math blocks */
+.sl-markdown-content .katex-display {
+	margin: 1.75rem 0;
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 0.25rem 0;
+}
+
+.sl-markdown-content p + .katex-display,
+.sl-markdown-content .katex-display + p {
+	margin-top: 1.25rem;
+}
+
+/* Distinct interactive learning sections */
+.learning-interactive {
+	margin: 2rem 0;
+	padding: 1.25rem 1.5rem;
+	border: 2px solid var(--qm-interactive-border);
+	border-radius: 12px;
+	background: var(--qm-interactive-bg);
+	box-shadow: 0 4px 24px color-mix(in srgb, var(--sl-color-black) 8%, transparent);
+}
+
+.learning-interactive > :first-child {
+	margin-top: 0;
+}
+
+.learning-callout {
+	margin: 1.5rem 0;
+	padding: 1rem 1.25rem;
+	border-left: 4px solid var(--sl-color-accent);
+	background: var(--sl-color-bg-nav);
+	border-radius: 0 8px 8px 0;
+}
+
+/* Homepage hero emphasis */
+.hero .tagline {
+	max-width: 52rem;
+	line-height: 1.65;
+}
+
+/* —— Learning platform homepage (splash) —— */
+.sl-markdown-content .qm-home {
+	width: 100%;
+	max-width: min(72rem, 100%);
+	margin: 0 auto;
+}
+
+.qm-home__section {
+	margin: 3rem 0;
+}
+
+.qm-home__section > h2 {
+	margin: 0 0 0.75rem;
+	font-size: var(--sl-text-h2);
+	letter-spacing: -0.02em;
+}
+
+.qm-home__lead {
+	margin: 0 0 1.5rem;
+	max-width: 48rem;
+	line-height: 1.65;
+	color: var(--sl-color-gray-2);
+}
+
+.qm-continue__panel {
+	padding: 1.5rem 1.75rem;
+	border-radius: 12px;
+	border: 1px solid var(--sl-color-gray-5);
+	background: var(--sl-color-bg-nav);
+}
+
+.qm-continue__message {
+	margin: 0 0 0.5rem;
+	font-size: var(--sl-text-lg);
+	font-weight: 600;
+}
+
+.qm-continue__hint {
+	margin: 0 0 1.25rem;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+	line-height: 1.55;
+}
+
+.qm-home__button {
+	display: inline-block;
+	padding: 0.55rem 1.1rem;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: var(--sl-text-sm);
+	text-decoration: none;
+	border: 1px solid transparent;
+	transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.qm-home__button--primary {
+	background: var(--sl-color-accent);
+	color: var(--sl-color-black);
+}
+
+.qm-home__button--primary:hover {
+	background: var(--sl-color-accent-high);
+	color: var(--sl-color-black);
+}
+
+.qm-home__button--secondary {
+	background: transparent;
+	border-color: var(--sl-color-gray-5);
+	color: var(--sl-color-text);
+}
+
+.qm-home__button--secondary:hover {
+	border-color: var(--sl-color-accent);
+	color: var(--sl-color-accent-high);
+}
+
+.qm-path-grid,
+.qm-course-grid {
+	display: grid;
+	gap: 1.25rem;
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 48rem) {
+	.qm-path-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (min-width: 56rem) {
+	.qm-course-grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+.qm-path-card,
+.qm-course-card {
+	padding: 1.25rem 1.35rem;
+	border-radius: 12px;
+	border: 1px solid var(--sl-color-gray-5);
+	background: var(--sl-color-bg);
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+	height: 100%;
+}
+
+.qm-path-card h3,
+.qm-course-card h3 {
+	margin: 0;
+	font-size: var(--sl-text-lg);
+}
+
+.qm-path-card p,
+.qm-course-card p {
+	margin: 0;
+	font-size: var(--sl-text-sm);
+	line-height: 1.55;
+	color: var(--sl-color-gray-2);
+}
+
+.qm-path-card ul {
+	margin: 0;
+	padding: 0 0 0 1.1rem;
+	font-size: var(--sl-text-sm);
+	line-height: 1.6;
+}
+
+.qm-path-card li + li {
+	margin-top: 0.35rem;
+}
+
+.qm-course-card__meta {
+	font-weight: 600;
+	color: var(--sl-color-accent-high) !important;
+}
+
+.qm-course-card__prereq {
+	font-size: var(--sl-text-xs) !important;
+}
+
+.qm-course-card .qm-home__button {
+	margin-top: auto;
+	align-self: flex-start;
+}
+
+
+/* Lesson images from migrated notes */
+.sl-markdown-content img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+	margin: 1.25rem auto;
+	border-radius: 8px;
+}
+
+/* LessonEmbed iframe container */
+.lesson-embed__lead {
+	margin: 0 0 0.75rem;
+	line-height: 1.5;
+}
+
+.lesson-embed__frame {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 12px;
+	background: var(--sl-color-bg);
+	transition: height 0.12s ease-out;
+}
+
+/* Wide math / tables: scroll horizontally instead of clipping */
+.sl-markdown-content :is(table, .katex-display) {
+	max-width: 100%;
+}
+
+.lesson-embed__fallback {
+	margin: 0.75rem 0 0;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+
+.lesson-embed__fallback a {
+	font-weight: 600;
+}
+
+/* —— Auth pages (outside Starlight shell) + header auth nav —— */
+html[data-theme='light'] {
+	--qm-auth-bg: #ffffff;
+	--qm-auth-surface: #f6f8fa;
+	--qm-auth-text: #1b1f24;
+	--qm-auth-muted: #57606a;
+	--qm-auth-border: #d0d7de;
+	--qm-auth-accent: #3d84f7;
+}
+
+html[data-theme='dark'] {
+	--qm-auth-bg: #0d1117;
+	--qm-auth-surface: #161b22;
+	--qm-auth-text: #e6edf3;
+	--qm-auth-muted: #8b949e;
+	--qm-auth-border: #30363d;
+	--qm-auth-accent: #6cb6ff;
+}
+
+.qm-header-auth {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+}
+
+.qm-auth-nav {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	font-size: var(--sl-text-sm, 0.875rem);
+}
+
+.qm-auth-nav a {
+	color: var(--sl-color-gray-2, var(--qm-auth-muted));
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.qm-auth-nav a:hover {
+	color: var(--sl-color-accent-high, var(--qm-auth-accent));
+}
+
+.qm-auth-nav__logout {
+	display: inline;
+	margin: 0;
+}
+
+.qm-auth-nav__logout button {
+	background: none;
+	border: none;
+	padding: 0;
+	font: inherit;
+	font-weight: 600;
+	color: var(--sl-color-gray-2, var(--qm-auth-muted));
+	cursor: pointer;
+}
+
+.qm-auth-nav__logout button:hover {
+	color: var(--sl-color-accent-high, var(--qm-auth-accent));
+}
+
+.qm-auth-body {
+	margin: 0;
+	min-height: 100vh;
+	background: var(--qm-auth-bg);
+	color: var(--qm-auth-text);
+	font-family: var(--sl-font, system-ui, sans-serif);
+	line-height: 1.55;
+}
+
+.qm-auth-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1rem 1.5rem;
+	border-bottom: 1px solid var(--qm-auth-border);
+	background: var(--qm-auth-surface);
+}
+
+.qm-auth-brand {
+	font-weight: 700;
+	color: var(--qm-auth-text);
+	text-decoration: none;
+}
+
+.qm-auth-header-nav {
+	display: flex;
+	gap: 1rem;
+	font-size: 0.875rem;
+}
+
+.qm-auth-header-nav a {
+	color: var(--qm-auth-muted);
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.qm-auth-main {
+	padding: 2rem 1.25rem 3rem;
+	display: flex;
+	justify-content: center;
+}
+
+.qm-auth-card {
+	width: 100%;
+	max-width: 28rem;
+	padding: 1.75rem;
+	border: 1px solid var(--qm-auth-border);
+	border-radius: 12px;
+	background: var(--qm-auth-surface);
+}
+
+.qm-auth-card h1 {
+	margin: 0 0 1.25rem;
+	font-size: 1.5rem;
+}
+
+.qm-auth-form {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.qm-auth-form label {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+}
+
+.qm-auth-form input {
+	padding: 0.55rem 0.65rem;
+	border-radius: 8px;
+	border: 1px solid var(--qm-auth-border);
+	background: var(--qm-auth-bg);
+	color: var(--qm-auth-text);
+	font: inherit;
+}
+
+.qm-auth-button {
+	margin-top: 0.25rem;
+	padding: 0.6rem 1rem;
+	border: none;
+	border-radius: 8px;
+	font-weight: 700;
+	font-size: 0.9375rem;
+	cursor: pointer;
+	background: var(--qm-auth-accent);
+	color: #0d1117;
+}
+
+.qm-auth-button:disabled {
+	opacity: 0.7;
+	cursor: wait;
+}
+
+.qm-auth-message {
+	padding: 0.75rem 1rem;
+	border-radius: 8px;
+	margin: 0 0 1rem;
+	font-size: 0.875rem;
+}
+
+.qm-auth-message--error {
+	background: rgba(248, 81, 73, 0.12);
+	border: 1px solid rgba(248, 81, 73, 0.35);
+}
+
+.qm-auth-message--success {
+	background: rgba(63, 185, 80, 0.12);
+	border: 1px solid rgba(63, 185, 80, 0.35);
+}
+
+.qm-auth-field-error {
+	font-weight: 500;
+	color: #f85149;
+	font-size: 0.8125rem;
+}
+
+.qm-auth-muted {
+	color: var(--qm-auth-muted);
+	font-size: 0.875rem;
+}
+
+.qm-auth-footer-link {
+	margin-top: 1.25rem;
+	font-size: 0.875rem;
+	text-align: center;
+}
+
+.qm-auth-footer-link a {
+	color: var(--qm-auth-accent);
+	font-weight: 600;
+}
+
+.qm-auth-inline-nav {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 1rem;
+	font-size: 0.875rem;
+}
+
+.qm-auth-link-button {
+	background: none;
+	border: none;
+	padding: 0;
+	font: inherit;
+	color: var(--qm-auth-accent);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.qm-account-details {
+	margin: 0 0 1.5rem;
+	display: grid;
+	gap: 0.85rem;
+}
+
+.qm-account-details dt {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--qm-auth-muted);
+}
+
+.qm-account-details dd {
+	margin: 0.15rem 0 0;
+	font-weight: 600;
+}
+
+.qm-account-section h2 {
+	font-size: 1.1rem;
+	margin: 0 0 0.5rem;
+}
+
+.qm-account-section + .qm-account-section {
+	margin-top: 1.5rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--qm-auth-border);
+}
+
+.qm-continue__list {
+	list-style: none;
+	margin: 0 0 1.25rem;
+	padding: 0;
+	display: grid;
+	gap: 0.75rem;
+}
+
+.qm-continue__list a {
+	font-weight: 600;
+	text-decoration: none;
+	color: var(--sl-color-accent-high);
+}
+
+.qm-continue__meta {
+	display: block;
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+	margin-top: 0.2rem;
+}
+
+.qm-lesson-progress {
+	margin-top: 1rem;
+	padding: 1rem 1.1rem;
+	border-radius: 10px;
+	border: 1px solid var(--sl-color-gray-5);
+	background: var(--sl-color-bg-nav);
+}
+
+.qm-lesson-progress__hint {
+	margin: 0;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-2);
+	line-height: 1.55;
+}
+
+.qm-lesson-progress__status {
+	margin: 0 0 0.75rem;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-2);
+}
+
+.qm-lesson-progress__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.qm-lesson-progress__btn {
+	font: inherit;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	padding: 0.45rem 0.9rem;
+	border-radius: 8px;
+	border: 1px solid var(--sl-color-accent);
+	background: var(--sl-color-accent);
+	color: var(--sl-color-black);
+	cursor: pointer;
+}
+
+.qm-lesson-progress__btn--secondary {
+	background: transparent;
+	color: var(--sl-color-accent-high);
+}
+
+.qm-account-progress-summary p {
+	margin: 0 0 0.5rem;
+}
+
+.qm-account-progress-bar {
+	height: 0.5rem;
+	border-radius: 999px;
+	background: var(--sl-color-gray-6);
+	overflow: hidden;
+	margin-bottom: 1.25rem;
+}
+
+.qm-account-progress-bar__fill {
+	height: 100%;
+	background: var(--sl-color-accent);
+	border-radius: 999px;
+}
+
+.qm-account-subheading {
+	font-size: 1rem;
+	margin: 1.25rem 0 0.5rem;
+}
+
+.qm-account-recent {
+	list-style: none;
+	margin: 0 0 1rem;
+	padding: 0;
+	display: grid;
+	gap: 0.65rem;
+}
+
+.qm-account-recent a {
+	font-weight: 600;
+}
+
+.qm-account-recent__meta {
+	display: block;
+	font-size: 0.85rem;
+	color: var(--qm-auth-muted);
+}
+
+.qm-account-courses {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.85rem;
+}
+
+.qm-account-course-card {
+	padding: 1rem;
+	border: 1px solid var(--qm-auth-border);
+	border-radius: 10px;
+}
+
+.qm-account-course-card h4 {
+	margin: 0 0 0.35rem;
+	font-size: 1rem;
+}
+
+.qm-account-course-card p {
+	margin: 0 0 0.65rem;
+	font-size: 0.9rem;
+	color: var(--qm-auth-muted);
+}
