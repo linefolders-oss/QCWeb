@@ -25,3 +25,42 @@ pnpm-debug.log*
 # Python bytecode
 __pycache__/
 *.py[cod]
+
+# ContentSync launcher plans and local state
+.local/
+scripts/content_sync/tests/_guard_*.json
+
+# Deferred launcher (not part of this release)
+ContentSync.bat
+
+# Local sync transaction history and backups (machine-specific paths)
+.sync_backups/
+scripts/content_sync/sync_journal.json
+
+# CI / Playwright output
+test-results/
+
+# Migration staging copies and Linefolders backups (audit reports stay in docs/audit/*.md)
+docs/audit/staging-historical/
+docs/audit/linefolders-backup-*/
+docs/audit/linefolders-backup-matrix-*/
+
+# Redundant per-lesson staging blobs
+docs/audit/staging-merges/**/content-diff.md
+docs/audit/staging-merges/**/linefolders-source.md
+docs/audit/staging-merges/**/published-mdx.md
+docs/audit/staging-merges/**/obsidian-historical.md
+
+# Temporary / preview adoption and batch plans (summaries in *-REPORT.md)
+docs/audit/batch-a-*-plan.json
+docs/audit/batch-a-isolated-*.json
+docs/audit/batch-a-production-*.json
+docs/audit/batch-a-candidate-review.json
+docs/audit/batch-a-html-prealign-analysis.json
+docs/audit/proposed-batch-a-*.json
+docs/audit/proposed-final-adoption-resolutions.json
+docs/audit/final-adoption-plan-preview.json
+docs/audit/final-content-migration-run.json
+docs/audit/sync_resolutions.*.json
+docs/audit/post-batch-a-blockers-detail.json
+scripts/content_sync/sync_resolutions.batch-a-merged.json

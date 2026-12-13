@@ -1,0 +1,41 @@
+{
+  "lesson_id": "quantum-mechanics/module-04-qc-foundations-continued/mathematical-foundations-part-c",
+  "title": null,
+  "destination_mdx": "quantum-mechanics/module-04-qc-foundations-continued/mathematical-foundations-part-c.mdx",
+  "lesson_url_path": "/quantum-mechanics/module-04-qc-foundations-continued/mathematical-foundations-part-c/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "different_lesson_organization",
+    "linefolders_lesson_embed_markup",
+    "mathematical_notation_conversion",
+    "website_specific_components_or_imports"
+  ],
+  "recommended_decision": "adopt_linefolders_as_is",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Body parity after conversion; site keeps imports/embed wrappers.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\ClassNotes\\04 QC Foundations Continued\\01 Mathematical Foundations Part C\\Study_Notes.md",
+  "source_sha256": "04a648c9ded13ef16f40728acf444c5a4679241c102592b792df6426947ab0e4",
+  "destination_sha256": "7705bd14399fe6450e1f9454fbc01791eba2dbef8417f15ff06ecc8051614106",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\quantum-mechanics__module-04-qc-foundations-continued__mathematical-foundations-part-c\\proposed-merge.md",
+  "proposed_content_sha256": "124640bf746d8eb855981887f642440cb6e17b86c09fcb17a08a6d7765ce1b30",
+  "obsidian_historical_path": "C:\\Personal\\QuantumMechanics\\Obsidian\\MyLearningNotes\\02-Quantum-Mechanics-Class-Notes\\02-Mathematical-Foundations-Part-A\\01 Mathematical Foundations Part A Transcription.md",
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.9715,
+  "word_counts": {
+    "converted_linefolders": 17397,
+    "published_mdx_body": 16607,
+    "obsidian_historical": 13701
+  },
+  "sections_added_from_website": [
+    "website: 6. Why does $\\operatorname{CNOT}^2=I_4$?"
+  ],
+  "sections_linefolders_only": [
+    "linefolders-only (review before drop): 6. Why does $\\operatorname\\lbrace CNOT\\rbrace ^2=I_4$?"
+  ],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "identical": 28
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\quantum-mechanics__module-04-qc-foundations-continued__mathematical-foundations-part-c"
+}

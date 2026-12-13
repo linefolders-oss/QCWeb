@@ -1,0 +1,43 @@
+{
+  "lesson_id": "basic-mathematics/products",
+  "title": null,
+  "destination_mdx": "basic-mathematics/products.mdx",
+  "lesson_url_path": "/basic-mathematics/products/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "different_lesson_organization",
+    "linefolders_lesson_embed_markup",
+    "mathematical_notation_conversion",
+    "missing_images_in_linefolders",
+    "missing_images_on_website",
+    "website_specific_components_or_imports"
+  ],
+  "recommended_decision": "adopt_linefolders_as_is",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Body parity after conversion; site keeps imports/embed wrappers.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\BasicMaths\\Products\\Products.md",
+  "source_sha256": "d148b6480feffe544c586ad6f943ff980f568f3aa1135c7a43c21d335f62de8b",
+  "destination_sha256": "34b3b35a4ae9c9935ea46d40ded7ed4b3ea5b2fe33353502ff7c6893937dde19",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\basic-mathematics__products\\proposed-merge.md",
+  "proposed_content_sha256": "322a1fad658eec109969f660c580bd2b32aa977de5efc3a8096a3794bafa7b98",
+  "obsidian_historical_path": null,
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.9565,
+  "word_counts": {
+    "converted_linefolders": 5464,
+    "published_mdx_body": 5036,
+    "obsidian_historical": 0
+  },
+  "sections_added_from_website": [
+    "website: Why is $\\overrightarrow{PQ}=B-A$?"
+  ],
+  "sections_linefolders_only": [
+    "linefolders-only (review before drop): Why is $\\overrightarrow\\lbrace PQ\\rbrace =B-A$?"
+  ],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "identical": 15
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\basic-mathematics__products"
+}

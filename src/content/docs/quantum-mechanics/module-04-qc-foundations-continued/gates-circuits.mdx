@@ -4,8 +4,10 @@ description: "Quantum oracles, circuit model, Pauli and Hadamard gates, phase la
 sidebar:
   order: 4
 ---
-
 import LessonEmbed from '../../../../components/LessonEmbed.astro';
+
+
+
 
 # Gates & Circuit Design
 
@@ -33,7 +35,11 @@ A **model of computation** simply means a **method of telling a computer how to 
 Consider an ordinary computer.
 
 Suppose you want to add two numbers:
-$$5+3=8$$
+
+$$
+5+3=8
+$$
+
 You can write a program:
 
 ~~~python
@@ -73,7 +79,11 @@ These are the three models: **Query**, **Circuit** and **Annealing**.
 Imagine that you have a mysterious machine. You do not know how it works internally, but you can give it an input and receive an output.
 
 For example, imagine a machine that calculates
-$$f(x)=x+1$$
+
+$$
+f(x)=x+1
+$$
+
 You give it $5$, and it returns $6$.
 
 ![Black box with $f(x)=x+1$: input $5$ produces output $6$.](/quantum-mechanics/module-04-qc-foundations-continued/assets/02_black_box_oracle.png)
@@ -551,7 +561,11 @@ Imagine two AND gates wired in series:
 - Gate 2 takes $D$ and $C$, outputs $E$.
 
 ![Two connected AND gates: $D=A\text{ AND }B$, then $E=D\text{ AND }C$.](/quantum-mechanics/module-04-qc-foundations-continued/assets/04_classical_two_and_gates.png)
-$$D = A \text{ AND } B, \qquad E = D \text{ AND } C$$
+
+$$
+D = A \text{ AND } B, \qquad E = D \text{ AND } C
+$$
+
 Example: $A=1$, $B=1$, $C=0$ gives $D=1$ and $E=0$.
 
 The pattern is:
@@ -572,9 +586,17 @@ Think of an assembly line: each machine has a fixed job, and the product moves f
 In the **circuit model**, the qubit **is** the memory. Applying a gate **updates the state in place**; the state does not “leave” the qubit and travel to another wire the way classical bits flow between gates.
 
 Start from $\lvert0\rangle$, apply $H$:
-$$H\lvert0\rangle = \lvert+\rangle$$
+
+$$
+H\lvert0\rangle = \lvert+\rangle
+$$
+
 The same qubit now holds $\lvert+\rangle$. Apply $X$:
-$$X\lvert+\rangle = \lvert-\rangle$$
+
+$$
+X\lvert+\rangle = \lvert-\rangle
+$$
+
 Again, **one physical qubit**, repeatedly transformed.
 
 On real hardware (for example superconducting machines), these gates are implemented by **control pulses** — microwaves that steer the qubit — applied one after another while the quantum information stays on that qubit.
@@ -607,19 +629,31 @@ Each horizontal line is one qubit.
 - Both start in $\lvert0\rangle$ unless you prepare something else (for example $X\lvert0\rangle=\lvert1\rangle$).
 
 Initial state example:
-$$\lvert\psi_{\text{initial}}\rangle = \lvert0\rangle$$
+
+$$
+\lvert\psi_{\text{initial}}\rangle = \lvert0\rangle
+$$
+
 #### Rule 2 — time runs left to right
 
 ![Single-qubit circuit: $\lvert0\rangle$, then $H$ (first), then $X$ (second); time arrow to the right.](/quantum-mechanics/module-04-qc-foundations-continued/assets/04_one_qubit_H_then_X.png)
 
 Read the diagram **left to right**. On one wire: start in $\lvert0\rangle$, apply $H$, then apply $X$. The qubit sees $H$ before $X$.
-$$\lvert\psi_{\text{final}}\rangle = XH\lvert0\rangle$$
+
+$$
+\lvert\psi_{\text{final}}\rangle = XH\lvert0\rangle
+$$
+
 The diagram order is left-to-right, but the **ket stands on the right** in the algebraic expression — so the rightmost gate symbol sits next to the ket and acts first. Section 4.3 explains why.
 
 #### Rule 3 — a box is a gate
 
 A labelled box on a wire is a **unitary gate** (a reversible quantum operation that preserves total probability):
-$$U^\dagger U = I$$
+
+$$
+U^\dagger U = I
+$$
+
 Common single-qubit symbols in this course:
 
 | Symbol | Name | Example on $\lvert0\rangle$ |
@@ -642,15 +676,29 @@ Notation reminder:
 ### 4.3 Read left to right, multiply right to left
 
 On the slide, a chain of gates is drawn as:
-$$\lvert\psi\rangle \xrightarrow{A} \xrightarrow{B} \xrightarrow{C}$$
+
+$$
+\lvert\psi\rangle \xrightarrow{A} \xrightarrow{B} \xrightarrow{C}
+$$
+
 meaning: apply $A$, then $B$, then $C$ in time order.
 
 The same evolution as matrix multiplication is:
-$$\lvert\psi_{\text{final}}\rangle = CBA\lvert\psi\rangle$$
+
+$$
+\lvert\psi_{\text{final}}\rangle = CBA\lvert\psi\rangle
+$$
+
 Matrices act on the vector **immediately to their right**, so the gate drawn **leftmost** is written **leftmost** in the product, while the gate drawn **closest to the initial ket** is written **next to the ket** and therefore acts **first**.
 
 Walkthrough with $H$ then $X$ on $\lvert0\rangle$:
-$$H\lvert0\rangle = \lvert+\rangle, \qquad X\lvert+\rangle = \lvert-\rangle \quad\Rightarrow\quad \lvert\psi_{\text{final}}\rangle = XH\lvert0\rangle$$
+
+$$
+H\lvert0\rangle = \lvert+\rangle, \qquad X\lvert+\rangle = \lvert-\rangle
+\quad\Rightarrow\quad
+\lvert\psi_{\text{final}}\rangle = XH\lvert0\rangle
+$$
+
 You applied $H$ first and $X$ second, but the expression reads $XH\lvert0\rangle$ from the ket outward.
 
 The professor’s mnemonic:
@@ -664,7 +712,13 @@ Swapping the order of two gates can change the final state. The lecture compares
 #### Hadamard gate ($H$)
 
 $H$ **mixes** $\lvert0\rangle$ and $\lvert1\rangle$ with equal magnitude:
-$$H\lvert0\rangle = \lvert+\rangle = \frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2}, \qquad H\lvert1\rangle = \lvert-\rangle = \frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}.$$
+
+$$
+H\lvert0\rangle = \lvert+\rangle = \frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2},
+\qquad
+H\lvert1\rangle = \lvert-\rangle = \frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}.
+$$
+
 So after $H$, outcomes $\lvert0\rangle$ and $\lvert1\rangle$ still have **50/50 probability** in the $Z$ basis, but the amplitudes can have **relative phase** (sign or complex factor) between the two branches. Section 6 develops the matrix; section 7 discusses $H$ on the Bloch sphere.
 
 #### Phase gate ($S$)
@@ -672,7 +726,13 @@ So after $H$, outcomes $\lvert0\rangle$ and $\lvert1\rangle$ still have **50/50 
 The **$S$ gate** is a **phase** gate. It does **not** flip $\lvert0\rangle$ into $\lvert1\rangle$; it only rotates phase in the $\lvert1\rangle$ direction of the Bloch sphere by $90^\circ$ ($\pi/2$ radians).
 
 On the computational basis:
-$$S\lvert0\rangle = \lvert0\rangle, \qquad S\lvert1\rangle = i\lvert1\rangle.$$
+
+$$
+S\lvert0\rangle = \lvert0\rangle,
+\qquad
+S\lvert1\rangle = i\lvert1\rangle.
+$$
+
 In words:
 
 - $\lvert0\rangle$ is unchanged — the amplitude stays $1$, with phase $1$.
@@ -687,7 +747,13 @@ Equivalently, $S=P(\pi/2)=\operatorname{diag}(1,e^{i\pi/2})$: multiply the $\lve
 #### Comparing the two orders
 
 **Case 1: $S$ then $H$ (diagram left to right: $S$ box, then $H$ box)**
-$$S\lvert0\rangle=\lvert0\rangle, \quad H\lvert0\rangle=\lvert+\rangle \quad\Rightarrow\quad \boxed{HS\lvert0\rangle = \lvert+\rangle}$$
+
+$$
+S\lvert0\rangle=\lvert0\rangle, \quad H\lvert0\rangle=\lvert+\rangle
+\quad\Rightarrow\quad
+\boxed{HS\lvert0\rangle = \lvert+\rangle}
+$$
+
 | Step | State |
 | --- | --- |
 | Initial | $\lvert0\rangle$ |
@@ -695,7 +761,15 @@ $$S\lvert0\rangle=\lvert0\rangle, \quad H\lvert0\rangle=\lvert+\rangle \quad\Rig
 | After $H$ | $\lvert+\rangle$ |
 
 **Case 2: $H$ then $S$**
-$$H\lvert0\rangle=\lvert+\rangle, \quad S\lvert+\rangle = \frac{\lvert0\rangle + i\lvert1\rangle}{\sqrt2} = \lvert{+i}\rangle \quad\Rightarrow\quad \boxed{SH\lvert0\rangle = \lvert{+i}\rangle}$$
+
+$$
+H\lvert0\rangle=\lvert+\rangle,
+\quad
+S\lvert+\rangle = \frac{\lvert0\rangle + i\lvert1\rangle}{\sqrt2} = \lvert{+i}\rangle
+\quad\Rightarrow\quad
+\boxed{SH\lvert0\rangle = \lvert{+i}\rangle}
+$$
+
 | Step | State |
 | --- | --- |
 | Initial | $\lvert0\rangle$ |
@@ -764,7 +838,13 @@ $X$, $Y$ and $Z$ are among the most fundamental single-qubit gates. The lecture 
 ### 6.1 What are Pauli gates?
 
 A qubit in the computational basis is written
-$$\lvert0\rangle=\begin{pmatrix}1\\0\end{pmatrix}, \qquad \lvert1\rangle=\begin{pmatrix}0\\1\end{pmatrix}.$$
+
+$$
+\lvert0\rangle=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+\lvert1\rangle=\begin{pmatrix}0\\1\end{pmatrix}.
+$$
+
 A **quantum gate** replaces one state vector with another (for example $H\lvert0\rangle=\lvert+\rangle$ in §4 and §7). Alongside $H$, the lecture introduces three building blocks — **$X$**, **$Y$** and **$Z$** — together with the **identity** $I$. These are the **Pauli operators** (Pauli gates): three standard ways to update a single qubit.
 
 | Gate | Nickname (lecture) | Main effect |
@@ -778,22 +858,58 @@ A **quantum gate** replaces one state vector with another (for example $H\lvert0
 ### 6.2 $X$ gate — the quantum NOT
 
 Classical **NOT** sends $0\to1$ and $1\to0$. **$X$ does the same on $\lvert0\rangle$ and $\lvert1\rangle$:**
-$$X\lvert0\rangle=\lvert1\rangle, \qquad X\lvert1\rangle=\lvert0\rangle.$$
+
+$$
+X\lvert0\rangle=\lvert1\rangle,
+\qquad
+X\lvert1\rangle=\lvert0\rangle.
+$$
+
 That is why the professor calls **$X$ the classical NOT gate** in the $Z$ basis.
 
 **Matrix.**
-$$X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.$$
+
+$$
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+$$
+
 Check on $\lvert0\rangle$:
-$$X\lvert0\rangle= \begin{pmatrix}0&1\\1&0\end{pmatrix} \begin{pmatrix}1\\0\end{pmatrix} = \begin{pmatrix}0\\1\end{pmatrix} =\lvert1\rangle.$$
+
+$$
+X\lvert0\rangle=
+\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\begin{pmatrix}1\\0\end{pmatrix}
+=
+\begin{pmatrix}0\\1\end{pmatrix}
+=\lvert1\rangle.
+$$
+
 **Superposition.** On $\lvert+\rangle=(\lvert0\rangle+\lvert1\rangle)/\sqrt2$,
-$$X\lvert+\rangle =\frac{X\lvert0\rangle+X\lvert1\rangle}{\sqrt2} =\frac{\lvert1\rangle+\lvert0\rangle}{\sqrt2} =\lvert+\rangle.$$
+
+$$
+X\lvert+\rangle
+=\frac{X\lvert0\rangle+X\lvert1\rangle}{\sqrt2}
+=\frac{\lvert1\rangle+\lvert0\rangle}{\sqrt2}
+=\lvert+\rangle.
+$$
+
 Equal weights on $\lvert0\rangle$ and $\lvert1\rangle$ are unchanged — only their **order in the sum** swaps, which does not change the state.
 
 ### 6.3 $Y$ gate — bit flip with phase
 
 $Y$ is not a plain NOT. It flips the bit **and** introduces complex phases:
-$$Y=\begin{pmatrix}0&-i\\ i&0\end{pmatrix}, \qquad i=\sqrt{-1}.$$
-$$Y\lvert0\rangle=i\lvert1\rangle, \qquad Y\lvert1\rangle=-i\lvert0\rangle.$$
+
+$$
+Y=\begin{pmatrix}0&-i\\ i&0\end{pmatrix},
+\qquad i=\sqrt{-1}.
+$$
+
+$$
+Y\lvert0\rangle=i\lvert1\rangle,
+\qquad
+Y\lvert1\rangle=-i\lvert0\rangle.
+$$
+
 | Input | $X$ | $Y$ |
 | --- | --- | --- |
 | $\lvert0\rangle$ | $\lvert1\rangle$ | $i\lvert1\rangle$ |
@@ -804,12 +920,28 @@ For now: **$X$ flips the bit; $Y$ flips the bit and attaches phase factors** $\p
 ### 6.4 $Z$ gate — phase, not bit
 
 $Z$ is central for understanding **phase** in circuits (and links to §8 as $P(\pi)$):
-$$Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$
-$$Z\lvert0\rangle=\lvert0\rangle, \qquad Z\lvert1\rangle=-\lvert1\rangle.$$
+
+$$
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+$$
+
+$$
+Z\lvert0\rangle=\lvert0\rangle,
+\qquad
+Z\lvert1\rangle=-\lvert1\rangle.
+$$
+
 On $\lvert0\rangle$ or $\lvert1\rangle$ alone, an immediate **$Z$ measurement** gives the same 0/1 statistics as before — the minus sign is **relative phase** on the $\lvert1\rangle$ amplitude.
 
 On a superposition,
-$$Z\lvert+\rangle =\frac{Z\lvert0\rangle+Z\lvert1\rangle}{\sqrt2} =\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2} =\lvert-\rangle.$$
+
+$$
+Z\lvert+\rangle
+=\frac{Z\lvert0\rangle+Z\lvert1\rangle}{\sqrt2}
+=\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}
+=\lvert-\rangle.
+$$
+
 So **$Z$ turns $\lvert+\rangle$ into $\lvert-\rangle$** — a **phase flip** between the two branches.
 
 **“No classical meaning”.** $Z\lvert0\rangle=\lvert0\rangle$ and $Z\lvert1\rangle=-\lvert1\rangle$ look like “nothing changed” if you only ask for a $Z$ readout right away (probabilities unchanged). But when the qubit is in superposition, $Z$ changes **relative phase**, which later gates and measurements in other bases can detect. Example from the slide:
@@ -836,7 +968,11 @@ From earlier lectures, the **Bloch sphere** pictures a single-qubit state with a
 The slide collects rules used to **rewrite** sequences of Paulis.
 
 **Same gate twice → identity.**
-$$X^2=Y^2=Z^2=I.$$
+
+$$
+X^2=Y^2=Z^2=I.
+$$
+
 Example: $X\lvert0\rangle=\lvert1\rangle$, then $X\lvert1\rangle=\lvert0\rangle$, so $XX\lvert0\rangle=\lvert0\rangle$ and **$XX=I$** (similarly $YY=I$, $ZZ=I$).
 
 | Before | After |
@@ -848,13 +984,25 @@ Example: $X\lvert0\rangle=\lvert1\rangle$, then $X\lvert1\rangle=\lvert0\rangle$
 That is the simplest form of **circuit simplification**.
 
 **Products of two different Paulis** (matrix multiply, same order as applying the **rightmost** gate first on the ket — consistent with §4.3):
-$$XY=iZ,\qquad YZ=iX,\qquad ZX=iY.$$
+
+$$
+XY=iZ,\qquad YZ=iX,\qquad ZX=iY.
+$$
+
 So a string such as $X$ then $Y$ can be replaced by a single $Z$ up to the factor $i$. Also
-$$YX=-iZ$$
+
+$$
+YX=-iZ
+$$
+
 because order matters.
 
 **Anticommutation.** Swapping two **different** Paulis introduces a minus sign:
-$$XZ=-ZX,\qquad XY=-YX,\qquad YZ=-ZY.$$
+
+$$
+XZ=-ZX,\qquad XY=-YX,\qquad YZ=-ZY.
+$$
+
 Check: $XY=iZ$ and $YX=-iZ$ give $XY=-YX$.
 
 | Same Pauli twice | Different Paulis |
@@ -883,7 +1031,13 @@ The professor notes that **$I$, $X$, $Y$, $Z$** behave like a small **algebra** 
 Strictly, $\{I,X,Y,Z\}$ alone is **not closed** under matrix multiply — products can pick up **$i$** or **$-1$**. The full **Pauli group** (16 elements) includes $\{\pm1,\pm i\}$ times each Pauli. For this course, the practical goal is the **multiplication and cancellation rules** in §6.6, not memorising all 16 elements.
 
 **Matrices for reference.**
-$$X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$
+
+$$
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+$$
+
 ### 6.9 Summary
 
 For an input state $\alpha\lvert0\rangle+\beta\lvert1\rangle$:
@@ -912,13 +1066,39 @@ Three ideas anchor this slide (the Bloch geometry is often the stumbling block, 
 ### 7.1 What does the Hadamard gate do?
 
 The computational basis is
-$$\lvert0\rangle=\begin{pmatrix}1\\0\end{pmatrix}, \qquad \lvert1\rangle=\begin{pmatrix}0\\1\end{pmatrix}.$$
+
+$$
+\lvert0\rangle=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+\lvert1\rangle=\begin{pmatrix}0\\1\end{pmatrix}.
+$$
+
 The Hadamard matrix is
-$$H=\frac{1}{\sqrt2} \begin{pmatrix} 1&1\\ 1&-1 \end{pmatrix}.$$
+
+$$
+H=\frac{1}{\sqrt2}
+\begin{pmatrix}
+1&1\\
+1&-1
+\end{pmatrix}.
+$$
+
 Memorising the entries can wait; the **actions on $\lvert0\rangle$ and $\lvert1\rangle$** are the priority:
-$$\boxed{H\lvert0\rangle=\lvert+\rangle}, \qquad \boxed{H\lvert1\rangle=\lvert-\rangle},$$
+
+$$
+\boxed{H\lvert0\rangle=\lvert+\rangle},
+\qquad
+\boxed{H\lvert1\rangle=\lvert-\rangle},
+$$
+
 with
-$$\lvert+\rangle=\frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2}, \qquad \lvert-\rangle=\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}.$$
+
+$$
+\lvert+\rangle=\frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2},
+\qquad
+\lvert-\rangle=\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}.
+$$
+
 In words:
 
 - $\lvert0\rangle \xrightarrow{H} \lvert+\rangle$ — equal superposition.
@@ -940,9 +1120,21 @@ A **basis** is a set of states used to describe or distinguish qubits.
 **$X$ basis (Hadamard):** $\{\lvert+\rangle,\lvert-\rangle\}$.
 
 Forward:
-$$H\lvert0\rangle=\lvert+\rangle, \qquad H\lvert1\rangle=\lvert-\rangle.$$
+
+$$
+H\lvert0\rangle=\lvert+\rangle,
+\qquad
+H\lvert1\rangle=\lvert-\rangle.
+$$
+
 Reverse (because $H^2=I$, previewed in §7.3):
-$$H\lvert+\rangle=\lvert0\rangle, \qquad H\lvert-\rangle=\lvert1\rangle.$$
+
+$$
+H\lvert+\rangle=\lvert0\rangle,
+\qquad
+H\lvert-\rangle=\lvert1\rangle.
+$$
+
 So **$H$ maps $Z$ basis ↔ $X$ basis**. Applying $H$ again returns to the $Z$ basis picture. The professor’s phrase:
 
 **“It swaps the $Z$ and $X$ bases.”**
@@ -953,16 +1145,32 @@ So **$H$ maps $Z$ basis ↔ $X$ basis**. Applying $H$ again returns to the $Z$ b
 | $X \to Z$ | $H\lvert+\rangle=\lvert0\rangle$, $H\lvert-\rangle=\lvert1\rangle$ |
 
 ### 7.3 Why $H^2=I$
-$$H^2 = HH = I.$$
+
+$$
+H^2 = HH = I.
+$$
+
 Applying **Hadamard twice** restores the original state.
 
 Example on $\lvert0\rangle$:
-$$H\lvert0\rangle=\lvert+\rangle, \qquad H\lvert+\rangle=\lvert0\rangle \quad\Rightarrow\quad HH\lvert0\rangle=\lvert0\rangle.$$
+
+$$
+H\lvert0\rangle=\lvert+\rangle,
+\qquad
+H\lvert+\rangle=\lvert0\rangle
+\quad\Rightarrow\quad
+HH\lvert0\rangle=\lvert0\rangle.
+$$
+
 On $\lvert1\rangle$:
-$$H\lvert1\rangle=\lvert-\rangle, \qquad H\lvert-\rangle=\lvert1\rangle.$$
-So 
-$$\boxed{H^2=I}$$
-. Think of $H$ as a **reversible change of basis** between $Z$ and $X$.
+
+$$
+H\lvert1\rangle=\lvert-\rangle,
+\qquad
+H\lvert-\rangle=\lvert1\rangle.
+$$
+
+So $\boxed{H^2=I}$. Think of $H$ as a **reversible change of basis** between $Z$ and $X$.
 
 ### 7.4 The Hadamard gate on the Bloch sphere
 
@@ -980,14 +1188,20 @@ A single qubit is pictured as a **Bloch vector** with axes **$x$**, **$y$**, **$
 
 <LessonEmbed
   src="/quantum-mechanics/module-04-qc-foundations-continued/assets/07_hadamard_bloch_sphere_3d.html"
-  title="Hadamard rotation on the Bloch sphere \u2014 six states in 3D"
+  title="Hadamard rotation on the Bloch sphere — six states in 3D"
   minHeight={680}
 />
 
 Use the **Bloch explorer** at the end of §6 to see Pauli turns on these axes.
 
 The slide’s geometric claim: **$H$ is a $180^\circ$ rotation** about the axis **halfway between $+x$ and $+z$** (often drawn in red on the diagram). Under that turn:
-$$Z \longleftrightarrow X, \qquad Y \longrightarrow -Y.$$
+
+$$
+Z \longleftrightarrow X,
+\qquad
+Y \longrightarrow -Y.
+$$
+
 So the **$x$** and **$z$** directions trade roles on the sphere, while **$y$** is reversed — another picture of **$X$ ↔ $Z$ basis exchange**. You do not need the full rotation matrix yet; keep the **half-turn about the $x$–$z$ diagonal** as the geometric summary (also §11).
 
 ### 7.5 $X$-basis questions and $Z$-basis measurements (Deutsch–Jozsa)
@@ -1004,7 +1218,13 @@ A **$Z$-basis measurement** on either state gives 50% $\lvert0\rangle$ and 50% $
 **Idea:** convert $X$-basis information into **$Z$-basis** form, then measure in $Z$.
 
 **$H$ does that:**
-$$H\lvert+\rangle=\lvert0\rangle, \qquad H\lvert-\rangle=\lvert1\rangle.$$
+
+$$
+H\lvert+\rangle=\lvert0\rangle,
+\qquad
+H\lvert-\rangle=\lvert1\rangle.
+$$
+
 | Case | Pipeline | $Z$ measurement |
 | --- | --- | --- |
 | Input $\lvert+\rangle$ | $H$ → $\lvert0\rangle$ | Outcome **0** (deterministic) |
@@ -1021,9 +1241,22 @@ Practical rule: to **measure in the $X$ basis**, apply **$H$**, then measure in 
 ### 7.6 What $H=(X+Z)/\sqrt2$ means
 
 From §6:
-$$X=\begin{pmatrix}0&1\\1&0\end{pmatrix}, \qquad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$
+
+$$
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+$$
+
 Add and scale:
-$$X+Z=\begin{pmatrix}1&1\\1&-1\end{pmatrix}, \qquad \boxed{\mathrm H=\frac{X+Z}{\sqrt2}} =\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.$$
+
+$$
+X+Z=\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad
+\boxed{\mathrm H=\frac{X+Z}{\sqrt2}}
+=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+$$
+
 This **ties $H$ to Pauli $X$ and $Z$** and matches the **rotation axis halfway between $x$ and $z$**.
 
 **Important:** $H=(X+Z)/\sqrt2$ is an **operator identity**, not a recipe “apply $X$, then apply $Z$” on hardware to build $H$.
@@ -1031,7 +1264,13 @@ This **ties $H$ to Pauli $X$ and $Z$** and matches the **rotation axis halfway b
 ### 7.7 Pauli algebra and circuit simplification (recap)
 
 §6 gave anticommutation and products, for example:
-$$XZ=-ZX, \qquad ZX=iY.$$
+
+$$
+XZ=-ZX,
+\qquad
+ZX=iY.
+$$
+
 Those rules let you **replace gate sequences** instead of stacking redundant Paulis — fewer pulses and less exposure to decoherence (§6.7).
 
 Example: a diagram order **$X$ then $Z$** corresponds to the matrix product **$ZX=iY$** (§4.3). The factor $i$ is a **global phase** when $Y$ acts alone on the ket, so for measurement statistics the composite step is often treated like **$Y$** up to phase.
@@ -1039,7 +1278,14 @@ Example: a diagram order **$X$ then $Z$** corresponds to the matrix product **$Z
 The slide revisits Pauli relations because **$H$ itself is built from $X$ and $Z$** — the same algebra you will use to simplify circuits around Hadamards (for example $HXH=Z$ in §18).
 
 **Reference (full §7 story in one place):**
-$$H=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix} =\frac{X+Z}{\sqrt2}, \quad H^2=I.$$
+
+$$
+H=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}
+=\frac{X+Z}{\sqrt2},
+\quad
+H^2=I.
+$$
+
 ### 7.9 Check your understanding
 
 
@@ -1060,7 +1306,13 @@ $$H=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix} =\frac{X+Z}{\sqrt2}, \
 ### 8.1 What phase means
 
 From §7 and §4.4 you already know:
-$$\lvert+\rangle=\frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2}, \qquad \lvert-\rangle=\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}.$$
+
+$$
+\lvert+\rangle=\frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2},
+\qquad
+\lvert-\rangle=\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}.
+$$
+
 The only difference is the **sign** between the $\lvert0\rangle$ and $\lvert1\rangle$ terms — **relative phase**. Phase matters because later gates **interfere** amplitudes differently (§4.4: order of $S$ and $H$ changes the outcome even when immediate $Z$ odds look identical).
 
 Example: for $\lvert\psi\rangle=(\lvert0\rangle+\lvert1\rangle)/\sqrt2$ or $(\lvert0\rangle-\lvert1\rangle)/\sqrt2$, **$P(0)=P(1)=50\%$** in both cases, but the states are not the same. Phase gates exploit that distinction in algorithms.
@@ -1068,9 +1320,18 @@ Example: for $\lvert\psi\rangle=(\lvert0\rangle+\lvert1\rangle)/\sqrt2$ or $(\lv
 ### 8.2 What is a phase gate?
 
 The general **phase gate** on the slide is
-$$P(\phi)=\begin{pmatrix}1&0\\0&e^{i\phi}\end{pmatrix} =\operatorname{diag}(1,e^{i\phi}).$$
+
+$$
+P(\phi)=\begin{pmatrix}1&0\\0&e^{i\phi}\end{pmatrix}
+=\operatorname{diag}(1,e^{i\phi}).
+$$
+
 Write a qubit as $\lvert\psi\rangle=a\lvert0\rangle+b\lvert1\rangle$. Then
-$$P(\phi)\lvert\psi\rangle=a\lvert0\rangle+be^{i\phi}\lvert1\rangle.$$
+
+$$
+P(\phi)\lvert\psi\rangle=a\lvert0\rangle+be^{i\phi}\lvert1\rangle.
+$$
+
 - The $\lvert0\rangle$ amplitude is unchanged.
 - The $\lvert1\rangle$ amplitude is multiplied by $e^{i\phi}$.
 
@@ -1084,7 +1345,11 @@ $$P(\phi)\lvert\psi\rangle=a\lvert0\rangle+be^{i\phi}\lvert1\rangle.$$
 On the Bloch sphere, the state vector **rotates about $+z$** by angle $\phi$. **$Z$**, **$S$** and **$T$** are the special cases $\phi=\pi$, $\pi/2$, and $\pi/4$.
 
 ### 8.3 The phase ladder: $T$, $S$ and $Z$
-$$P(\phi)=\begin{pmatrix}1&0\\0&e^{i\phi}\end{pmatrix}.$$
+
+$$
+P(\phi)=\begin{pmatrix}1&0\\0&e^{i\phi}\end{pmatrix}.
+$$
+
 Pick $\phi$ to name the gate:
 
 | Gate | Definition | Phase on $\lvert1\rangle$ |
@@ -1095,25 +1360,39 @@ Pick $\phi$ to name the gate:
 
 #### 8.3.1 $Z$ — $180^\circ$
 
-From §6: 
-$$Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}=P(\pi)$$
- because $e^{i\pi}=-1$.
-$$Z\lvert+\rangle=\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}=\lvert-\rangle.$$
-**
-$$\boxed{Z\lvert+\rangle=\lvert-\rangle}$$
-** — a half-turn in phase on the equator.
+From §6: $Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}=P(\pi)$ because $e^{i\pi}=-1$.
+
+$$
+Z\lvert+\rangle=\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}=\lvert-\rangle.
+$$
+
+**$\boxed{Z\lvert+\rangle=\lvert-\rangle}$** — a half-turn in phase on the equator.
 
 #### 8.3.2 $S$ — $90^\circ$
-$$S=P(\pi/2)=\begin{pmatrix}1&0\\0&i\end{pmatrix}, \qquad e^{i\pi/2}=i.$$
-$$S\lvert+\rangle=\frac{\lvert0\rangle+i\lvert1\rangle}{\sqrt2}=\lvert{+i}\rangle.$$
-**
-$$\boxed{S\lvert+\rangle=\lvert{+i}\rangle}$$
-** — $90^\circ$ about $z$ (slide’s green-arrow picture).
+
+$$
+S=P(\pi/2)=\begin{pmatrix}1&0\\0&i\end{pmatrix},
+\qquad e^{i\pi/2}=i.
+$$
+
+$$
+S\lvert+\rangle=\frac{\lvert0\rangle+i\lvert1\rangle}{\sqrt2}=\lvert{+i}\rangle.
+$$
+
+**$\boxed{S\lvert+\rangle=\lvert{+i}\rangle}$** — $90^\circ$ about $z$ (slide’s green-arrow picture).
 
 #### 8.3.3 $T$ — $45^\circ$
-$$T=P(\pi/4)=\begin{pmatrix}1&0\\0&e^{i\pi/4}\end{pmatrix}.$$
+
+$$
+T=P(\pi/4)=\begin{pmatrix}1&0\\0&e^{i\pi/4}\end{pmatrix}.
+$$
+
 Euler’s formula: $e^{i\theta}=\cos\theta+i\sin\theta$, so $e^{i\pi/4}=(1+i)/\sqrt2$.
-$$T\lvert+\rangle=\frac{\lvert0\rangle+e^{i\pi/4}\lvert1\rangle}{\sqrt2}.$$
+
+$$
+T\lvert+\rangle=\frac{\lvert0\rangle+e^{i\pi/4}\lvert1\rangle}{\sqrt2}.
+$$
+
 The $\lvert0\rangle$ branch is unchanged; the $\lvert1\rangle$ branch picks up **$45^\circ$** phase (slide’s blue arrow). Deeper intuition for $T$ in the circuit-model overview: §2.3 (`t_gate_explainer.html`).
 
 **Summary on $\lvert+\rangle$:**
@@ -1152,8 +1431,17 @@ The state **stays on the equator** for these phase gates on $\lvert+\rangle$ —
 ### 8.5 Why $Z$-basis probabilities do not change
 
 For $\lvert+\rangle$, $P(0)=P(1)=1/2$. After **$T$**:
-$$T\lvert+\rangle=\frac{\lvert0\rangle+e^{i\pi/4}\lvert1\rangle}{\sqrt2}.$$
-$$P(0)=\left|\frac{1}{\sqrt2}\right|^2=\frac12, \qquad P(1)=\left|\frac{e^{i\pi/4}}{\sqrt2}\right|^2=\frac12,$$
+
+$$
+T\lvert+\rangle=\frac{\lvert0\rangle+e^{i\pi/4}\lvert1\rangle}{\sqrt2}.
+$$
+
+$$
+P(0)=\left|\frac{1}{\sqrt2}\right|^2=\frac12,
+\qquad
+P(1)=\left|\frac{e^{i\pi/4}}{\sqrt2}\right|^2=\frac12,
+$$
+
 because **$\lvert e^{i\phi}\rvert=1$**. The same logic holds for **$S$** and **$Z$** immediately after the gate.
 
 | Stage | $P(0)$ | $P(1)$ |
@@ -1169,21 +1457,17 @@ Rotations about the **same** axis **add** when gates are composed (same conventi
 
 | Identity | Angle picture |
 | --- | --- |
-| 
-$$\boxed{T^2=S}$$
- | $45^\circ+45^\circ=90^\circ$ |
-| 
-$$\boxed{S^2=Z}$$
- | $90^\circ+90^\circ=180^\circ$ |
-| 
-$$\boxed{Z^2=I}$$
- | $180^\circ+180^\circ=360^\circ$ (full turn) |
-| 
-$$\boxed{T^8=I}$$
- | $8\times 45^\circ=360^\circ$ |
+| $\boxed{T^2=S}$ | $45^\circ+45^\circ=90^\circ$ |
+| $\boxed{S^2=Z}$ | $90^\circ+90^\circ=180^\circ$ |
+| $\boxed{Z^2=I}$ | $180^\circ+180^\circ=360^\circ$ (full turn) |
+| $\boxed{T^8=I}$ | $8\times 45^\circ=360^\circ$ |
 
 **Phase ladder (conceptual):**
-$$T \xrightarrow{\times 2} S \xrightarrow{\times 2} Z \xrightarrow{\times 2} I.$$
+
+$$
+T \xrightarrow{\times 2} S \xrightarrow{\times 2} Z \xrightarrow{\times 2} I.
+$$
+
 Like §6 Pauli cancellations, these identities **simplify circuits** (replace eight $T$’s by $I$, two $T$’s by one $S$, and so on).
 
 ### 8.7 Why $T$ is also called the $\pi/8$ gate
@@ -1191,7 +1475,11 @@ Like §6 Pauli cancellations, these identities **simplify circuits** (replace ei
 **$T$** applies **$45^\circ=\pi/4$** phase to the $\lvert1\rangle$ branch via $e^{i\pi/4}$.
 
 In the **$R_z$** convention (§9), one often writes
-$$T=e^{i\pi/8}R_z(\pi/4),$$
+
+$$
+T=e^{i\pi/8}R_z(\pi/4),
+$$
+
 where **$e^{i\pi/8}$** is a **global phase** (invisible to $Z$ probabilities). The **$\pi/8$** name comes from that factor and the **half-angle** bookkeeping inside $R_z$, not from forgetting that the **Bloch** turn is $\pi/4$. For now: **$T$ = $45^\circ$ phase gate**, nicknamed **$\pi/8$ gate**.
 
 ### 8.8 Phase ladder on the Bloch sphere (interactive)
@@ -1220,11 +1508,28 @@ Statevector(qc)
 ~~~
 
 Steps:
-$$\lvert0\rangle \xrightarrow{H} \lvert+\rangle \xrightarrow{T} \frac{\lvert0\rangle+e^{i\pi/4}\lvert1\rangle}{\sqrt2}.$$
+
+$$
+\lvert0\rangle \xrightarrow{H} \lvert+\rangle
+\xrightarrow{T}
+\frac{\lvert0\rangle+e^{i\pi/4}\lvert1\rangle}{\sqrt2}.
+$$
+
 Column vector:
-$$\begin{pmatrix}1/\sqrt2\\ e^{i\pi/4}/\sqrt2\end{pmatrix}, \qquad e^{i\pi/4}=\frac{1+i}{\sqrt2}.$$
+
+$$
+\begin{pmatrix}1/\sqrt2\\ e^{i\pi/4}/\sqrt2\end{pmatrix},
+\qquad
+e^{i\pi/4}=\frac{1+i}{\sqrt2}.
+$$
+
 Numerically:
-$$\boxed{\begin{pmatrix}1/\sqrt2 \\ (1+i)/2\end{pmatrix} \approx \begin{pmatrix}0.707 \\ 0.5+0.5i\end{pmatrix}}.$$
+
+$$
+\boxed{\begin{pmatrix}1/\sqrt2 \\ (1+i)/2\end{pmatrix}
+\approx \begin{pmatrix}0.707 \\ 0.5+0.5i\end{pmatrix}}.
+$$
+
 The second amplitude is **complex** because **$T$** inserted phase; magnitudes still give 50/50 in $Z$.
 
 ## 9. Rotation gates and the half-angle
@@ -1232,7 +1537,16 @@ The second amplitude is **complex** because **$T$** inserted phase; magnitudes s
 *Slide 10.*
 
 A rotation about a Pauli axis uses an angle $\theta$ in the sphere picture and $\theta/2$ inside the formula. Here $R_x(\theta)$ means a turn by $\theta$ about $x$.
-$$R_x(\theta)=\cos(\theta/2)I-i\sin(\theta/2)X,\quad R_y(\theta)=\begin{pmatrix} \cos(\theta/2)&-\sin(\theta/2)\\ \sin(\theta/2)&\cos(\theta/2) \end{pmatrix},\quad R_z(\theta)=\begin{pmatrix}e^{-i\theta/2}&0\\0&e^{i\theta/2}\end{pmatrix}.$$
+
+$$
+R_x(\theta)=\cos(\theta/2)I-i\sin(\theta/2)X,\quad
+R_y(\theta)=\begin{pmatrix}
+\cos(\theta/2)&-\sin(\theta/2)\\
+\sin(\theta/2)&\cos(\theta/2)
+\end{pmatrix},\quad
+R_z(\theta)=\begin{pmatrix}e^{-i\theta/2}&0\\0&e^{i\theta/2}\end{pmatrix}.
+$$
+
 Follow the first column of $R_y(\theta)$. Starting from the north pole $\lvert0\rangle$, a $90^\circ$ turn gives $(\lvert0\rangle+\lvert1\rangle)/\sqrt2$ because the sine and cosine are evaluated at $45^\circ$. A $180^\circ$ turn gives $\lvert1\rangle$. The Bloch height is
 $\cos^2(\theta/2)-\sin^2(\theta/2)=\cos\theta$.
 
@@ -1268,9 +1582,19 @@ The lecture previews a way to build an arbitrary single-qubit turn using rotatio
 *Slide 13.*
 
 With a top control and bottom target, CNOT sends $\lvert a,b\rangle$ to $\lvert a,a\oplus b\rangle$, where $\oplus$ means XOR. It swaps the $10$ and $11$ basis states. CZ keeps all four basis labels and multiplies the amplitude of $\lvert11\rangle$ by $-1$.
-$$\operatorname{CZ}=\operatorname{diag}(1,1,1,-1) =P_0\otimes I+P_1\otimes Z,\qquad P_j=\lvert j\rangle\langle j\rvert.$$
+
+$$
+\operatorname{CZ}=\operatorname{diag}(1,1,1,-1)
+=P_0\otimes I+P_1\otimes Z,\qquad
+P_j=\lvert j\rangle\langle j\rvert.
+$$
+
 CZ is symmetric under swapping its wires because “both bits are $1$” is a symmetric condition. To obtain CNOT, put $H$ on the target before and after CZ. If the control is $0$, the target sees $HIH=I$. If it is $1$, the target sees $HZH=X$.
-$$\operatorname{CNOT}=(I\otimes H)\operatorname{CZ}(I\otimes H).$$
+
+$$
+\operatorname{CNOT}=(I\otimes H)\operatorname{CZ}(I\otimes H).
+$$
+
 ![Two equivalent circuits, CNOT and CZ sandwiched between Hadamards on the target.](/quantum-mechanics/module-04-qc-foundations-continued/assets/05_cnot_from_cz.png)
 
 ## 13. Controlled-$U$ and phase kickback
@@ -1278,9 +1602,18 @@ $$\operatorname{CNOT}=(I\otimes H)\operatorname{CZ}(I\otimes H).$$
 *Slide 14.*
 
 A controlled-$U$ applies $I$ to the target in the control-$0$ branch and $U$ in the control-$1$ branch. The control value is preserved. Both branches evolve coherently if the control is in a superposition.
-$$C(U)=P_0\otimes I+P_1\otimes U.$$
+
+$$
+C(U)=P_0\otimes I+P_1\otimes U.
+$$
+
 Suppose the target is an eigenstate $\lvert u\rangle$ with $U\lvert u\rangle=e^{i\phi}\lvert u\rangle$. Only the control-$1$ branch picks up that phase.
-$$C(U)(\alpha\lvert0\rangle+\beta\lvert1\rangle)\lvert u\rangle =(\alpha\lvert0\rangle+\beta e^{i\phi}\lvert1\rangle)\lvert u\rangle.$$
+
+$$
+C(U)(\alpha\lvert0\rangle+\beta\lvert1\rangle)\lvert u\rangle
+=(\alpha\lvert0\rangle+\beta e^{i\phi}\lvert1\rangle)\lvert u\rangle.
+$$
+
 The shared target ket factors out. The phase now appears on the control’s second amplitude. In the earlier Deutsch example, $U=X$ and $\lvert u\rangle=\lvert-\rangle$, so $X\lvert-\rangle=-\lvert-\rangle$ and the phase is a minus sign.
 
 ![Phase kickback animation. On branch zero the target sees identity, on branch one it sees U, and the resulting phase attaches to branch one.](/quantum-mechanics/module-04-qc-foundations-continued/assets/06_controlled_kickback.gif)
@@ -1292,7 +1625,11 @@ A useful distinction from the poll is that $U$ and $e^{i\gamma}U$ are globally e
 *Slide 15.*
 
 Toffoli, also written CCX or CCNOT, has two controls and one target. It flips the target if both controls are $1$.
-$$\lvert a,b,c\rangle\longmapsto\lvert a,b,c\oplus ab\rangle.$$
+
+$$
+\lvert a,b,c\rangle\longmapsto\lvert a,b,c\oplus ab\rangle.
+$$
+
 Among the eight basis strings, only $110$ and $111$ are swapped. A solid control dot means “fires on $1$”. An open dot means “fires on $0$”. An open control can be implemented by placing $X$ on its wire before and after the usual solid control. With more controls, the target flips only when all specified conditions hold.
 
 ## 15. Measuring in another basis
@@ -1349,7 +1686,11 @@ The lecture then collects identities a compiler can use to rewrite gates.
 **Reverse a CNOT.** Put $H$ on both wires before and after CNOT. This switches which wire is the control. To see it, first write CNOT as CZ with $H$ on its target on both sides. The added target Hadamards cancel in pairs, and the added Hadamards on the other wire make that wire the new target. This works because CZ is symmetric.
 
 **Make a SWAP.** Apply CNOT top to bottom, then bottom to top, then top to bottom. Track the two bits.
-$$(a,b)\to(a,a\oplus b)\to(b,a\oplus b)\to(b,a).$$
+
+$$
+(a,b)\to(a,a\oplus b)\to(b,a\oplus b)\to(b,a).
+$$
+
 For example, $01\to01\to11\to10$. Because the identity holds on each basis string, linearity makes it hold for superpositions too.
 
 ![Animation tracing the three CNOT gates that swap input 01 to output 10.](/quantum-mechanics/module-04-qc-foundations-continued/assets/09_swap_three_cnots.gif)
@@ -1380,7 +1721,11 @@ A unitary has an inverse. It also preserves inner products, so it must send dist
 *Slide 24.*
 
 Keep both inputs and use a third bit $c$ as a target. XOR the answer into that target.
-$$(a,b,c)\longmapsto(a,b,c\oplus ab).$$
+
+$$
+(a,b,c)\longmapsto(a,b,c\oplus ab).
+$$
+
 With $c=0$, the last bit becomes the AND result $ab$. With $c=1$, it becomes $1\oplus ab$, which is NAND. Running the same operation again gives $c\oplus ab\oplus ab=c$. The embedding preserves enough information to go backwards. This is exactly Toffoli.
 
 The slide connects reversible logic to Landauer’s principle. Ideally erasing an unknown, equally likely bit at temperature $T$ releases at least $k_BT\ln2$ of heat. Logical reversibility avoids the erasure step in this model. An actual device still has costs for controlling, operating and reading its gates.
@@ -1411,7 +1756,11 @@ NOT, CNOT, Toffoli and Fredkin are their own inverses. Toffoli with fixed input 
 The synthesis recipe starts by writing the function as an XOR of AND terms. Apply one multi-controlled $X$ to the **same** target for each term. Each gate toggles the target when its term evaluates to $1$. Together they XOR the function value into the target.
 
 For three bits, majority returns $1$ if at least two inputs are $1$.
-$$\operatorname{MAJ}(x_1,x_2,x_3)=x_1x_2\oplus x_1x_3\oplus x_2x_3.$$
+
+$$
+\operatorname{MAJ}(x_1,x_2,x_3)=x_1x_2\oplus x_1x_3\oplus x_2x_3.
+$$
+
 | Input type | Number of AND terms that are $1$ | Majority bit |
 | --- | --- | --- |
 | No ones or just one one | 0 | 0 |

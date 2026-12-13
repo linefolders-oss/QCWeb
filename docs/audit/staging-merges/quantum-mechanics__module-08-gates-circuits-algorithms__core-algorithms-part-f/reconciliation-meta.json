@@ -1,0 +1,37 @@
+{
+  "lesson_id": "quantum-mechanics/module-08-gates-circuits-algorithms/core-algorithms-part-f",
+  "title": null,
+  "destination_mdx": "quantum-mechanics/module-08-gates-circuits-algorithms/core-algorithms-part-f.mdx",
+  "lesson_url_path": "/quantum-mechanics/module-08-gates-circuits-algorithms/core-algorithms-part-f/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "linefolders_lesson_embed_markup",
+    "missing_images_in_linefolders",
+    "missing_images_on_website",
+    "website_specific_components_or_imports"
+  ],
+  "recommended_decision": "adopt_linefolders_as_is",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Body parity after conversion; site keeps imports/embed wrappers.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\ClassNotes\\08 Gates, Circuit Design And Core Algorithms\\01 Core Algorithms (Part F)\\notes\\lecture-notes.md",
+  "source_sha256": "2dd1585781d2b77728c90d7f8d7aa1af51fe6505cd32519ed87552a95b0f9b86",
+  "destination_sha256": "55aa2d44fb4d224de76d405ac449bef8ad7ec1fc810d8093ce9c2b23fabbb05b",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\quantum-mechanics__module-08-gates-circuits-algorithms__core-algorithms-part-f\\proposed-merge.md",
+  "proposed_content_sha256": "aa86e4a7ba70b0a89c984435695fc7bacb91358d32084909517848c0274b097f",
+  "obsidian_historical_path": null,
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.9344,
+  "word_counts": {
+    "converted_linefolders": 12027,
+    "published_mdx_body": 11893,
+    "obsidian_historical": 0
+  },
+  "sections_added_from_website": [],
+  "sections_linefolders_only": [],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "identical": 15
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\quantum-mechanics__module-08-gates-circuits-algorithms__core-algorithms-part-f"
+}

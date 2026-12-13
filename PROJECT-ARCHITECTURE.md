@@ -239,7 +239,7 @@ Interactive lessons depend on files under `public/`. **These paths must be commi
 | `python scripts/migrate-qm-module-04.py --sync-assets` | QM module 04 |
 | `python scripts/migrate-qm-modules-05-08.py --sync-assets` | QM modules 05–08 |
 
-Requires local access to `C:\Personal\QuantumMechanics\Obsidian\MyLearningNotes` at the paths baked into the migration scripts.
+**Daily workflow** uses Linefolders via `npm run sync:content` (see `docs/CONTENT-SYNC-USER-GUIDE.md`). Legacy `migrate-*.py` scripts still mention the read-only vault archive; they are not required for publication. Production apply requires `--approved-plan` and `QM_SYNC_ALLOW_PRODUCTION_APPLY=1`.
 
 ### Verification
 

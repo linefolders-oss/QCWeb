@@ -1,0 +1,1 @@
+Manual merge required; snapshots in staging folder

@@ -1,0 +1,35 @@
+{
+  "lesson_id": "quantum-mechanics/module-03-qc-foundations/qc-foundations-linear-algebra-package",
+  "title": null,
+  "destination_mdx": "quantum-mechanics/module-03-qc-foundations/qc-foundations-linear-algebra-package.mdx",
+  "lesson_url_path": "/quantum-mechanics/module-03-qc-foundations/qc-foundations-linear-algebra-package/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "mathematical_notation_conversion",
+    "website_specific_components_or_imports"
+  ],
+  "recommended_decision": "adopt_linefolders_as_is",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Body parity after conversion; site keeps imports/embed wrappers.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\ClassNotes\\03 QC Foundations\\03 QC Foundations\\03 QC Foundations.md",
+  "source_sha256": "65685bfc9bd41e3600c4710ca63ce10e35880c4eebb6b3ca8968d5d12f450b99",
+  "destination_sha256": "6e4bbcc5fd19e6a5b65d9d1315d63d5073e769ff4eea3ee39d45ee90098162ca",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\quantum-mechanics__module-03-qc-foundations__qc-foundations-linear-algebra-package\\proposed-merge.md",
+  "proposed_content_sha256": "ef6998a39c97a99491dc6ae2562b42ae0736bc8f2d7cdea31e0b4f88f5f2093d",
+  "obsidian_historical_path": "C:\\Personal\\QuantumMechanics\\Obsidian\\MyLearningNotes\\02-Quantum-Mechanics-Class-Notes\\03-QC-Foundations\\03 Problem Solving on QC Foundations Corrected Transcription.md",
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.9623,
+  "word_counts": {
+    "converted_linefolders": 12691,
+    "published_mdx_body": 12123,
+    "obsidian_historical": 8359
+  },
+  "sections_added_from_website": [],
+  "sections_linefolders_only": [],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "identical": 30
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\quantum-mechanics__module-03-qc-foundations__qc-foundations-linear-algebra-package"
+}

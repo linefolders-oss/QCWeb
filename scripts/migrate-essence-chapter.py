@@ -13,10 +13,16 @@ import shutil
 import sys
 from pathlib import Path
 
-LEGACY_ELA = Path(
-    r"C:\Personal\QuantumMechanics\Obsidian\MyLearningNotes"
-    r"\01-Basic-Mathematics\Essence of linear algebra"
-)
+_SCRIPTS = Path(__file__).resolve().parent
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+
+from content_sync.assets import copy_and_patch_html as _shared_copy_and_patch_html
+from content_sync.cli_bootstrap import add_source_root_argument, apply_source_root_from_args
+from content_sync.migration_paths import essence_root, resolve_notes_file
+from content_sync.write_guard import exit_if_write_blocked
+
+# Linefolders Essence root (via content_sync); set with --source-root before use.
 PROJECT = Path(__file__).resolve().parent.parent
 DOCS = PROJECT / "src/content/docs/basic-mathematics/essence-linear-algebra"
 PUBLIC = PROJECT / "public/basic-mathematics/essence-linear-algebra"
@@ -202,25 +208,23 @@ def estimate_min_height(html_name: str, title: str) -> int:
 
 
 def copy_and_patch_html(src: Path, dest: Path) -> None:
-    text = src.read_text(encoding="utf-8")
-    # Legacy vault paths → site /embed/ (regex may miss one-line minified tags)
-    text = re.sub(
-        r'src="(?:\.\./)+04-Shared-Resources/embed/qm-embed-child\.js"',
-        'src="/embed/qm-embed-child.js"',
-        text,
-        flags=re.IGNORECASE,
+    _shared_copy_and_patch_html(src, dest)
+
+
+def _chapter_notes_path(legacy_dir: Path) -> Path:
+    found = resolve_notes_file(
+        "notes/lecture-notes.md",
+        "notes/notes.md",
+        base=legacy_dir,
     )
-    text = EMBED_SCRIPT_OLD.sub(EMBED_SCRIPT_NEW, text)
-    if "/embed/qm-embed-child.js" not in text:
-        if "</body>" in text:
-            text = text.replace("</body>", f"{EMBED_SCRIPT_NEW}\n</body>")
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(text, encoding="utf-8")
+    if found:
+        return found
+    raise FileNotFoundError(legacy_dir / "notes/lecture-notes.md")
 
 
 def sync_chapter_public_assets(folder: str, slug: str) -> dict[str, int]:
     """Copy legacy images/ and animations/ into public/ (HTML embed script patched). Read-only on legacy."""
-    legacy_dir = LEGACY_ELA / folder
+    legacy_dir = essence_root() / folder
     public_base = PUBLIC / slug
     counts = {"images": 0, "animations": 0}
     for sub, patch_html in (("images", False), ("animations", True)):
@@ -250,8 +254,8 @@ def sync_all_public_assets() -> list[dict]:
 
 
 def migrate_chapter(folder: str, slug: str, order: int, force: bool) -> dict:
-    legacy_dir = LEGACY_ELA / folder
-    notes = legacy_dir / "notes" / "notes.md"
+    legacy_dir = essence_root() / folder
+    notes = _chapter_notes_path(legacy_dir)
     if not notes.is_file():
         raise FileNotFoundError(notes)
 
@@ -342,6 +346,7 @@ sidebar:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    add_source_root_argument(parser)
     parser.add_argument("chapter", nargs="?", help="Chapter number 01–16, or --all")
     parser.add_argument("--all", action="store_true", help="Migrate 02–16")
     parser.add_argument("--force", action="store_true", help="Overwrite existing MDX (including 01)")
@@ -351,6 +356,8 @@ def main() -> int:
         help="Copy images/animations to public/ only (all chapters 01–16); does not write MDX",
     )
     args = parser.parse_args()
+    apply_source_root_from_args(args)
+    exit_if_write_blocked(force=args.force)
 
     if args.sync_assets:
         for row in sync_all_public_assets():

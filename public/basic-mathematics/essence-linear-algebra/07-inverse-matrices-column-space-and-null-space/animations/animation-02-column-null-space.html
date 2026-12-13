@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Column space, rank and null space</title>
+<style>
+body{font-family:system-ui,Segoe UI,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;background:#f5f8fc;color:#17243a}
+.card{background:white;border:1px solid #d7e1ef;border-radius:14px;padding:16px;margin:14px 0}
+canvas{width:100%;height:370px;background:#fbfdff;border-radius:10px}
+label{display:block;margin:10px 0}input{width:100%;accent-color:#17569b}
+button{padding:9px 14px;border:0;border-radius:8px;background:#174f91;color:white;margin:4px;cursor:pointer}
+.alt{background:#e5edf7;color:#18304e}.math{font-family:ui-monospace,Consolas,monospace;background:#f0f4fa;padding:10px}
+.metric{font-weight:700;font-size:1.1rem}
+</style></head><body>
+<h1>Explore column space, rank and null space</h1>
+<p>Use the simple matrix A = [[1, k], [0, 0]]. Its outputs always lie on the x-axis (so its column space is a line). The null space contains inputs that satisfy x + ky = 0.</p>
+<div class="card">
+<label>Change k: <b id="kv">1</b><input id="k" type="range" min="-3" max="3" step=".25" value="1"></label>
+<p class="math" id="matrix"></p>
+<p class="metric" id="rank"></p><p id="col"></p><p id="null"></p>
+<canvas id="plot" width="900" height="370"></canvas>
+<button id="play">Play</button><button class="alt" id="pause">Pause</button><button class="alt" id="step">Step</button><button class="alt" id="reset">Reset</button>
+</div>
+<div class="card"><b>What you are seeing</b><ul><li>Column space: all possible outputs. Here it is the x-axis.</li><li>Rank: dimension of that output set. Here it is 1.</li><li>Null space: all input vectors mapped to zero. Here it is the line x + ky = 0.</li></ul></div>
+<script>
+const $=id=>document.getElementById(id);let timer=null,phase=0;
+function draw(){
+ let k=+$('k').value;$('kv').textContent=k.toFixed(2);
+ $('matrix').textContent=`A = [[1, ${k.toFixed(2)}], [0, 0]]`;
+ $('rank').textContent='rank(A) = 1 (the column space is a line)';
+ $('col').textContent='Column space: all vectors (u, 0), which form the x-axis.';
+ $('null').textContent=`Null space: x + ${k.toFixed(2)}y = 0. This is the input line that maps to the origin.`;
+ let c=$('plot'),g=c.getContext('2d');g.clearRect(0,0,900,370);let O={x:450,y:185},s=65;
+ g.strokeStyle='#94a3b8';g.lineWidth=2;g.beginPath();g.moveTo(35,O.y);g.lineTo(865,O.y);g.moveTo(O.x,20);g.lineTo(O.x,350);g.stroke();
+ g.fillStyle='#475569';g.font='15px system-ui';g.fillText('output space',18,25);g.fillText('input space',18,345);
+ // x-axis column space
+ g.strokeStyle='#0f9d78';g.lineWidth=8;g.beginPath();g.moveTo(85,O.y);g.lineTo(815,O.y);g.stroke();
+ g.fillStyle='#0f9d78';g.font='bold 17px system-ui';g.fillText('Column space: every output lies on this line',85,O.y-18);
+ // null-space line x + k y = 0 -> x=-ky
+ let dx=1,dy=k===0?0:1;let p1={x:O.x-(-k)*s*3,y:O.y-3*s},p2={x:O.x+(-k)*s*3,y:O.y+3*s};
+ // More direct endpoints with y from -2.4 to 2.4
+ p1={x:O.x-(-k)*s*2.4,y:O.y-2.4*s};p2={x:O.x+(-k)*s*2.4,y:O.y+2.4*s};
+ g.strokeStyle='#2563eb';g.lineWidth=4;g.beginPath();g.moveTo(p1.x,p1.y);g.lineTo(p2.x,p2.y);g.stroke();
+ g.fillStyle='#2563eb';g.font='bold 16px system-ui';g.fillText('Null space: inputs sent to zero',p1.x+10,p1.y+25);
+ g.fillStyle='#17243a';g.beginPath();g.arc(O.x,O.y,5,0,Math.PI*2);g.fill();
+ g.fillStyle='#64748b';g.font='14px system-ui';g.fillText('Green = column space (outputs)',20,55);g.fillText('Blue = null space (inputs)',20,76);
+}
+$('k').addEventListener('input',draw);
+function stop(){if(timer){clearInterval(timer);timer=null}}
+$('pause').onclick=stop;$('reset').onclick=()=>{stop();$('k').value=1;draw()};
+$('step').onclick=()=>{stop();phase=(phase+1)%13;$('k').value=-3+phase*.5;draw()};
+$('play').onclick=()=>{stop();phase=0;timer=setInterval(()=>{phase++;$('k').value=-3+phase*.5;draw();if(phase>=12)stop()},450)};
+draw();
+</script><script src="/embed/qm-embed-child.js" defer></script>
+</body></html>

@@ -16,10 +16,20 @@ import re
 import shutil
 from pathlib import Path
 
-LEGACY_QC = Path(
-    r"C:\Personal\QuantumMechanics\Obsidian\MyLearningNotes"
-    r"\02-Quantum-Mechanics-Class-Notes"
+import sys
+
+_SCRIPTS = Path(__file__).resolve().parent
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+
+from content_sync.cli_bootstrap import add_source_root_argument, apply_source_root_from_args
+from content_sync.migration_paths import (
+    DEFAULT_NOTE_CANDIDATES,
+    module_dir,
+    resolve_notes_file,
 )
+from content_sync.write_guard import exit_if_write_blocked
+
 PROJECT = Path(__file__).resolve().parent.parent
 DOCS = PROJECT / "src/content/docs/quantum-mechanics"
 DOWNLOADS = PROJECT / "public/downloads/quantum-mechanics"
@@ -398,8 +408,18 @@ def lesson_index_lines(mod_url: str, lessons: list, supplements_by_slug: dict) -
     return "\n".join(lines)
 
 
+def resolve_lesson_notes(legacy_dir: Path, notes_rel: str) -> Path:
+    primary = legacy_dir / notes_rel
+    if primary.is_file():
+        return primary
+    found = resolve_notes_file(notes_rel, *DEFAULT_NOTE_CANDIDATES, base=legacy_dir)
+    if found:
+        return found
+    return primary
+
+
 def sync_module_assets(mq, mod: dict) -> dict:
-    legacy_mod = LEGACY_QC / mod["legacy"]
+    legacy_mod = module_dir(mod["num"])
     mod_public = PROJECT / "public/quantum-mechanics" / mod["slug"]
     stats = []
     for row in mod["lessons"]:
@@ -413,7 +433,7 @@ def sync_module_assets(mq, mod: dict) -> dict:
 
 
 def migrate_module(mq, ela, mod: dict, force: bool) -> dict:
-    legacy_mod = LEGACY_QC / mod["legacy"]
+    legacy_mod = module_dir(mod["num"])
     mod_docs = DOCS / mod["slug"]
     mod_url = f"/quantum-mechanics/{mod['slug']}"
     mod_public = PROJECT / "public/quantum-mechanics" / mod["slug"]
@@ -452,8 +472,8 @@ def migrate_module(mq, ela, mod: dict, force: bool) -> dict:
             supplements,
         ) = row
         legacy_dir = legacy_mod / folder
-        legacy_notes = legacy_dir / notes_rel
-        legacy_lesson_dir = legacy_notes.parent
+        legacy_notes = resolve_lesson_notes(legacy_dir, notes_rel)
+        legacy_lesson_dir = legacy_dir if legacy_notes.parent == legacy_dir else legacy_notes.parent
         public_asset_root = mod_public / slug
         public_url_root = f"{mod_url}/{slug}"
         media_root = legacy_dir
@@ -518,10 +538,13 @@ def migrate_module(mq, ela, mod: dict, force: bool) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    add_source_root_argument(parser)
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--sync-assets", action="store_true")
     parser.add_argument("--module", type=int, choices=(5, 6, 7, 8))
     args = parser.parse_args()
+    apply_source_root_from_args(args)
+    exit_if_write_blocked(force=args.force)
     mq = load_migrate_qm()
     targets = [m for m in MODULES if args.module is None or m["num"] == args.module]
 

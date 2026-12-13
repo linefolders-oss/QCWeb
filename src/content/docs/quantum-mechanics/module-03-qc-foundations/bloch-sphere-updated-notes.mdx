@@ -4,7 +4,6 @@ description: "Global vs relative phase, half-angle rule, and measurement on the 
 sidebar:
   order: 4
 ---
-
 # Why do we draw a qubit on a sphere?
 
 ## A complete beginner’s guide: four numbers → two angles → one point
@@ -22,7 +21,15 @@ For now, “pure” means the qubit can be fully described by one ket $|\psi\ran
 We want a picture of **the whole state of one qubit**. The formula contains two complex amplitudes, but we would like to represent its physical content using one point on a sphere.
 
 **At a glance:**
-$$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle \qquad\longrightarrow\qquad |\psi\rangle=\cos\frac{\theta}{2}|0\rangle+e^{i\phi}\sin\frac{\theta}{2}|1\rangle \qquad\longleftrightarrow\qquad \text{one point on the unit Bloch sphere }(\theta,\phi).$$
+
+$$
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle
+\qquad\longrightarrow\qquad
+|\psi\rangle=\cos\frac{\theta}{2}|0\rangle+e^{i\phi}\sin\frac{\theta}{2}|1\rangle
+\qquad\longleftrightarrow\qquad
+\text{one point on the unit Bloch sphere }(\theta,\phi).
+$$
+
 Here $\alpha$ and $\beta$ are complex **amplitudes**; $\theta$ and $\phi$ are real **angles** on the sphere (defined and derived in Sections 3–12). The arrows mean “same physical state, different description.”
 
 We are not making the qubit physically smaller or deleting part of it. We are finding a simpler way to **describe the same state**.
@@ -46,7 +53,11 @@ It helps you see:
 ## 3. Start with the qubit formula, one symbol at a time
 
 We write a pure single-qubit state as a combination of two basis directions $|0\rangle$ and $|1\rangle$, with complex coefficients called **amplitudes**:
-$$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle.$$
+
+$$
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle.
+$$
+
 Here $\alpha$ and $\beta$ are complex numbers (they may have real and imaginary parts). The symbol $i$ denotes $\sqrt{-1}$; we use it when we write complex numbers such as $0.6i$.
 
 | Symbol | Beginner meaning |
@@ -59,25 +70,58 @@ Here $\alpha$ and $\beta$ are complex numbers (they may have real and imaginary 
 | $+$ | Vector addition: combine the two weighted basis vectors. |
 
 In column-vector notation:
-$$|0\rangle=\begin{pmatrix}1\\0\end{pmatrix}, \qquad |1\rangle=\begin{pmatrix}0\\1\end{pmatrix}, \qquad |\psi\rangle=\begin{pmatrix}\alpha\\\beta\end{pmatrix}.$$
+
+$$
+|0\rangle=\begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+|1\rangle=\begin{pmatrix}0\\1\end{pmatrix},
+\qquad
+|\psi\rangle=\begin{pmatrix}\alpha\\\beta\end{pmatrix}.
+$$
+
 **The labels 0 and 1 are not ordinary numbers being added here.** They name two basis vectors.
 
 For measurement in this basis, the possible outcomes are 0 and 1. The corresponding probabilities are:
-$$P(0)=|\alpha|^2, \qquad P(1)=|\beta|^2.$$
+
+$$
+P(0)=|\alpha|^2,
+\qquad P(1)=|\beta|^2.
+$$
+
 An amplitude is not itself a probability. It can be complex; the probability obtained from its squared magnitude is real and nonnegative.
 
 ## 4. Why do two complex amplitudes look like four real numbers?
 
 A complex number has two real-number parts:
-$$\alpha=x_0+i y_0, \qquad \beta=x_1+i y_1.$$
+
+$$
+\alpha=x_0+i y_0,
+\qquad
+\beta=x_1+i y_1.
+$$
+
 So the pair of amplitudes can be specified using:
-$$x_0,\ y_0,\ x_1,\ y_1.$$
+
+$$
+x_0,\ y_0,\ x_1,\ y_1.
+$$
+
 That is **four real numbers**. A *parameter* is simply a number used to specify something.
 
 For example, take:
-$$\alpha=0+0.6i, \qquad \beta=-0.8+0i.$$
+
+$$
+\alpha=0+0.6i,
+\qquad
+\beta=-0.8+0i.
+$$
+
 The four real numbers are:
-$$0,\ 0.6,\ -0.8,\ 0.$$
+
+$$
+0,\ 0.6,\ -0.8,\ 0.
+$$
+
 You can draw the two complex numbers as two labelled points on one complex plane. But the **pair** still requires four coordinates: two to locate the point labelled $\alpha$, and two to locate the point labelled $\beta$.
 
 That is different from representing the whole pair using one point with just two coordinates.
@@ -95,7 +139,11 @@ The same idea applies to a qubit: $\alpha$ and $\beta$ look like **four** real n
 ## 6. First reduction: normalization fixes one length
 
 For a measurement with outcomes 0 and 1:
-$$P(0)+P(1)=1$$
+
+$$
+P(0)+P(1)=1
+$$
+
 means that the probabilities of all possible measurement results add up to 100%.
 
 Here:
@@ -117,15 +165,27 @@ For example:
 This means that if you prepare the same qubit state and measure it repeatedly, you would expect approximately 70% of the results to be 0 and 30% to be 1. Each individual measurement gives one result: either 0 or 1.
 
 The probabilities do not have to be equal. They could be 50% and 50%, 70% and 30%, or even 100% and 0%—as long as:
-$$\boxed{P(0)+P(1)=1.}$$
+
+$$
+\boxed{P(0)+P(1)=1.}
+$$
+
 ### Why are probabilities the squared lengths of the amplitudes?
 
 For a qubit,
-$$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle,$$
+
+$$
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle,
+$$
+
 the numbers $\alpha$ and $\beta$ are called **amplitudes**. They can be complex numbers.
 
 Quantum mechanics uses a rule called the **Born rule**:
-$$\boxed{P(0)=|\alpha|^2,\qquad P(1)=|\beta|^2.}$$
+
+$$
+\boxed{P(0)=|\alpha|^2,\qquad P(1)=|\beta|^2.}
+$$
+
 Let us unpack “squared length.”
 
 **1. What does $|\alpha|$ mean?**
@@ -133,24 +193,52 @@ Let us unpack “squared length.”
 If $\alpha=a+ib$, we draw it as an arrow from the origin to $(a,b)$ in the complex plane.
 
 Its **length** (also called **magnitude**) is:
-$$|\alpha|=\sqrt{a^2+b^2}.$$
+
+$$
+|\alpha|=\sqrt{a^2+b^2}.
+$$
+
 Squaring that length gives:
-$$\boxed{|\alpha|^2=a^2+b^2.}$$
+
+$$
+\boxed{|\alpha|^2=a^2+b^2.}
+$$
+
 So the probability is an ordinary, nonnegative real number—even when the amplitude is complex. The same definition applies to $\beta$: $|\beta|^2$ is the squared length of the $\beta$ arrow.
 
 **2. A simple example**
 
 Suppose:
-$$\alpha=\frac{1}{\sqrt2},\qquad \beta=\frac{i}{\sqrt2}.$$
+
+$$
+\alpha=\frac{1}{\sqrt2},\qquad
+\beta=\frac{i}{\sqrt2}.
+$$
+
 Both amplitudes have length $1/\sqrt2$. Therefore:
-$$P(0)=\left|\frac{1}{\sqrt2}\right|^2=\frac12=50\%,$$
-$$P(1)=\left|\frac{i}{\sqrt2}\right|^2=\frac12=50\%.$$
+
+$$
+P(0)=\left|\frac{1}{\sqrt2}\right|^2=\frac12=50\%,
+$$
+
+$$
+P(1)=\left|\frac{i}{\sqrt2}\right|^2=\frac12=50\%.
+$$
+
 The factor $i$ changes the **phase** of the second amplitude, but does not change its length. That is why equal 50/50 probabilities can still correspond to different physical states once relative phase matters (we return to that when we discuss interference).
 
 Because $P(0)+P(1)=1$, the Born rule implies that the squared lengths of the amplitudes must add to 1. We **require**:
-$$\boxed{|\alpha|^2+|\beta|^2=1.}$$
+
+$$
+\boxed{|\alpha|^2+|\beta|^2=1.}
+$$
+
 Let $r_0$ mean the length of $\alpha$, and $r_1$ the length of $\beta$. Then:
-$$r_0^2+r_1^2=1.$$
+
+$$
+r_0^2+r_1^2=1.
+$$
+
 ### Follow one example, without phase angles yet
 
 Choose the first amplitude's length to be $r_0=0.6$.
@@ -158,21 +246,42 @@ Choose the first amplitude's length to be $r_0=0.6$.
 1. Its probability is $0.6^2=0.36$, or 36%.
 2. The remaining probability must be $1-0.36=0.64$, or 64%.
 3. The second amplitude's length must therefore be $\sqrt{0.64}=0.8$.
-$$\boxed{r_0=0.6\quad\Longrightarrow\quad r_1=0.8.}$$
+
+$$
+\boxed{r_0=0.6\quad\Longrightarrow\quad r_1=0.8.}
+$$
+
 The square-root sign means: “Which nonnegative number, multiplied by itself, gives 0.64?” Here that number is 0.8.
 
 **Why not choose $r_1=0.7$ instead?** Because $0.6^2+0.7^2=0.85$, not 1. That pair is not normalized as written.
 
 In general:
-$$\boxed{r_1=\sqrt{1-r_0^2}.}$$
+
+$$
+\boxed{r_1=\sqrt{1-r_0^2}.}
+$$
+
 Therefore, the two lengths are **one independent choice**, not two. Normalization does not fix either phase angle. We still have:
-$$\boxed{\mathrm{one independently chosen length}} + \text{two phase angles} = 3\ \text{real parameters}.}$$
+
+$$
+\boxed{\text{one independently chosen length} + \text{two phase angles} = 3\ \text{real parameters}.}
+$$
+
 ### How does this relate to four real coordinates?
 
 If $\alpha=x_0+iy_0$ and $\beta=x_1+iy_1$, then:
-$$|\alpha|^2=x_0^2+y_0^2,\qquad |\beta|^2=x_1^2+y_1^2.$$
+
+$$
+|\alpha|^2=x_0^2+y_0^2,\qquad
+|\beta|^2=x_1^2+y_1^2.
+$$
+
 So the same normalization rule is:
-$$x_0^2+y_0^2+x_1^2+y_1^2=1.$$
+
+$$
+x_0^2+y_0^2+x_1^2+y_1^2=1.
+$$
+
 This is one real equation restricting four real entries. The length-and-angle description makes the same reduction easier to see; switching descriptions does not itself remove any information.
 
 ## 7. Each amplitude has a length and a direction: a visual explanation
@@ -180,7 +289,11 @@ This is one real equation restricting four real entries. The length-and-angle de
 ### 7.1 Begin with an ordinary complex number
 
 Take:
-$$z=3+4i.$$
+
+$$
+z=3+4i.
+$$
+
 Draw an arrow from the origin to the point with horizontal coordinate 3 and vertical coordinate 4.
 
 You can describe that arrow in two equivalent ways:
@@ -223,7 +336,12 @@ Read it as an instruction:
 > “Start with length $r_0$ pointing right. Turn it through angle $\gamma_0$. The resulting complex number is $\alpha$.”
 
 Similarly:
-$$\boxed{\alpha=r_0e^{i\gamma_0},\qquad \beta=r_1e^{i\gamma_1}.}$$
+
+$$
+\boxed{\alpha=r_0e^{i\gamma_0},\qquad
+\beta=r_1e^{i\gamma_1}.}
+$$
+
 | Symbol | Plain-language meaning | In our example |
 |---|---|---|
 | $r_0=\lvert\alpha\rvert$ | Length of the first amplitude arrow | 0.6 |
@@ -234,8 +352,15 @@ $$\boxed{\alpha=r_0e^{i\gamma_0},\qquad \beta=r_1e^{i\gamma_1}.}$$
 The subscripts 0 and 1 tell us which amplitude we mean. They are labels, not multiplication or additional angles.
 
 For the numerical example:
-$$\alpha=0.6e^{i\pi/2}=0.6i,$$
-$$\beta=0.8e^{i\pi}=-0.8.$$
+
+$$
+\alpha=0.6e^{i\pi/2}=0.6i,
+$$
+
+$$
+\beta=0.8e^{i\pi}=-0.8.
+$$
+
 Here $\pi/2$ radians means 90°, and $\pi$ radians means 180°.
 
 **Important:** $r_0$ and $r_1$ are lengths, not probabilities. Their squares are the probabilities for computational-basis measurement.
@@ -249,11 +374,19 @@ A useful rule of complex multiplication is:
 A **phase factor** is a complex number on the **unit circle** in the amplitude plane (length 1 from the origin)—such as $1$, $i$, or $e^{i\gamma}$. That circle is not the Bloch sphere. A phase factor multiplies the old length by 1, so the length stays unchanged, and adds its angle to the old angle, so the arrow turns.
 
 You can see the rule without advanced mathematics. Start with the number 0.6, an arrow pointing right:
-$$0.6\times i=0.6i.$$
+
+$$
+0.6\times i=0.6i.
+$$
+
 The result points up, but its length is still 0.6. Multiplication by $i$ has turned it 90°.
 
 By comparison:
-$$0.6\times2=1.2.$$
+
+$$
+0.6\times2=1.2.
+$$
+
 This result still points right, but it is twice as long. The multiplier 2 is **not a phase factor**.
 
 ![Multiplying 0.6 by i rotates it with no change of length; multiplying by 2 stretches it instead](/quantum-mechanics/module-03-qc-foundations/bloch-sphere/images/07-phase-factor-rotation.png)
@@ -270,9 +403,17 @@ We write the phase factor for a general angle $\gamma$ as $e^{i\gamma}$. For now
 ### 7.5 Where does that exponential expression come from?
 
 The mathematical identity is:
-$$e^{i\gamma}=\cos\gamma+i\sin\gamma.$$
+
+$$
+e^{i\gamma}=\cos\gamma+i\sin\gamma.
+$$
+
 Its coordinates are $(\cos\gamma,\sin\gamma)$, a point on the unit circle. Therefore its length is:
-$$\sqrt{\cos^2\gamma+\sin^2\gamma}=1.$$
+
+$$
+\sqrt{\cos^2\gamma+\sin^2\gamma}=1.
+$$
+
 This explains “length 1.” You do not need to derive the identity to follow the rest of these notes.
 
 For example, at 90° the horizontal coordinate is 0 and the vertical coordinate is 1, giving $0+i=i$.
@@ -280,9 +421,17 @@ For example, at 90° the horizontal coordinate is 0 and the vertical coordinate 
 ### 7.6 Count again, now that the four quantities are visible
 
 Before normalization we have two lengths and two angles:
-$$r_0,\quad r_1,\quad\gamma_0,\quad\gamma_1.$$
+
+$$
+r_0,\quad r_1,\quad\gamma_0,\quad\gamma_1.
+$$
+
 After normalization, choosing $r_0$ fixes $r_1$. So we need only:
-$$\boxed{r_0,\quad\gamma_0,\quad\gamma_1.}$$
+
+$$
+\boxed{r_0,\quad\gamma_0,\quad\gamma_1.}
+$$
+
 That is the **four-to-three** step. We have not removed any phase yet.
 
 ## 8. Global phase: why we remove it, and exactly how
@@ -308,7 +457,11 @@ If **both** amplitudes are multiplied by the **same** factor $e^{i\gamma}$, ever
 **Read the figure:** the middle panel is $e^{i\gamma}|\psi\rangle$ (global phase). The right panel rotates only $\beta$ — that changes relative phase and generally changes the state.
 
 The starting state for the arithmetic below is:
-$$|\psi\rangle=0.6i|0\rangle-0.8|1\rangle.$$
+
+$$
+|\psi\rangle=0.6i|0\rangle-0.8|1\rangle.
+$$
+
 Its amplitude angles are:
 
 - First amplitude: 90°.
@@ -338,13 +491,31 @@ These are complex-amplitude arrows. They are not Bloch arrows. The Bloch-sphere 
 ### 8.3 Do the multiplication using ordinary complex arithmetic
 
 Clockwise 90° rotation is multiplication by $-i$. Apply it to the whole ket:
-$$(-i)|\psi\rangle =(-i)(0.6i)|0\rangle+(-i)(-0.8)|1\rangle.$$
+
+$$
+(-i)|\psi\rangle
+=(-i)(0.6i)|0\rangle+(-i)(-0.8)|1\rangle.
+$$
+
 For the first amplitude:
-$$(-i)(0.6i)=-0.6i^2=-0.6(-1)=0.6.$$
+
+$$
+(-i)(0.6i)=-0.6i^2=-0.6(-1)=0.6.
+$$
+
 For the second amplitude:
-$$(-i)(-0.8)=0.8i.$$
+
+$$
+(-i)(-0.8)=0.8i.
+$$
+
 So the convenient representative is:
-$$\boxed{|\psi_{\mathrm{rep}}\rangle =0.6|0\rangle+0.8i|1\rangle.}$$
+
+$$
+\boxed{|\psi_{\mathrm{rep}}\rangle
+=0.6|0\rangle+0.8i|1\rangle.}
+$$
+
 The symbol “rep” means “representative”: one chosen vector describing the physical state.
 
 **We made $\alpha$ real; we did not make it equal to 1.** Its length is still 0.6, which matters for the probabilities.
@@ -352,7 +523,12 @@ The symbol “rep” means “representative”: one chosen vector describing th
 ### 8.4 What exactly was “shared” in the original expression?
 
 We can factor the original expression like this:
-$$0.6i|0\rangle-0.8|1\rangle =i\left(0.6|0\rangle+0.8i|1\rangle\right).$$
+
+$$
+0.6i|0\rangle-0.8|1\rangle
+=i\left(0.6|0\rangle+0.8i|1\rangle\right).
+$$
+
 Check by multiplying the bracket by $i$:
 
 - $i\times0.6=0.6i$.
@@ -381,29 +557,61 @@ Matching probabilities in one measurement basis does not prove two states are th
 We have understood the example. The general algebra follows exactly the same steps.
 
 Start with:
-$$\alpha=r_0e^{i\gamma_0},\qquad \beta=r_1e^{i\gamma_1}.$$
+
+$$
+\alpha=r_0e^{i\gamma_0},\qquad
+\beta=r_1e^{i\gamma_1}.
+$$
+
 To make the first angle zero, subtract $\gamma_0$ from **both** angles. The required multiplier is $e^{-i\gamma_0}$.
 
 For the first amplitude:
-$$\alpha'=e^{-i\gamma_0}r_0e^{i\gamma_0} =r_0e^{i0}=r_0.$$
+
+$$
+\alpha'=e^{-i\gamma_0}r_0e^{i\gamma_0}
+=r_0e^{i0}=r_0.
+$$
+
 For the second amplitude:
-$$\beta'=e^{-i\gamma_0}r_1e^{i\gamma_1} =r_1e^{i(\gamma_1-\gamma_0)}.$$
+
+$$
+\beta'=e^{-i\gamma_0}r_1e^{i\gamma_1}
+=r_1e^{i(\gamma_1-\gamma_0)}.
+$$
+
 The prime marks a quantity in the new representative. It does not label a new physical qubit.
 
 Name the remaining angle difference:
-$$\boxed{\phi=\gamma_1-\gamma_0\pmod{2\pi}.}$$
+
+$$
+\boxed{\phi=\gamma_1-\gamma_0\pmod{2\pi}.}
+$$
+
 The last notation means angles differing by a full turn are equivalent. For example, −90° and 270° describe the same phase.
 
 Then:
-$$\boxed{|\psi_{\mathrm{rep}}\rangle =r_0|0\rangle+r_1e^{i\phi}|1\rangle.}$$
+
+$$
+\boxed{|\psi_{\mathrm{rep}}\rangle
+=r_0|0\rangle+r_1e^{i\phi}|1\rangle.}
+$$
+
 **Why choose the first amplitude?** It is a convenient convention when it is nonzero. We could instead use the second amplitude as the reference and obtain another equally valid description. The usual Bloch formula chooses the first amplitude real and nonnegative.
 
 ### 8.7 Where did the third parameter go?
 
 After normalization, we needed:
-$$r_0,\quad\gamma_0,\quad\gamma_1.$$
+
+$$
+r_0,\quad\gamma_0,\quad\gamma_1.
+$$
+
 After choosing the first phase to be zero, we only need:
-$$\boxed{r_0,\quad\phi.}$$
+
+$$
+\boxed{r_0,\quad\phi.}
+$$
+
 Once these are supplied:
 
 1. Compute $r_1=\sqrt{1-r_0^2}$.
@@ -427,7 +635,11 @@ If the first amplitude is zero, its phase is undefined. Use the nonzero amplitud
 ## 9. Two parameters remain: one length and one relative phase
 
 After normalization (Section 6) we had one independent length and two individual phase angles $\gamma_0$, $\gamma_1$. After removing global phase (Section 8), we keep only:
-$$r_0,\quad\phi,$$
+
+$$
+r_0,\quad\phi,
+$$
+
 where $r_0=|\alpha|$ in our chosen representative and $\phi$ is the **angle gap** between the two amplitude arrows (the relative phase).
 
 Those are the two numbers we need before we name Bloch angles:
@@ -469,7 +681,11 @@ We first recall what a sphere is in geometry, then map the qubit to it, then con
 ### 10.1 Before the Bloch sphere: how do we represent an ordinary sphere?
 
 A point on a **flat sheet** needs two coordinates, $(x,y)$. A point in **three-dimensional space** needs three, $(x,y,z)$: left/right, forward/back, and up/down. A sphere of radius $R$, centered at the origin, is the set of points satisfying
-$$x^2+y^2+z^2=R^2.$$
+
+$$
+x^2+y^2+z^2=R^2.
+$$
+
 For a **unit sphere**, $R=1$. Its *surface* has only two freely chosen coordinates because the three numbers must satisfy $x^2+y^2+z^2=1$. Think of choosing a place on a globe: once you know which way to point from its center, the distance to the surface is already fixed.
 
 We can choose two **angles** instead of three Cartesian coordinates:
@@ -482,7 +698,11 @@ We can choose two **angles** instead of three Cartesian coordinates:
 **Read the picture:** the arrow ends on the sphere's *surface*. The orange line is a position arrow **in the Bloch picture**, not the original ket's two-component vector. At the poles, turning $\phi$ does not change the point.
 
 For a unit sphere, the point's coordinates are
-$$\boxed{\mathrm x=\sin\theta\cos\phi,\qquad y=\sin\theta\sin\phi,\qquad z=\cos\theta.}$$
+
+$$
+\boxed{\mathrm x=\sin\theta\cos\phi,\qquad y=\sin\theta\sin\phi,\qquad z=\cos\theta.}
+$$
+
 For example, $\theta=90^\circ$ makes $z=\cos90^\circ=0$: **the equator really is at $\theta=90^\circ$**. We have not divided the sphere's angle by two.
 
 ### 10.2 Why can a sphere represent a qubit?
@@ -492,15 +712,29 @@ The two **computational basis states** are $|0\rangle$ (certain result 0 when me
 The Bloch sphere is a **map of pure qubit states**, not a claim that a tiny qubit physically sits on a globe. The north pole is $|0\rangle$, the south pole is $|1\rangle$, and the equator contains states with equal 0/1 probabilities. The angle $\phi$ distinguishes different equatorial states that those probabilities alone cannot distinguish.
 
 **Sign convention matters.** In these notes, the standard formula uses a **plus** sign:
-$$|\psi\rangle=\cos(\theta/2)|0\rangle+e^{i\phi}\sin(\theta/2)|1\rangle.$$
+
+$$
+|\psi\rangle=\cos(\theta/2)|0\rangle+e^{i\phi}\sin(\theta/2)|1\rangle.
+$$
+
 You may also encounter a **minus** sign:
-$$|\psi\rangle=\cos(\theta/2)|0\rangle-e^{i\phi}\sin(\theta/2)|1\rangle.$$
+
+$$
+|\psi\rangle=\cos(\theta/2)|0\rangle-e^{i\phi}\sin(\theta/2)|1\rangle.
+$$
+
 This is a valid state, but **with the same numerical $\phi$ it generally represents a different point**: $-e^{i\phi}=e^{i(\phi+\pi)}$. To use the coordinate formulas in these notes for the minus-sign state, replace $\phi$ by $\phi+\pi$ (modulo $2\pi$). It is **not** just an irrelevant global minus sign, because only the second amplitude has changed sign.
 
 ### 10.3 Where do θ and φ come from? (They are not $\gamma_0$ and $\gamma_1$)
 
 Section 9 left us with $r_0$ and $\phi$. On the Bloch sphere we **rename** the size information using a polar angle $\theta$:
-$$r_0=\cos\frac{\theta}{2}, \qquad r_1=\sin\frac{\theta}{2}.$$
+
+$$
+r_0=\cos\frac{\theta}{2},
+\qquad
+r_1=\sin\frac{\theta}{2}.
+$$
+
 Section 11 explains why cosine, sine, and the factor $\theta/2$ appear. Here we focus on **where** on the sphere those angles live.
 
 | Bloch-sphere angle | Comes from | Meaning |
@@ -532,11 +766,24 @@ The two original phase angles $\gamma_0,\gamma_1$ are **not** the two Bloch angl
 ### 11.1 Sine and cosine automatically satisfy normalization
 
 On a unit circle, a point at angle $u$ has coordinates:
-$$(\cos u,\sin u).$$
+
+$$
+(\cos u,\sin u).
+$$
+
 These always satisfy:
-$$\cos^2u+\sin^2u=1.$$
+
+$$
+\cos^2u+\sin^2u=1.
+$$
+
 That matches the equation for the two amplitude sizes. So we can write:
-$$r_0=\cos u,\qquad r_1=\sin u, \qquad 0\leq u\leq90^\circ.$$
+
+$$
+r_0=\cos u,\qquad r_1=\sin u,
+\qquad 0\leq u\leq90^\circ.
+$$
+
 We use only a quarter circle here because both **sizes** are nonnegative. The signs and complex directions have been handled through phase.
 
 ### 11.2 Why call this angle θ/2 instead of θ?
@@ -546,9 +793,19 @@ The usual Bloch-sphere convention uses an angle $\theta$ that runs from 0° at t
 But the amplitude-size angle $u$ only needs to run from 0° to 90°.
 
 We will **derive** their relationship in Section 11.3 using the Bloch z-coordinate (the different angle ranges alone are not a proof). The result is:
-$$\theta=2u,\qquad u=\frac{\theta}{2}.$$
+
+$$
+\theta=2u,\qquad u=\frac{\theta}{2}.
+$$
+
 Therefore:
-$$r_0=\cos\frac{\theta}{2}, \qquad r_1=\sin\frac{\theta}{2}.$$
+
+$$
+r_0=\cos\frac{\theta}{2},
+\qquad
+r_1=\sin\frac{\theta}{2}.
+$$
+
 ![The amplitude-size angle spans a quarter circle, while the Bloch polar angle spans north to south](/quantum-mechanics/module-03-qc-foundations/bloch-sphere/images/03-why-half-angle.png)
 
 These are **two different pictures**: a circle of amplitude sizes and a meridian of the Bloch sphere. Their angles are not the same angle.
@@ -570,13 +827,26 @@ The familiar Bloch coordinates below also show why the doubled angle is natural:
 The endpoint table above is a helpful **check**, but merely saying “one angle runs to $90^\circ$ and the other to $180^\circ$” does **not prove** the factor of two. Here is the reason, step by step.
 
 **Step 1 — Start from normalization.** After removing the shared global phase, write
-$$|\psi\rangle=r_0|0\rangle+e^{i\phi}r_1|1\rangle, \qquad r_0,r_1\geq0,\qquad r_0^2+r_1^2=1.$$
+
+$$
+|\psi\rangle=r_0|0\rangle+e^{i\phi}r_1|1\rangle,
+\qquad r_0,r_1\geq0,\qquad r_0^2+r_1^2=1.
+$$
+
 Here $r_0$ and $r_1$ are **amplitude sizes**; their **squares** are the probabilities. Because the sizes form a quarter of a unit circle, introduce an *amplitude angle* $u$:
-$$r_0=\cos u,\qquad r_1=\sin u,\qquad 0\leq u\leq90^\circ.$$
+
+$$
+r_0=\cos u,\qquad r_1=\sin u,\qquad 0\leq u\leq90^\circ.
+$$
+
 Thus $P(0)=\cos^2u$ and $P(1)=\sin^2u$.
 
 **Step 2 — What is the Bloch sphere's vertical coordinate?** On the Bloch sphere, we define
-$$\boxed{\mathrm z=P(0)-P(1).}$$
+
+$$
+\boxed{\mathrm z=P(0)-P(1).}
+$$
+
 **Why subtract?** Adding always gives $P(0)+P(1)=1$, so addition cannot tell us whether the qubit is near the north or south pole. Subtracting tells us the **imbalance**: +1 means certainly 0 (north), 0 means equally likely (equator), and −1 means certainly 1 (south). More formally, this is the average result of a **Pauli-Z measurement**, which assigns numerical values +1 to outcome 0 and −1 to outcome 1. It is not the outcome of a single measurement; a single measurement gives +1 or −1, while the average is estimated over many identically prepared qubits.
 
 | $P(0)$ | $P(1)$ | $z=P(0)-P(1)$ | Where on the sphere? |
@@ -588,15 +858,36 @@ $$\boxed{\mathrm z=P(0)-P(1).}$$
 | 0% | 100% | −1 | South pole |
 
 **Step 3 — Use ordinary sphere geometry.** On a unit sphere, the height of a point at polar angle $\theta$ is $z=\cos\theta$. But our qubit definition says
-$$z=P(0)-P(1)=\cos^2u-\sin^2u.$$
+
+$$
+z=P(0)-P(1)=\cos^2u-\sin^2u.
+$$
+
 Use the elementary **double-angle identity** $\cos^2u-\sin^2u=\cos(2u)$:
-$$\underbrace{\cos\theta}_{\text{sphere height}} =\underbrace{\cos(2u)}_{\text{probability difference}}.$$
+
+$$
+\underbrace{\cos\theta}_{\text{sphere height}}
+=\underbrace{\cos(2u)}_{\text{probability difference}}.
+$$
+
 Because $0\leq\theta\leq180^\circ$ and $0\leq2u\leq180^\circ$, cosine takes each value only once in this interval. Therefore $\theta=2u$, or
-$$\boxed{\mathrm u=\frac{\theta}{2}.}$$
+
+$$
+\boxed{\mathrm u=\frac{\theta}{2}.}
+$$
+
 **Step 4 — Substitute back into the amplitudes.** This gives
-$$r_0=\cos(\theta/2),\qquad r_1=\sin(\theta/2),$$
+
+$$
+r_0=\cos(\theta/2),\qquad r_1=\sin(\theta/2),
+$$
+
 and hence
-$$\boxed{P(0)=\cos^2(\theta/2),\qquad P(1)=\sin^2(\theta/2).}$$
+
+$$
+\boxed{P(0)=\cos^2(\theta/2),\qquad P(1)=\sin^2(\theta/2).}
+$$
+
 ![Amplitude-size quarter circle and graph showing Bloch z equals probability difference](/quantum-mechanics/module-03-qc-foundations/bloch-sphere/images/13-half-angle-amplitudes-and-z.png)
 
 **Read the picture:** the left panel's $u$ describes **amplitude sizes**; the right panel's $\theta$ describes the **actual Bloch polar angle**. The identity $\cos(2u)=\cos^2u-\sin^2u$ links them. The qubit is **not** located at $\theta/2$ on the Bloch sphere.
@@ -620,7 +911,15 @@ $$\boxed{P(0)=\cos^2(\theta/2),\qquad P(1)=\sin^2(\theta/2).}$$
 **Optional deeper idea:** quantum states of a qubit are sometimes called *spinors*. Their relationship to spatial rotations has a distinctive factor of two (a $360^\circ$ rotation can change a spinor's overall sign). You do **not** need spinors to follow the derivation above; the probability difference and the double-angle identity already explain this parametrization.
 
 ## 12. The final formula, with every piece explained
-$$\boxed{ |\psi\rangle =\cos\frac{\theta}{2}|0\rangle +e^{i\phi}\sin\frac{\theta}{2}|1\rangle }$$
+
+$$
+\boxed{
+|\psi\rangle
+=\cos\frac{\theta}{2}|0\rangle
++e^{i\phi}\sin\frac{\theta}{2}|1\rangle
+}
+$$
+
 Here we have chosen the representative with its first amplitude real and nonnegative.
 
 | Piece | What it does |
@@ -640,11 +939,26 @@ Angle conversion: $\pi$ radians = 180°, and $2\pi$ radians = 360°.
 Two parameters alone do not prove that something is a sphere; a flat rectangle also takes two coordinates. We need a specific correspondence.
 
 From the qubit formula, define three real coordinates:
-$$x=\sin\theta\cos\phi, \qquad y=\sin\theta\sin\phi, \qquad z=\cos\theta.$$
+
+$$
+x=\sin\theta\cos\phi,
+\qquad y=\sin\theta\sin\phi,
+\qquad z=\cos\theta.
+$$
+
 These are ordinary spherical-coordinate formulas for a unit sphere.
 
 They satisfy:
-$$\begin{aligned} x^2+y^2+z^2 &=\sin^2\theta(\cos^2\phi+\sin^2\phi)+\cos^2\theta\\ &=\sin^2\theta+\cos^2\theta\\ &=1. \end{aligned}$$
+
+$$
+\begin{aligned}
+x^2+y^2+z^2
+&=\sin^2\theta(\cos^2\phi+\sin^2\phi)+\cos^2\theta\\
+&=\sin^2\theta+\cos^2\theta\\
+&=1.
+\end{aligned}
+$$
+
 So the point lies on the unit sphere.
 
 The identification is physically meaningful: $x,y,z$ are the differences between the two outcome probabilities for measurements along the corresponding X, Y, and Z axes. They are not arbitrary decorative coordinates.
@@ -668,9 +982,19 @@ If $\alpha=0$, its phase is undefined, so the instruction “multiply by the neg
 ## 14. What does θ tell us about measurement?
 
 For measurement in the computational basis, also called Z-basis measurement:
-$$\boxed{P(0)=\cos^2\frac{\theta}{2}, \qquad P(1)=\sin^2\frac{\theta}{2}.}$$
+
+$$
+\boxed{P(0)=\cos^2\frac{\theta}{2},
+\qquad P(1)=\sin^2\frac{\theta}{2}.}
+$$
+
 The factor $e^{i\phi}$ disappears from these probabilities because its magnitude is 1:
-$$\left|e^{i\phi}\sin\frac{\theta}{2}\right|^2 =\sin^2\frac{\theta}{2}.$$
+
+$$
+\left|e^{i\phi}\sin\frac{\theta}{2}\right|^2
+=\sin^2\frac{\theta}{2}.
+$$
+
 ![Probability charts for five Bloch polar angles, from north to south](/quantum-mechanics/module-03-qc-foundations/bloch-sphere/images/05-measurement-probabilities.png)
 
 | Location | $\theta$ | $P(0)$ | $P(1)$ |
@@ -690,9 +1014,19 @@ For example, 75% means that if you repeatedly prepare the same state and measure
 Because it affects measurements in other bases and interference under suitable operations.
 
 Consider three equatorial states:
-$$|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2},$$
-$$|+i\rangle=\frac{|0\rangle+i|1\rangle}{\sqrt2},$$
-$$|-\rangle=\frac{|0\rangle-|1\rangle}{\sqrt2}.$$
+
+$$
+|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2},
+$$
+
+$$
+|+i\rangle=\frac{|0\rangle+i|1\rangle}{\sqrt2},
+$$
+
+$$
+|-\rangle=\frac{|0\rangle-|1\rangle}{\sqrt2}.
+$$
+
 All have $\theta=90^\circ$, so all give 50/50 outcomes in the Z basis. Their relative phases are 0°, 90°, and 180°, respectively.
 
 An X-basis measurement asks a different question: does the outcome correspond to $|+\rangle$ or $|-\rangle$?
@@ -729,25 +1063,61 @@ A warning about two different kinds of arrows: $|0\rangle$ and $|1\rangle$ are p
 ## 17. One worked example from amplitudes all the way to the sphere
 
 Start with:
-$$|\psi\rangle=0.6i|0\rangle-0.8|1\rangle.$$
+
+$$
+|\psi\rangle=0.6i|0\rangle-0.8|1\rangle.
+$$
+
 **Step 1 — Check normalization.**
-$$0.6^2+0.8^2=0.36+0.64=1.$$
+
+$$
+0.6^2+0.8^2=0.36+0.64=1.
+$$
+
 **Step 2 — Remove the shared phase.** Multiply the whole state by $-i$:
-$$|\psi_{\mathrm{rep}}\rangle=0.6|0\rangle+0.8i|1\rangle.$$
+
+$$
+|\psi_{\mathrm{rep}}\rangle=0.6|0\rangle+0.8i|1\rangle.
+$$
+
 **Step 3 — Find the relative phase.** Since $i=e^{i90^\circ}$:
-$$\phi=90^\circ.$$
+
+$$
+\phi=90^\circ.
+$$
+
 **Step 4 — Find the polar angle.** Match the first amplitude to the formula:
-$$\cos\frac{\theta}{2}=0.6.$$
+
+$$
+\cos\frac{\theta}{2}=0.6.
+$$
+
 The angle whose cosine is 0.6 is approximately 53.13°. Therefore:
-$$\theta\approx2\times53.13^\circ=106.26^\circ.$$
+
+$$
+\theta\approx2\times53.13^\circ=106.26^\circ.
+$$
+
 You can use an inverse-cosine button on a calculator in degree mode for this step. Understanding the purpose of the angle matters more than calculating it by hand.
 
 **Step 5 — Interpret the point.** It is slightly south of the equator because $\theta>90^\circ$. Thus outcome 1 is more likely:
-$$P(0)=36\%,\qquad P(1)=64\%.$$
+
+$$
+P(0)=36\%,\qquad P(1)=64\%.
+$$
+
 **Step 6 — Optional Cartesian check.** The Bloch point is:
-$$(x,y,z)=(0,0.96,-0.28).$$
+
+$$
+(x,y,z)=(0,0.96,-0.28).
+$$
+
 Its radius is 1 because:
-$$0^2+0.96^2+(-0.28)^2=0.9216+0.0784=1.$$
+
+$$
+0^2+0.96^2+(-0.28)^2=0.9216+0.0784=1.
+$$
+
 We started with four real entries, but the same physical state is located by just two angles: approximately $(106.26^\circ,90^\circ)$.
 
 ## 18. Summary
@@ -767,17 +1137,45 @@ We started with four real entries, but the same physical state is located by jus
 - Two angles: express the remaining length using $\theta$ and keep the phase difference $\phi$.
 
 The essential chain is:
-$$\boxed{\mathrm{4 real parameters}} \xrightarrow{\text{normalization}}3 \xrightarrow{\text{ignore global phase}}2 \xrightarrow{\theta,\phi}\text{a point on the Bloch sphere}.}$$
+
+$$
+\boxed{\text{4 real parameters}
+\xrightarrow{\text{normalization}}3
+\xrightarrow{\text{ignore global phase}}2
+\xrightarrow{\theta,\phi}\text{a point on the Bloch sphere}.}
+$$
+
 ## Optional mathematical appendix: a direct check that global phase disappears
 
 If you want to verify the mapping directly from amplitudes, the Bloch coordinates are:
-$$x=2\operatorname{Re}(\alpha^*\beta), \qquad y=2\operatorname{Im}(\alpha^*\beta), \qquad z=|\alpha|^2-|\beta|^2.$$
+
+$$
+x=2\operatorname{Re}(\alpha^*\beta),
+\qquad y=2\operatorname{Im}(\alpha^*\beta),
+\qquad z=|\alpha|^2-|\beta|^2.
+$$
+
 The star means complex conjugation: change the sign of the imaginary part. For example, $(a+ib)^*=a-ib$. Re and Im mean real part and imaginary part.
 
 After a global phase change, $\alpha'=e^{i\eta}\alpha$ and $\beta'=e^{i\eta}\beta$. Their product becomes:
-$$(\alpha')^*\beta' =e^{-i\eta}\alpha^*e^{i\eta}\beta =\alpha^*\beta.$$
+
+$$
+(\alpha')^*\beta'
+=e^{-i\eta}\alpha^*e^{i\eta}\beta
+=\alpha^*\beta.
+$$
+
 Their squared magnitudes also stay unchanged. Therefore $x,y,z$ all remain unchanged: **the Bloch point does not move**.
 
 For a normalized pure state:
-$$\begin{aligned} x^2+y^2+z^2 &=4|\alpha|^2|\beta|^2+(|\alpha|^2-|\beta|^2)^2\\ &=(|\alpha|^2+|\beta|^2)^2\\ &=1. \end{aligned}$$
+
+$$
+\begin{aligned}
+x^2+y^2+z^2
+&=4|\alpha|^2|\beta|^2+(|\alpha|^2-|\beta|^2)^2\\
+&=(|\alpha|^2+|\beta|^2)^2\\
+&=1.
+\end{aligned}
+$$
+
 This proves directly that the physical state maps to the unit sphere, while global phase has disappeared.

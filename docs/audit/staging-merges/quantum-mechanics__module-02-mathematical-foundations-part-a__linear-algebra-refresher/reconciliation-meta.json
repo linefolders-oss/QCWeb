@@ -1,0 +1,69 @@
+{
+  "lesson_id": "quantum-mechanics/module-02-mathematical-foundations-part-a/linear-algebra-refresher",
+  "title": null,
+  "destination_mdx": "quantum-mechanics/module-02-mathematical-foundations-part-a/linear-algebra-refresher.mdx",
+  "lesson_url_path": "/quantum-mechanics/module-02-mathematical-foundations-part-a/linear-algebra-refresher/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "additional_educational_explanation_in_linefolders",
+    "additional_educational_explanation_on_website"
+  ],
+  "recommended_decision": "merge_useful_content_from_multiple_sources",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Website sections not in LF; merge into Linefolders then adopt.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\ClassNotes\\02 Mathematical Foundations Part A\\02 Linear Algebra Refresher for Quantum Computing Notes.md",
+  "source_sha256": "2a82d367ca2bdff37dcd0f51e1c2c4dac9a88a8fd6f2a3371f92396c85c72f49",
+  "destination_sha256": "32155e2004239aded0111a99df650c3d92d4a6491731a6ee946ff0d2849f63da",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\quantum-mechanics__module-02-mathematical-foundations-part-a__linear-algebra-refresher\\proposed-merge.md",
+  "proposed_content_sha256": "a061afe6c37ece484b128386219278e221922c3e857b2e42f403249ba70b9936",
+  "obsidian_historical_path": "C:\\Personal\\QuantumMechanics\\Obsidian\\MyLearningNotes\\02-Quantum-Mechanics-Class-Notes\\02-Mathematical-Foundations-Part-A\\02 Linear Algebra Refresher for Quantum Computing Transcription.md",
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.8903,
+  "word_counts": {
+    "converted_linefolders": 24124,
+    "published_mdx_body": 21030,
+    "obsidian_historical": 19137
+  },
+  "sections_added_from_website": [
+    "website: 1.5 What $\\mathbb{C}^n$ means (notation)",
+    "website: 7.5 Examples of bases in $\\mathbb{R}^2$",
+    "website: 7.7 The standard basis of $\\mathbb{C}^n$",
+    "website: 8.4 Coordinates in the standard basis of $\\mathbb{C}^2$",
+    "website: 8.5 A second basis: $\\mathbf{h}_+$ and $\\mathbf{h}_-$",
+    "website: 8.7 What happens to $\\mathbf{e}_1$ and $\\mathbf{e}_2$ in the new basis",
+    "website: What $\\lVert\\mathbf{u}\\rVert$ and $\\lVert\\mathbf{v}\\rVert$ mean",
+    "website: 12.4 The conjugate transpose $\\mathbf{v}^\\dagger$",
+    "website: 1. What movement takes us from $\\mathbf{u}$ to $\\mathbf{v}$?",
+    "website: 13.4 Why the $\\tfrac{1}{\\sqrt2}$ in $\\mathbf{h}_\\pm$",
+    "website: 16.3 Deriving the factor $1/\\sqrt2$ in $\\mathbf{h}_\\pm$",
+    "website: 16.4 Three standard ONBs of $\\mathbb{C}^2$",
+    "website: 16.6 Worked example: $\\mathbf{v} = (3/5, 4i/5)^T$ in the Hadamard basis",
+    "website: Step A \u2014 compute $a_+ = \\langle\\mathbf{h}_+, \\mathbf{v}\\rangle$",
+    "website: Step B \u2014 compute $a_- = \\langle\\mathbf{h}_-, \\mathbf{v}\\rangle$",
+    "website: 17.2 Slide summary: vector spaces over $\\mathbb{C}$"
+  ],
+  "sections_linefolders_only": [
+    "linefolders-only (review before drop): 1.5 What $\\mathbb\\lbrace C\\rbrace ^n$ means (notation)",
+    "linefolders-only (review before drop): 7.5 Examples of bases in $\\mathbb\\lbrace R\\rbrace ^2$",
+    "linefolders-only (review before drop): 7.7 The standard basis of $\\mathbb\\lbrace C\\rbrace ^n$",
+    "linefolders-only (review before drop): 8.4 Coordinates in the standard basis of $\\mathbb\\lbrace C\\rbrace ^2$",
+    "linefolders-only (review before drop): 8.5 A second basis: $\\mathbf\\lbrace h\\rbrace _+$ and $\\mathbf\\lbrace h\\rbrace _-$",
+    "linefolders-only (review before drop): 8.7 What happens to $\\mathbf\\lbrace e\\rbrace _1$ and $\\mathbf\\lbrace e\\rbrace _2$ in the new basis",
+    "linefolders-only (review before drop): What $\\lVert\\mathbf\\lbrace u\\rbrace \\rVert$ and $\\lVert\\mathbf\\lbrace v\\rbrace \\rVert$ mean",
+    "linefolders-only (review before drop): 12.4 The conjugate transpose $\\mathbf\\lbrace v\\rbrace ^\\dagger$",
+    "linefolders-only (review before drop): 1. What movement takes us from $\\mathbf\\lbrace u\\rbrace $ to $\\mathbf\\lbrace v\\rbrace $?",
+    "linefolders-only (review before drop): 13.4 Why the $\\tfrac\\lbrace 1\\rbrace \\lbrace \\sqrt2\\rbrace $ in $\\mathbf\\lbrace h\\rbrace _\\pm$",
+    "linefolders-only (review before drop): 16.3 Deriving the factor $1/\\sqrt2$ in $\\mathbf\\lbrace h\\rbrace _\\pm$",
+    "linefolders-only (review before drop): 16.4 Three standard ONBs of $\\mathbb\\lbrace C\\rbrace ^2$",
+    "linefolders-only (review before drop): 16.6 Worked example: $\\mathbf\\lbrace v\\rbrace  = (3/5, 4i/5)^T$ in the Hadamard basis",
+    "linefolders-only (review before drop): Step A \u2014 compute $a_+ = \\langle\\mathbf\\lbrace h\\rbrace _+, \\mathbf\\lbrace v\\rbrace \\rangle$",
+    "linefolders-only (review before drop): Step B \u2014 compute $a_- = \\langle\\mathbf\\lbrace h\\rbrace _-, \\mathbf\\lbrace v\\rbrace \\rangle$",
+    "linefolders-only (review before drop): 17.2 Slide summary: vector spaces over $\\mathbb\\lbrace C\\rbrace $"
+  ],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "identical": 54
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\quantum-mechanics__module-02-mathematical-foundations-part-a__linear-algebra-refresher"
+}

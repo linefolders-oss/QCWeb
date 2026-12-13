@@ -16,10 +16,24 @@ import shutil
 import sys
 from pathlib import Path
 
-LEGACY_ROOT = Path(
-    r"C:\Personal\QuantumMechanics\Obsidian\MyLearningNotes\01-Basic-Mathematics"
-)
+_SCRIPTS = Path(__file__).resolve().parent
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+
+from content_sync.cli_bootstrap import add_source_root_argument, apply_source_root_from_args
+from content_sync.config import ContentArea
+from content_sync.migration_paths import migration_config
+from content_sync.write_guard import exit_if_write_blocked
+
 PROJECT = Path(__file__).resolve().parent.parent
+
+
+def summation_dir() -> Path:
+    return migration_config().area_path(ContentArea.SUMMATION).absolute
+
+
+def products_dir() -> Path:
+    return migration_config().area_path(ContentArea.PRODUCTS).absolute
 DOCS = PROJECT / "src/content/docs/basic-mathematics"
 PUBLIC = PROJECT / "public/basic-mathematics"
 
@@ -113,7 +127,7 @@ def apply_math_pipeline(text: str, ela) -> str:
 
 def sync_summation_assets(ela) -> dict:
     """Copy Summation HTML interactives to public/ (read-only legacy)."""
-    legacy_dir = LEGACY_ROOT / "Summation"
+    legacy_dir = summation_dir()
     public_dir = PUBLIC / "summation"
     public_dir.mkdir(parents=True, exist_ok=True)
     html_files = ["summation_quantum_quiz.html", "Summation_Basics.html"]
@@ -130,7 +144,7 @@ def sync_summation_assets(ela) -> dict:
 
 def sync_products_assets() -> dict:
     """Copy all Products assets/ files to public/ (HTML patched)."""
-    legacy_assets = LEGACY_ROOT / "Products" / "assets"
+    legacy_assets = products_dir() / "assets"
     public_assets = PUBLIC / "products" / "assets"
     public_assets.mkdir(parents=True, exist_ok=True)
     n_html = 0
@@ -149,8 +163,8 @@ def sync_products_assets() -> dict:
 
 
 def migrate_summation(ela, force: bool) -> dict:
-    legacy_dir = LEGACY_ROOT / "Summation"
-    notes_path = legacy_dir / "notes.md"
+    legacy_dir = summation_dir()
+    notes_path = legacy_dir / "Summation_Basics.md"
     out_mdx = DOCS / "summation.mdx"
     public_dir = PUBLIC / "summation"
     url_base = "/basic-mathematics/summation"
@@ -217,8 +231,8 @@ import LessonEmbed from '../../../components/LessonEmbed.astro';
 
 
 def migrate_products(ela, force: bool) -> dict:
-    legacy_dir = LEGACY_ROOT / "Products"
-    notes_path = legacy_dir / "notes.md"
+    legacy_dir = products_dir()
+    notes_path = legacy_dir / "Products.md"
     out_mdx = DOCS / "products.mdx"
     public_assets = PUBLIC / "products" / "assets"
     img_url = "/basic-mathematics/products/assets"
@@ -295,6 +309,7 @@ import LessonEmbed from '../../../components/LessonEmbed.astro';
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    add_source_root_argument(parser)
     parser.add_argument("topic", nargs="?", choices=("summation", "products"))
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--force", action="store_true")
@@ -304,6 +319,8 @@ def main() -> int:
         help="Copy public assets only; does not write MDX",
     )
     args = parser.parse_args()
+    apply_source_root_from_args(args)
+    exit_if_write_blocked(force=args.force)
 
     ela = load_ela_module()
 

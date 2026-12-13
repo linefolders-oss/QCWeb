@@ -6,14 +6,25 @@ Standalone Astro + Starlight site for mathematics and quantum mechanics lessons.
 
 - Node.js 22+
 
+## Interactive launcher
+
+Double-click **`ContentSync.bat`** (repository root) for a menu-driven workflow: content preview and apply, validation, dev server, catalogue, and baseline tools. See [docs/CONTENT-SYNC-USER-GUIDE.md](./docs/CONTENT-SYNC-USER-GUIDE.md#using-the-interactive-content-synchronization-launcher).
+
 ## Commands
 
 | Command | Action |
 |---------|--------|
 | `npm install` | Install dependencies |
+| `ContentSync.bat` | Interactive content sync menu (Windows) |
 | `npm run dev` | Dev server — default http://localhost:4321 |
 | `npm run build` | Production build + Pagefind search index |
 | `npm run preview` | Preview `dist/` locally |
+| `npm run sync:content` | Linefolders → site sync (dry-run by default; needs Python 3) |
+| `npm run sync:learning` | Read-only sync status summary |
+| `npm run sync:validate` | Validate content, embeds, tests, build (`--quick` / `--repo-only`) |
+| `npm run sync:catalog` | Local catalogue manifest / optional Supabase plan |
+
+Authoring source (Linefolders): see [docs/CONTENT-SYNC-WORKFLOW.md](./docs/CONTENT-SYNC-WORKFLOW.md). Production apply requires explicit environment flags and reviewed plan files — not covered in a normal `npm run dev` workflow.
 
 Stop the dev server with **Ctrl+C**.
 
@@ -35,6 +46,10 @@ Stop the dev server with **Ctrl+C**.
 
 Use Astro components (see `src/components/InteractivePhaseDemo.astro`) or files under `public/`. No special embed host or iframe auto-resize layer.
 
-## Migration (future)
+## Content synchronization
 
-Legacy course material will be brought in lesson by lesson as Starlight docs and/or `public/` assets. This repo does not depend on any note-taking app.
+Author in **Linefolders**; publish with `npm run sync:content` (dry-run by default). See [docs/CONTENT-SYNC-USER-GUIDE.md](./docs/CONTENT-SYNC-USER-GUIDE.md) and [docs/CONTENT-SYNC-WORKFLOW.md](./docs/CONTENT-SYNC-WORKFLOW.md).
+
+Obsidian is **not** used by the permanent workflow. Do not delete `C:\Personal\QuantumMechanics\Obsidian` until [docs/OBSIDIAN-RETIREMENT-REPORT.md](./docs/OBSIDIAN-RETIREMENT-REPORT.md) blockers are cleared and a verified backup exists.
+
+Browser embed checks (dev): `npm run build` then `npm run test:browser`.

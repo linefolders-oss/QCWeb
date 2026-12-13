@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "quantum_mechanics_overview": "Course overview",
+  "quantum_mechanics_overview_path": "/quantum-mechanics/",
+  "supplementary_group_label": "Supplementary & reference",
+  "module_labels": {
+    "quantum-mechanics/module-01-pre-course": "Module 01 — Pre-Course Videos and Notes",
+    "quantum-mechanics/module-02-mathematical-foundations-part-a": "Module 02 — Mathematical Foundations Part A",
+    "quantum-mechanics/module-03-qc-foundations": "Module 03 — QC Foundations",
+    "quantum-mechanics/module-04-qc-foundations-continued": "Module 04 — QC Foundations Continued",
+    "quantum-mechanics/module-05-core-algorithms": "Module 05 — Core Algorithms",
+    "quantum-mechanics/module-06-gates-circuits-algorithms": "Module 06 — Gates, Circuits and Algorithms",
+    "quantum-mechanics/module-07-gates-circuits-algorithms": "Module 07 — Gates, Circuits and Algorithms",
+    "quantum-mechanics/module-08-gates-circuits-algorithms": "Module 08 — Gates, Circuits and Algorithms"
+  }
+}

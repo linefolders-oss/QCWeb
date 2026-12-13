@@ -109,7 +109,8 @@ export function discoverCatalogFromDocsRoot(docsRootPath?: string): CatalogDisco
 	const idsSeen = new Map<string, string>();
 	const pathsSeen = new Map<string, string>();
 
-	for (const { relPath, absPath } of listDocFiles(docsRoot)) {
+	const docFiles = listDocFiles(docsRoot).sort((a, b) => a.relPath.localeCompare(b.relPath));
+	for (const { relPath, absPath } of docFiles) {
 		const lessonId = lessonIdFromRelPath(relPath);
 		const raw = readFileSync(absPath, 'utf8');
 		const fm = parseFrontmatter(raw);

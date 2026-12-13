@@ -10,7 +10,16 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",
-    "sync:catalog": "tsx scripts/sync-learning-catalog.ts"
+    "sync:content": "node scripts/npm/sync-content.mjs",
+    "sync:validate": "node scripts/npm/sync-validate.mjs",
+    "sync:learning": "node scripts/npm/sync-learning.mjs",
+    "sync:catalog": "tsx scripts/sync-learning-catalog.ts",
+    "test:browser": "playwright test",
+    "audit:preservation": "python scripts/audit/preservation_audit.py",
+    "audit:lessons": "python scripts/audit/lesson_ownership_audit.py",
+    "audit:dependencies": "python scripts/audit/dependency_audit.py",
+    "audit:reconcile": "python scripts/audit/generate_reconciliation_reports.py",
+    "content-sync": "py -3 scripts/launcher/content_sync_menu.py"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
@@ -25,6 +34,7 @@
     "sharp": "^0.35.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.57.0",
     "tsx": "^4.21.0",
     "vitest": "^4.0.15"
   }

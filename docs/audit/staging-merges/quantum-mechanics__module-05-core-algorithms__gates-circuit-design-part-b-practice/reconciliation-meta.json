@@ -1,0 +1,35 @@
+{
+  "lesson_id": "quantum-mechanics/module-05-core-algorithms/gates-circuit-design-part-b-practice",
+  "title": "Gates & Circuit Design Part B \u2014 practice questions",
+  "destination_mdx": "quantum-mechanics/module-05-core-algorithms/gates-circuit-design-part-b-practice.mdx",
+  "lesson_url_path": "/quantum-mechanics/module-05-core-algorithms/gates-circuit-design-part-b-practice/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "formatting_only"
+  ],
+  "recommended_decision": "adopt_linefolders_as_is",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Substantive content aligned; notation/format differs only.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\ClassNotes\\05 Core Algorithms\\03 Gates & Circuit Design Part B\\practice\\practice_questions.md",
+  "source_sha256": "a7f25c6addfab7b437bab4da118e825722f1353cfe6cc4d6763bd7991fa1c104",
+  "destination_sha256": "239b5967365fa387713306a12766d2d2b6ce102363eaec3825b08935742df09a",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\quantum-mechanics__module-05-core-algorithms__gates-circuit-design-part-b-practice\\proposed-merge.md",
+  "proposed_content_sha256": "ee13eb91ed20b83240ab4e9bba1117752b28bc773919f2e1adce54b789ca194c",
+  "obsidian_historical_path": null,
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.9941,
+  "word_counts": {
+    "converted_linefolders": 2948,
+    "published_mdx_body": 2904,
+    "obsidian_historical": 0
+  },
+  "sections_added_from_website": [],
+  "sections_linefolders_only": [],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "prepared_difference": 9,
+    "identical": 9
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\quantum-mechanics__module-05-core-algorithms__gates-circuit-design-part-b-practice"
+}

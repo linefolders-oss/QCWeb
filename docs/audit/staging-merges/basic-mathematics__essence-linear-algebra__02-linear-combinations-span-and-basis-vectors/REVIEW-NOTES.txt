@@ -1,0 +1,1 @@
+Body matches converted output; adopt Linefolders as authoritative text. Preserve website frontmatter/imports/components on apply (mdx_compose).

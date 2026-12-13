@@ -1,0 +1,124 @@
+{
+  "repository": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Learning",
+  "match_count": 22,
+  "active_workflow_dependencies": [
+    {
+      "path": "scripts/strip_obsolete_embed_instructions.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/sync-01-vectors-assets.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/audit/dependency_audit.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/audit/lesson_ownership_audit.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/audit/obsidian_backup.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/audit/preservation_audit.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/content_sync/asset_validation.py",
+      "classification": "synchronization_or_legacy_migration"
+    }
+  ],
+  "matches": [
+    {
+      "path": "CONTENT-MIGRATION-PLAN.md",
+      "classification": "documentation"
+    },
+    {
+      "path": "OLD-NOTES-REVIEW.md",
+      "classification": "documentation"
+    },
+    {
+      "path": "PHASE-8-APPENDIX-REVIEW.md",
+      "classification": "documentation"
+    },
+    {
+      "path": "PROJECT-ARCHITECTURE.md",
+      "classification": "documentation"
+    },
+    {
+      "path": "docs/CONTENT-DISCOVERY-REPORT.md",
+      "classification": "historical_documentation"
+    },
+    {
+      "path": "docs/CONTENT-MIGRATION-PREVIEW-REPORT.md",
+      "classification": "historical_documentation"
+    },
+    {
+      "path": "docs/CONTENT-NAVIGATION-REGISTRATION-REPORT.md",
+      "classification": "historical_documentation"
+    },
+    {
+      "path": "docs/CONTENT-SYNC-WORKFLOW.md",
+      "classification": "historical_documentation"
+    },
+    {
+      "path": "docs/CONTENT-SYNCHRONIZATION-ANALYSIS.md",
+      "classification": "historical_documentation"
+    },
+    {
+      "path": "docs/CONTENT-WORKFLOW-AUTOMATION-REPORT.md",
+      "classification": "historical_documentation"
+    },
+    {
+      "path": "scripts/strip_obsolete_embed_instructions.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/sync-01-vectors-assets.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "src/content/docs/quantum-mechanics/supplementary/using-interactive-lessons.mdx",
+      "classification": "published_educational_content"
+    },
+    {
+      "path": "scripts/audit/dependency_audit.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/audit/lesson_ownership_audit.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/audit/obsidian_backup.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/audit/preservation_audit.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/content_sync/asset_validation.py",
+      "classification": "synchronization_or_legacy_migration"
+    },
+    {
+      "path": "scripts/__pycache__/strip_obsolete_embed_instructions.cpython-313.pyc",
+      "classification": "other"
+    },
+    {
+      "path": "scripts/content_sync/tests/test_migration_phase3.py",
+      "classification": "test_dependency"
+    },
+    {
+      "path": "scripts/content_sync/__pycache__/asset_validation.cpython-313.pyc",
+      "classification": "other"
+    },
+    {
+      "path": "scripts/content_sync/tests/__pycache__/test_migration_phase3.cpython-313.pyc",
+      "classification": "test_dependency"
+    }
+  ]
+}
