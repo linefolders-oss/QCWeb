@@ -20,6 +20,8 @@
 | **Unique educational material** (no LF/site hash match) | **244** |
 | Requires human review | 1 |
 
+**Post-reconciliation (Phase 10 follow-up):** Of **245** SHA-unmatched files, **177** reclassified as **equivalent_after_verified_transformation** after HTML embed normalization and Markdown normalization. See `docs/audit/PRESERVATION-RECONCILIATION-REPORT.md` and `preservation-decisions.json`.
+
 Byte-level matching does **not** rely on filenames alone. Identical content under different paths appears under `already_preserved_*` groups in the manifest.
 
 ### Unique material

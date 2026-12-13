@@ -257,6 +257,16 @@ python scripts/sync-content.py --report
 
 - Legacy `migrate-*.py` / `QM_MIGRATION_ALLOW_WRITE` **does not** authorize bulk writes.
 - Production apply: `QM_SYNC_ALLOW_PRODUCTION_APPLY=1` + reviewed plan.
+
+### Divergent protected → source managed adoption
+
+1. Baseline records `divergent_protected` with source, prepared-body, and published MDX hashes.
+2. Human adds hash-bound `adopt_source` in `sync_resolutions.json` and runs reviewed dry-run / apply (`--approved-plan`).
+3. Apply sets `classification: source_managed` and `adoption_resolution_digest` in `sync_state.json` (resolution JSON stays as audit trail).
+4. Further Linefolders edits plan as normal **`source changed`** updates — no resolution hash maintenance.
+5. Repeat sync with unchanged source and destination → **`skip_unchanged`** (no MDX rewrite when composed bytes are identical).
+
+Isolated tests may set `QM_SYNC_RESOLUTIONS_PATH` to a temp file. Details: [audit/PILOT-SYNCHRONIZATION-FIX-REPORT.md](./audit/PILOT-SYNCHRONIZATION-FIX-REPORT.md).
 - See [CONTENT-INCREMENTAL-SYNC-REPORT.md](./CONTENT-INCREMENTAL-SYNC-REPORT.md).
 
 ## Phase 7 — Registration and dynamic navigation (implemented)

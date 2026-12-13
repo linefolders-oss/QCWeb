@@ -22,10 +22,16 @@ from content_sync.sync_baseline import (
     CLASS_EMPTY_SOURCE,
     CLASS_EQUIVALENT_SOURCE_MANAGED,
     CLASS_PARTIAL_SOURCE,
+    CLASS_SOURCE_MANAGED,
     CLASS_TRANSCRIPT_ONLY,
     CLASS_WEBSITE_MANAGED,
 )
-from content_sync.sync_conflicts import load_resolutions, resolution_allows_adopt
+from content_sync.sync_conflicts import (
+    SOURCE_MANAGED_CLASSIFICATIONS,
+    load_resolutions,
+    resolution_allows_initial_adopt,
+)
+from content_sync.sync_state import LessonSyncRecord
 from content_sync.sync_fingerprints import converter_fingerprint, mapping_fingerprint
 from content_sync.content_registry import entries_by_slug, load_registry
 from content_sync.paths import resolve_registry_path
@@ -89,6 +95,40 @@ class SyncPlan:
 
 def _body_sha(text: str) -> str:
     return hashlib.sha256(_normalize_for_compare(text).encode()).hexdigest()
+
+
+def _destination_drifts(published_hash: str | None, recorded_pub: str | None) -> bool:
+    return (
+        published_hash is not None
+        and recorded_pub is not None
+        and published_hash != recorded_pub
+    )
+
+
+def _source_drifts(source_hash: str | None, recorded_src: str | None) -> bool:
+    if recorded_src is None:
+        return True
+    return source_hash != recorded_src
+
+
+def _lesson_matches_sync_state(
+    rec: LessonSyncRecord | None,
+    *,
+    source_hash: str | None,
+    published_hash: str | None,
+    prepared_hash: str | None,
+) -> bool:
+    if not rec:
+        return False
+    if not rec.source_sha256 or not rec.published_mdx_sha256:
+        return False
+    if source_hash and rec.source_sha256 != source_hash:
+        return False
+    if published_hash and rec.published_mdx_sha256 != published_hash:
+        return False
+    if prepared_hash and rec.prepared_body_sha256 and rec.prepared_body_sha256 != prepared_hash:
+        return False
+    return True
 
 
 def _filter_entries(
@@ -360,15 +400,15 @@ def build_sync_plan(
         recorded_src = rec.source_sha256 if rec else None
         recorded_pub = rec.published_mdx_sha256 if rec else None
 
-        dest_changed = (
-            published_hash is not None
-            and recorded_pub is not None
-            and published_hash != recorded_pub
-        )
-        src_changed = source_hash != recorded_src if recorded_src else True
+        dest_changed = _destination_drifts(published_hash, recorded_pub)
+        src_changed = _source_drifts(source_hash, recorded_src)
+        effective_class = classification
+        if rec and rec.adoption_resolution_digest and classification == CLASS_DIVERGENT_PROTECTED:
+            effective_class = CLASS_SOURCE_MANAGED
 
-        if classification == CLASS_DIVERGENT_PROTECTED and not resolution_allows_adopt(
+        if effective_class == CLASS_DIVERGENT_PROTECTED and not resolution_allows_initial_adopt(
             resolutions,
+            rec,
             entry.slug,
             source_sha256=source_hash,
             destination_sha256=published_hash,
@@ -392,6 +432,17 @@ def build_sync_plan(
                         blocking=True,
                     )
                 )
+            elif dest_changed and not src_changed:
+                plan.operations.append(
+                    SyncOperation(
+                        SyncOpType.CONFLICT,
+                        lesson_id=entry.slug,
+                        reason="destination modified on website",
+                        blocking=True,
+                        published_sha256=published_hash,
+                        recorded_published_sha256=recorded_pub,
+                    )
+                )
             continue
 
         if not dest_path.is_file():
@@ -408,11 +459,23 @@ def build_sync_plan(
             )
             continue
 
+        pending_initial_adopt = effective_class == CLASS_DIVERGENT_PROTECTED and resolution_allows_initial_adopt(
+            resolutions,
+            rec,
+            entry.slug,
+            source_sha256=source_hash,
+            destination_sha256=published_hash,
+        )
         if (
-            not src_changed
+            not pending_initial_adopt
+            and not src_changed
             and not dest_changed
-            and not fp_changed
-            and published_hash == prepared_hash
+            and _lesson_matches_sync_state(
+                rec,
+                source_hash=source_hash,
+                published_hash=published_hash,
+                prepared_hash=prepared_hash,
+            )
         ):
             plan.operations.append(
                 SyncOperation(
@@ -438,24 +501,10 @@ def build_sync_plan(
             )
             continue
 
-        if src_changed and published_hash == prepared_hash:
-            plan.operations.append(
-                SyncOperation(
-                    SyncOpType.SKIP_UNCHANGED,
-                    lesson_id=entry.slug,
-                    reason="prepared output already matches destination",
-                    source_sha256=source_hash,
-                    published_sha256=published_hash,
-                )
-            )
-            continue
+        initial_adopt = pending_initial_adopt
+        source_managed = effective_class in SOURCE_MANAGED_CLASSIFICATIONS or effective_class == CLASS_SOURCE_MANAGED
 
-        if classification == CLASS_EQUIVALENT_SOURCE_MANAGED or resolution_allows_adopt(
-            resolutions,
-            entry.slug,
-            source_sha256=source_hash,
-            destination_sha256=published_hash,
-        ):
+        if initial_adopt or source_managed:
             plan.operations.append(
                 SyncOperation(
                     SyncOpType.UPDATE,
@@ -464,17 +513,24 @@ def build_sync_plan(
                     source_sha256=source_hash,
                     prepared_sha256=prepared_hash,
                     published_sha256=published_hash,
-                    reason="source changed" if src_changed else "fingerprint invalidation",
+                    reason=(
+                        "initial_adopt_source"
+                        if initial_adopt
+                        else "source changed"
+                        if src_changed
+                        else "state_alignment"
+                    ),
                 )
             )
-        else:
-            plan.operations.append(
-                SyncOperation(
-                    SyncOpType.REQUIRES_REVIEW,
-                    lesson_id=entry.slug,
-                    reason="not source-managed",
-                    blocking=True,
-                )
+            continue
+
+        plan.operations.append(
+            SyncOperation(
+                SyncOpType.REQUIRES_REVIEW,
+                lesson_id=entry.slug,
+                reason="not source-managed",
+                blocking=True,
             )
+        )
 
     return plan

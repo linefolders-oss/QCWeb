@@ -109,7 +109,7 @@ No Playwright in repo. **Manual procedure:** stage assets with `--stage-output`,
 
 1. Run `--init-baseline --apply` and commit `sync_state.json` when ready.
 2. Review **49 divergent_protected** lessons; add `sync_resolutions.json` entries only where Linefolders should replace site body.
-3. First production apply: set `QM_SYNC_ALLOW_PRODUCTION_APPLY=1` after human review.
+3. First production apply: `--dry-run --save-plan`, then `QM_SYNC_ALLOW_PRODUCTION_APPLY=1` with `--apply --approved-plan` after human review.
 4. New lessons need `existing_content_map.json` update (Phase 7+) or discovery-only CREATE path with map entry follow-up.
 5. Manual browser check for new/changed HTML demos.
 

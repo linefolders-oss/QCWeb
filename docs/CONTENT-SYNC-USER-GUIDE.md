@@ -34,6 +34,27 @@ This guide is for day-to-day authoring in **Linefolders**. You do not need to ed
 - Use relative paths from the note file to `animations/`, `assets/`, or `images/`.
 - The converter rewrites these for `LessonEmbed` and public URLs during synchronization.
 
+## Using the Interactive Content Synchronization Launcher
+
+Double-click **`ContentSync.bat`** in the website repository root (`QuantumMechanics-Learning`), or run:
+
+```cmd
+cd C:\Personal\QuantumMechanics\QuantumMechanics-Learning
+ContentSync.bat
+```
+
+The menu runs the same `npm run sync:*` workflows you would type by hand, including reviewed **approved-plan** publication, catalogue safeguards, and baseline initialization prompts. Saved plans are written under `.local/content-sync-plans/` (ignored by Git).
+
+**Recommended daily workflow**
+
+1. Option **12** — start the website and a **preview-only** content watcher in two terminals.
+2. Edit lessons in Linefolders.
+3. Option **1** or **3** — preview all changes or read the status summary.
+4. Option **7** — dry-run, save a plan, confirm, and apply when ready (same scope for plan and apply).
+5. Option **8** — quick validation before you commit or deploy.
+
+Use option **15** for Supabase catalogue apply only after content is deployed and verified; it is separate from content publication.
+
 ## Daily commands
 
 ```cmd
@@ -42,6 +63,8 @@ cd C:\Personal\QuantumMechanics\QuantumMechanics-Learning
 npm run sync:content
 npm run sync:learning
 ```
+
+Or use **ContentSync.bat** instead of memorizing these commands.
 
 Optional preview while you edit:
 
@@ -76,7 +99,9 @@ npm run sync:content -- --module 10 --dry-run --save-plan C:\Temp\qm-m10-plan.js
 
 ## Protected historical lessons
 
-Many existing lessons are **divergent protected**: the site MDX differs from Linefolders (often due to Obsidian-era migration). Synchronization will **not** overwrite them until you add a **hash-bound resolution** in `scripts/content_sync/sync_resolutions.json` after reading `docs/audit/lesson-ownership.json`.
+Many existing lessons are **divergent protected**: the site MDX differs from Linefolders (often due to Obsidian-era migration). Synchronization will **not** overwrite them until you add a **hash-bound** `adopt_source` resolution in `scripts/content_sync/sync_resolutions.json` and complete a reviewed **`--dry-run --save-plan`** / **`--apply --approved-plan`** cycle.
+
+After a successful adoption, the lesson becomes **`source_managed`** in `sync_state.json` (with an `adoption_resolution_digest`). **You do not edit resolution hashes for normal Linefolders updates** — only for a new reviewed adoption if ownership policy changes. See `docs/audit/PILOT-SYNCHRONIZATION-FIX-REPORT.md`.
 
 ## Conflicts
 
@@ -110,7 +135,8 @@ npm run sync:catalog -- --local-only
 5. Database plan (when authorized):
 
 ```cmd
-npm run sync:catalog -- --dry-run --save-plan C:\Temp\qm-catalog-plan.json
+set QM_DEPLOYMENT_BASE_URL=https://YOUR-SERVICE.onrender.com
+npm run sync:catalog -- --dry-run --verify-deployment --save-plan C:\Temp\qm-catalog-plan.json
 set QM_CATALOG_ALLOW_PRODUCTION_APPLY=1
 npm run sync:catalog -- --apply --approved-plan C:\Temp\qm-catalog-plan.json
 set QM_CATALOG_ALLOW_PRODUCTION_APPLY=

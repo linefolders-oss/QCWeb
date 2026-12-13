@@ -30,10 +30,14 @@ from content_sync.mdx_compose import (
 )
 from content_sync.migration_preview import _convert_entry_body
 from content_sync.staging import assert_safe_staging_root, staging_layout
+from content_sync.sync_baseline import CLASS_DIVERGENT_PROTECTED, CLASS_SOURCE_MANAGED
+from content_sync.sync_conflicts import load_resolutions, resolution_entry_digest
+from content_sync.sync_fingerprints import converter_fingerprint, mapping_fingerprint
 from content_sync.sync_planner import SyncOpType, SyncOperation, SyncPlan
 from content_sync.sync_state import (
     LOCK_FILE,
     JOURNAL_FILE,
+    LessonSyncRecord,
     SyncState,
     load_sync_state,
     save_sync_state,
@@ -135,6 +139,8 @@ def apply_sync_plan(
     state = load_sync_state(state_path)
     if state is None:
         raise SyncApplyError("sync state not initialized")
+    state_backup = SyncState.from_dict(state.to_dict())
+    resolutions = load_resolutions()
 
     lock_path = Path(__file__).with_name(".sync.lock")
     if project_root.resolve() == Path(__file__).resolve().parents[2]:
@@ -143,6 +149,7 @@ def apply_sync_plan(
     journal_entries: list[dict] = []
     registry_snapshot = snapshot_registry(registry_path)
     registered_slugs: list[str] = []
+    lesson_state_touched = False
     backup_root = project_root / _BACKUP_DIR_NAME
     backup_root.mkdir(exist_ok=True)
 
@@ -204,14 +211,39 @@ def apply_sync_plan(
                 assert_safe_output_path(dest_mdx.relative_to(project_root))
 
             body, _ = _convert_entry_body(entry, src, config)
+            prior_classification = (
+                state.lessons.get(op.lesson_id).classification
+                if state.lessons.get(op.lesson_id)
+                else None
+            )
+            adopt_res = resolutions.get(op.lesson_id)
+            if (
+                adopt_res
+                and adopt_res.decision == "adopt_source"
+                and prior_classification == CLASS_DIVERGENT_PROTECTED
+            ):
+                if adopt_res.source_sha256 and current_src_hash != adopt_res.source_sha256:
+                    raise SyncApplyError(
+                        f"Stale adopt_source resolution (source hash): {op.lesson_id}"
+                    )
+                if dest_mdx.is_file():
+                    live_dest = sha256_file(dest_mdx)
+                    if (
+                        adopt_res.destination_sha256
+                        and live_dest != adopt_res.destination_sha256
+                    ):
+                        raise SyncApplyError(
+                            f"Stale adopt_source resolution (destination hash): {op.lesson_id}"
+                        )
+
             if dest_mdx.is_file():
-                new_mdx = preserve_frontmatter_replace_body(
-                    dest_mdx.read_text(encoding="utf-8"), body
-                )
+                existing_mdx = dest_mdx.read_text(encoding="utf-8")
+                new_mdx = preserve_frontmatter_replace_body(existing_mdx, body)
             else:
                 title = entry.raw.get("title") or entry.slug.split("/")[-1]
                 order = infer_sidebar_order(entry)
                 new_mdx = default_frontmatter(title, sidebar_order=order) + body
+                existing_mdx = ""
                 idx = _ensure_module_index(
                     docs_root,
                     entry,
@@ -226,25 +258,30 @@ def apply_sync_plan(
                     )
 
             dest_mdx.parent.mkdir(parents=True, exist_ok=True)
-            tmp = dest_mdx.with_suffix(".mdx.sync_tmp")
-            tmp.write_text(new_mdx, encoding="utf-8")
-
-            if dest_mdx.is_file():
-                backup = backup_root / entry.raw["destination_mdx"].replace("/", "__")
-                shutil.copy2(dest_mdx, backup)
-                journal_entries.append(
-                    {"path": str(dest_mdx.relative_to(project_root)), "backup": str(backup)}
-                )
+            wrote_mdx = False
+            if dest_mdx.is_file() and new_mdx == existing_mdx:
+                wrote_mdx = False
             else:
-                journal_entries.append(
-                    {
-                        "path": str(dest_mdx.relative_to(project_root)),
-                        "created": True,
-                    }
-                )
+                tmp = dest_mdx.with_suffix(".mdx.sync_tmp")
+                tmp.write_text(new_mdx, encoding="utf-8")
 
-            shutil.move(str(tmp), str(dest_mdx))
-            result.files_written += 1
+                if dest_mdx.is_file():
+                    backup = backup_root / entry.raw["destination_mdx"].replace("/", "__")
+                    shutil.copy2(dest_mdx, backup)
+                    journal_entries.append(
+                        {"path": str(dest_mdx.relative_to(project_root)), "backup": str(backup)}
+                    )
+                else:
+                    journal_entries.append(
+                        {
+                            "path": str(dest_mdx.relative_to(project_root)),
+                            "created": True,
+                        }
+                    )
+
+                shutil.move(str(tmp), str(dest_mdx))
+                wrote_mdx = True
+                result.files_written += 1
             result.executed.append(op.lesson_id)
 
             # Assets for this lesson from manifest
@@ -271,23 +308,31 @@ def apply_sync_plan(
                     result.files_written += 1
 
             rec = state.lessons.get(op.lesson_id)
+            published_hash = sha256_file(dest_mdx) if dest_mdx.is_file() else None
             if rec:
                 rec.source_sha256 = current_src_hash
-                rec.published_mdx_sha256 = sha256_file(dest_mdx)
+                rec.published_mdx_sha256 = published_hash
                 rec.prepared_body_sha256 = op.prepared_sha256
                 rec.sync_status = "published"
+                if (
+                    adopt_res
+                    and adopt_res.decision == "adopt_source"
+                    and prior_classification == CLASS_DIVERGENT_PROTECTED
+                ):
+                    rec.classification = CLASS_SOURCE_MANAGED
+                    rec.adoption_resolution_digest = resolution_entry_digest(adopt_res)
+                lesson_state_touched = True
             elif op.op_type == SyncOpType.CREATE:
-                from content_sync.sync_state import LessonSyncRecord
-
                 state.lessons[op.lesson_id] = LessonSyncRecord(
                     lesson_id=op.lesson_id,
                     classification="registered_new",
                     destination_mdx=entry.raw["destination_mdx"],
                     source_sha256=current_src_hash,
-                    published_mdx_sha256=sha256_file(dest_mdx),
+                    published_mdx_sha256=published_hash,
                     prepared_body_sha256=op.prepared_sha256,
                     sync_status="published",
                 )
+                lesson_state_touched = True
 
             if op.op_type == SyncOpType.CREATE:
                 reg = registration_from_entry(
@@ -301,11 +346,19 @@ def apply_sync_plan(
         if journal_entries:
             _journal_write(project_root, journal_entries)
 
-        save_sync_state(state, state_path)
-        result.state_updated = True
+        fp_needs_refresh = (
+            state.converter_fingerprint != converter_fingerprint()
+            or state.mapping_fingerprint != mapping_fingerprint()
+        )
+        if result.files_written > 0 or lesson_state_touched or fp_needs_refresh:
+            state.converter_fingerprint = converter_fingerprint()
+            state.mapping_fingerprint = mapping_fingerprint()
+            save_sync_state(state, state_path)
+            result.state_updated = True
     except Exception:
         rollback_from_journal(project_root, journal_entries, backup_root)
         restore_registry_snapshot(registry_snapshot, registry_path)
+        save_sync_state(state_backup, state_path)
         raise
     finally:
         if project_root.resolve() == Path(__file__).resolve().parents[2]:

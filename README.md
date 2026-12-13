@@ -6,11 +6,16 @@ Standalone Astro + Starlight site for mathematics and quantum mechanics lessons.
 
 - Node.js 22+
 
+## Interactive launcher
+
+Double-click **`ContentSync.bat`** (repository root) for a menu-driven workflow: content preview and apply, validation, dev server, catalogue, and baseline tools. See [docs/CONTENT-SYNC-USER-GUIDE.md](./docs/CONTENT-SYNC-USER-GUIDE.md#using-the-interactive-content-synchronization-launcher).
+
 ## Commands
 
 | Command | Action |
 |---------|--------|
 | `npm install` | Install dependencies |
+| `ContentSync.bat` | Interactive content sync menu (Windows) |
 | `npm run dev` | Dev server — default http://localhost:4321 |
 | `npm run build` | Production build + Pagefind search index |
 | `npm run preview` | Preview `dist/` locally |

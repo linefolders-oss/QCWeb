@@ -1,9 +1,9 @@
 {
   "source": "C:\\Personal\\QuantumMechanics\\Obsidian",
   "archive_root": "C:\\Personal\\QuantumMechanics\\Archive",
-  "proposed_archive": "C:\\Personal\\QuantumMechanics\\Archive\\Obsidian-backup-20261213T071537Z.tar.gz",
+  "proposed_archive": "C:\\Personal\\QuantumMechanics\\Archive\\Obsidian-backup-20261213T074315Z.tar.gz",
   "file_count_estimate": 768,
-  "execute_requested": false,
+  "execute_requested": true,
   "procedure": [
     "1. Ensure C:\\Personal\\QuantumMechanics\\Archive exists and has free space.",
     "2. Run: python scripts/audit/obsidian_backup.py --execute",
@@ -11,5 +11,7 @@
     "4. Restore: tar -xzf archive -C <target>"
   ],
   "integrity": "SHA-256 of archive recorded in manifest after --execute",
-  "never_overwrite": true
+  "never_overwrite": true,
+  "archive_sha256": "7fe683e7e8b207d7ab058fd8a0f0b8c5d4e3988b6f2a7396d08a73346d27e51b",
+  "archive_bytes": 143615352
 }

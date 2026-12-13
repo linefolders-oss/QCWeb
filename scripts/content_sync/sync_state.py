@@ -37,6 +37,7 @@ class LessonSyncRecord:
     published_mdx_sha256: str | None = None
     asset_destinations: dict[str, str] = field(default_factory=dict)
     sync_status: str = "baseline_pending"
+    adoption_resolution_digest: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -55,6 +56,7 @@ class LessonSyncRecord:
             "published_mdx_sha256": self.published_mdx_sha256,
             "asset_destinations": self.asset_destinations,
             "sync_status": self.sync_status,
+            "adoption_resolution_digest": self.adoption_resolution_digest,
         }
 
     @classmethod
@@ -75,6 +77,7 @@ class LessonSyncRecord:
             published_mdx_sha256=data.get("published_mdx_sha256"),
             asset_destinations=dict(data.get("asset_destinations", {})),
             sync_status=data.get("sync_status", "baseline_pending"),
+            adoption_resolution_digest=data.get("adoption_resolution_digest"),
         )
 
 
