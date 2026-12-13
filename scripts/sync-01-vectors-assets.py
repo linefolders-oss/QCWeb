@@ -10,33 +10,36 @@ Equivalent to chapter 01 portion of:
 """
 from __future__ import annotations
 
-import importlib.util
 import shutil
 import sys
 from pathlib import Path
 
-LEGACY = Path(
-    r"C:\Personal\QuantumMechanics\Obsidian\MyLearningNotes"
-    r"\01-Basic-Mathematics\Essence of linear algebra\01-Vectors"
-)
+import argparse
+
+_SCRIPTS = Path(__file__).resolve().parent
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+
+from content_sync.assets import copy_and_patch_html
+from content_sync.cli_bootstrap import add_source_root_argument, apply_source_root_from_args
+from content_sync.migration_paths import essence_root, set_migration_source_root
+from content_sync.write_guard import exit_if_write_blocked
+
 PUBLIC = (
     Path(__file__).resolve().parent.parent
     / "public/basic-mathematics/essence-linear-algebra/01-vectors"
 )
 
 
-def load_copy_and_patch():
-    path = Path(__file__).parent / "migrate-essence-chapter.py"
-    spec = importlib.util.spec_from_file_location("migrate_ela", path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod.copy_and_patch_html
-
-
 def main() -> int:
-    copy_and_patch_html = load_copy_and_patch()
+    parser = argparse.ArgumentParser()
+    add_source_root_argument(parser)
+    args = parser.parse_args()
+    apply_source_root_from_args(args)
+    exit_if_write_blocked()
+    legacy = essence_root() / "01-Vectors"
     for sub in ("images", "animations"):
-        src_dir = LEGACY / sub
+        src_dir = legacy / sub
         dest_dir = PUBLIC / sub
         dest_dir.mkdir(parents=True, exist_ok=True)
         for f in sorted(src_dir.glob("*")):

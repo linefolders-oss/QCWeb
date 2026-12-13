@@ -1,6 +1,6 @@
-# Content synchronization workflow (Phase 2)
+# Content synchronization workflow (Phases 2–3)
 
-This document describes the **authoring source**, centralized configuration, and path resolution added in Phase 2. **Full content synchronization is not implemented yet** — existing site content still comes from prior migrations and in-repo MDX.
+This document describes the **authoring source**, centralized configuration, path resolution (Phase 2), and Linefolders migration preview / refactored migrators (Phase 3). **Incremental sync is not implemented yet** — published site content is unchanged until a later write-enabled phase.
 
 See also: [CONTENT-SYNCHRONIZATION-ANALYSIS.md](./CONTENT-SYNCHRONIZATION-ANALYSIS.md) (Phase 1).
 
@@ -125,21 +125,33 @@ From the project root:
 
 ```cmd
 python -m unittest discover -s scripts/content_sync/tests -p "test_*.py" -v
+python scripts/preview-content-migration.py --all
 ```
 
 Tests use **temporary directories** only; they do not modify Linefolders.
 
+## Phase 3 — Linefolders migration (implemented)
+
+- **Explicit map:** `scripts/content_sync/existing_content_map.json` (64 trackable lessons; regenerate via `generate_existing_content_map.py`).
+- **Shared conversion:** `markdown_converter.py`, `qm_converter.py`, `assets.py`.
+- **Preview (safe):** `python scripts/preview-content-migration.py --chapter 1` | `--module 5` | `--all`
+- **Production writes blocked** in Phase 3: migrators exit with code 3 unless a future phase lifts `write_guard`.
+- **Retired:** `build-01-vectors-mdx.py` (use preview or `migrate-essence-chapter.py` after write enablement).
+
+See [CONTENT-MIGRATION-PREVIEW-REPORT.md](./CONTENT-MIGRATION-PREVIEW-REPORT.md) for preview diff statistics.
+
+Migrators accept `--source-root` and read **ClassNotes**, **BasicMaths**, **MyNotes**, and **embed** from Linefolders.
+
 ## Known limitations (deferred to later phases)
 
-- No Markdown → MDX conversion
-- No asset copy or hash-based sync
-- No automatic lesson discovery export to Starlight / Supabase
+- No automatic incremental sync or hash-based publication
 - No watch mode
-- Legacy `migrate-*.py` scripts still point at **Obsidian** paths (unchanged in Phase 2)
+- Preview does not merge existing frontmatter / manual site components
+- Many Linefolders sources differ from Obsidian-era published bodies (expected; see preview report)
 
-## Phase 3 integration points (existing migration scripts)
+## Phase 3 integration points (completed)
 
-When refactoring migrations, wire these integration points **without** changing script behaviour until Phase 3:
+Migration scripts now use `content_sync` path helpers. When extending migrations:
 
 | Script | Future use of `content_sync` |
 |--------|-------------------------------|

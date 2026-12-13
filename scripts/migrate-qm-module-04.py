@@ -15,10 +15,14 @@ import shutil
 import sys
 from pathlib import Path
 
-LEGACY_MOD = Path(
-    r"C:\Personal\QuantumMechanics\Obsidian\MyLearningNotes"
-    r"\02-Quantum-Mechanics-Class-Notes\04-QC-Foundations-Continued"
-)
+_SCRIPTS = Path(__file__).resolve().parent
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+
+from content_sync.cli_bootstrap import add_source_root_argument, apply_source_root_from_args
+from content_sync.migration_paths import module_dir
+from content_sync.write_guard import exit_if_write_blocked
+
 PROJECT = Path(__file__).resolve().parent.parent
 DOCS = PROJECT / "src/content/docs/quantum-mechanics/module-04-qc-foundations-continued"
 PUBLIC = PROJECT / "public/quantum-mechanics/module-04-qc-foundations-continued"
@@ -64,7 +68,7 @@ def sync_module_04_public_assets(mq) -> dict:
         "03 Gates Circuits",
     ]
     for folder in lessons:
-        legacy_dir = LEGACY_MOD / folder
+        legacy_dir = module_dir(4) / folder
         sync = sync_lesson_assets(legacy_dir, PUBLIC, mq)
         report["asset_sync"].append({"lesson": folder, **sync})
     return report
@@ -72,6 +76,7 @@ def sync_module_04_public_assets(mq) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    add_source_root_argument(parser)
     parser.add_argument("--force", action="store_true", help="Overwrite existing MDX")
     parser.add_argument(
         "--sync-assets",
@@ -79,13 +84,16 @@ def main() -> int:
         help="Copy public assets and downloads only (no MDX)",
     )
     args = parser.parse_args()
+    apply_source_root_from_args(args)
 
     mq = load_migrate_qm()
 
     if args.sync_assets:
+        exit_if_write_blocked(force=args.force)
         print(json.dumps(sync_module_04_public_assets(mq), indent=2))
         return 0
 
+    exit_if_write_blocked(force=args.force)
     ela = mq.load_ela()
 
     mq.write_index(
@@ -129,11 +137,11 @@ def main() -> int:
 
     report = {"lessons": [], "asset_sync": []}
     for folder, mdx_name, title, description, order in lessons:
-        legacy_dir = LEGACY_MOD / folder
+        legacy_dir = module_dir(4) / folder
         sync = sync_lesson_assets(legacy_dir, PUBLIC, mq)
         report["asset_sync"].append({"lesson": folder, **sync})
         r = mq.migrate_notes_lesson(
-            legacy_notes=legacy_dir / "notes.md",
+            legacy_notes=legacy_dir / "Study_Notes.md",
             out_mdx=DOCS / mdx_name,
             legacy_lesson_dir=legacy_dir,
             public_asset_root=PUBLIC,

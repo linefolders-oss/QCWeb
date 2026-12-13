@@ -15,9 +15,14 @@ import shutil
 import sys
 from pathlib import Path
 
-LEGACY_QC = Path(
-    r"C:\Personal\QuantumMechanics\Obsidian\MyLearningNotes\02-Quantum-Mechanics-Class-Notes"
-)
+_SCRIPTS = Path(__file__).resolve().parent
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+
+from content_sync.cli_bootstrap import add_source_root_argument, apply_source_root_from_args
+from content_sync.migration_paths import class_notes_root, module_dir, resolve_notes_file
+from content_sync.write_guard import exit_if_write_blocked
+
 PROJECT = Path(__file__).resolve().parent.parent
 DOCS = PROJECT / "src/content/docs/quantum-mechanics"
 PUBLIC_QM = PROJECT / "public/quantum-mechanics"
@@ -481,7 +486,7 @@ def copy_download(src: Path, dest: Path) -> None:
 
 
 def migrate_module_01(ela, force: bool) -> dict:
-    mod_legacy = LEGACY_QC / "01-PreCourse-Videos-and-Notes"
+    mod_legacy = module_dir(1)
     mod_docs = DOCS / "module-01-pre-course"
     pub = PUBLIC_QM / "module-01-pre-course"
     url = "/quantum-mechanics/module-01-pre-course"
@@ -535,10 +540,10 @@ import LessonEmbed from '../../../../components/LessonEmbed.astro';
     results = []
     for slug, title, order in PRECOURSE_TOPICS:
         legacy_folder = folder_map[slug]
-        notes = mod_legacy / "Notes" / legacy_folder / "notes.md"
+        notes = mod_legacy / "Notes" / f"{legacy_folder}.md"
         body = f"""# {title}
 
-> **Archive status:** Legacy `{notes.relative_to(LEGACY_QC.parent).as_posix()}` is empty in the read-only archive. Content for this topic is covered in the [module interactive lecture]({url}/linear-algebra-lecture-with-visualizations.html) and the [module overview]({url}/).
+> **Archive status:** Legacy `{notes.relative_to(class_notes_root().parent).as_posix()}` is empty in the read-only archive. Content for this topic is covered in the [module interactive lecture]({url}/linear-algebra-lecture-with-visualizations.html) and the [module overview]({url}/).
 
 ## Study path
 
@@ -564,7 +569,7 @@ sidebar:
 
 
 def migrate_module_02(ela, force: bool) -> dict:
-    mod_legacy = LEGACY_QC / "02-Mathematical-Foundations-Part-A"
+    mod_legacy = module_dir(2)
     mod_docs = DOCS / "module-02-mathematical-foundations-part-a"
     pub = PUBLIC_QM / "module-02-mathematical-foundations-part-a"
     url = "/quantum-mechanics/module-02-mathematical-foundations-part-a"
@@ -593,9 +598,9 @@ The written lessons on this site are the canonical study material.
 
     shared_img = [mod_legacy / "images"]
     r1 = migrate_notes_lesson(
-        legacy_notes=mod_legacy / "01-Mathematical-Foundations-Part-A" / "notes.md",
+        legacy_notes=mod_legacy / "01 Mathematical Foundations Part A Notes.md",
         out_mdx=mod_docs / "mathematical-foundations-part-a.mdx",
-        legacy_lesson_dir=mod_legacy / "01-Mathematical-Foundations-Part-A",
+        legacy_lesson_dir=mod_legacy,
         public_asset_root=pub,
         public_url_root=url,
         title="Mathematical Foundations Part A",
@@ -606,9 +611,9 @@ The written lessons on this site are the canonical study material.
         force=force,
     )
     r2 = migrate_notes_lesson(
-        legacy_notes=mod_legacy / "02-Linear-Algebra-Refresher" / "notes.md",
+        legacy_notes=mod_legacy / "02 Linear Algebra Refresher for Quantum Computing Notes.md",
         out_mdx=mod_docs / "linear-algebra-refresher.mdx",
-        legacy_lesson_dir=mod_legacy / "02-Linear-Algebra-Refresher",
+        legacy_lesson_dir=mod_legacy,
         public_asset_root=pub,
         public_url_root=url,
         title="Linear Algebra Refresher",
@@ -622,7 +627,7 @@ The written lessons on this site are the canonical study material.
 
 
 def migrate_module_03(ela, force: bool) -> dict:
-    mod_legacy = LEGACY_QC / "03-QC-Foundations"
+    mod_legacy = module_dir(3)
     mod_docs = DOCS / "module-03-qc-foundations"
     pub = PUBLIC_QM / "module-03-qc-foundations"
     url = "/quantum-mechanics/module-03-qc-foundations"
@@ -683,9 +688,9 @@ def migrate_module_03(ela, force: bool) -> dict:
         )
 
     r1 = migrate_notes_lesson(
-        legacy_notes=mod_legacy / "01-QC-Foundations-Part-A" / "notes.md",
+        legacy_notes=mod_legacy / "01 QC Foundations Part A Notes.md",
         out_mdx=mod_docs / "qc-foundations-part-a.mdx",
-        legacy_lesson_dir=mod_legacy / "01-QC-Foundations-Part-A",
+        legacy_lesson_dir=mod_legacy,
         public_asset_root=pub,
         public_url_root=url,
         title="QC Foundations Part A",
@@ -716,7 +721,7 @@ def migrate_module_03(ela, force: bool) -> dict:
 
     pkg_url = f"{url}/qc-foundations-package"
     r2 = migrate_notes_lesson(
-        legacy_notes=pkg / "notes.md",
+        legacy_notes=pkg / "03 QC Foundations.md",
         out_mdx=mod_docs / "qc-foundations-linear-algebra-package.mdx",
         legacy_lesson_dir=pkg,
         public_asset_root=pkg_pub,
@@ -729,7 +734,7 @@ def migrate_module_03(ela, force: bool) -> dict:
     )
 
     r3 = migrate_notes_lesson(
-        legacy_notes=bloch_legacy / "notes.md",
+        legacy_notes=bloch_legacy / "Bloch_Sphere_Beginner_Notes.md",
         out_mdx=mod_docs / "bloch-sphere-updated-notes.mdx",
         legacy_lesson_dir=bloch_legacy,
         public_asset_root=bloch_pub,
@@ -746,13 +751,13 @@ def migrate_module_03(ela, force: bool) -> dict:
 
 def sync_qm_modules_public_assets(ela) -> dict:
     """Copy QM modules 01–03 public HTML and images (no MDX writes)."""
-    mod_legacy = LEGACY_QC / "01-PreCourse-Videos-and-Notes"
+    mod_legacy = module_dir(1)
     pub1 = PUBLIC_QM / "module-01-pre-course"
     copy_and_patch_html(
         mod_legacy / "linear-algebra-lecture-with-visualizations.html",
         pub1 / "linear-algebra-lecture-with-visualizations.html",
     )
-    mod2 = LEGACY_QC / "02-Mathematical-Foundations-Part-A"
+    mod2 = module_dir(2)
     pub2 = PUBLIC_QM / "module-02-mathematical-foundations-part-a"
     pub2_img = pub2 / "images"
     pub2_img.mkdir(parents=True, exist_ok=True)
@@ -761,19 +766,19 @@ def sync_qm_modules_public_assets(ela) -> dict:
             shutil.copy2(f, pub2_img / f.name)
     shared_img = [mod2 / "images"]
     sync_lesson_public_assets(
-        legacy_notes=mod2 / "01-Mathematical-Foundations-Part-A" / "notes.md",
-        legacy_lesson_dir=mod2 / "01-Mathematical-Foundations-Part-A",
+        legacy_notes=mod2 / "01 Mathematical Foundations Part A Notes.md",
+        legacy_lesson_dir=mod2,
         public_asset_root=pub2,
         legacy_image_dirs=shared_img,
     )
     sync_lesson_public_assets(
-        legacy_notes=mod2 / "02-Linear-Algebra-Refresher" / "notes.md",
-        legacy_lesson_dir=mod2 / "02-Linear-Algebra-Refresher",
+        legacy_notes=mod2 / "02 Linear Algebra Refresher for Quantum Computing Notes.md",
+        legacy_lesson_dir=mod2,
         public_asset_root=pub2,
         legacy_image_dirs=shared_img,
     )
 
-    mod3 = LEGACY_QC / "03-QC-Foundations"
+    mod3 = module_dir(3)
     pub3 = PUBLIC_QM / "module-03-qc-foundations"
     (pub3 / "images").mkdir(parents=True, exist_ok=True)
     for f in (mod3 / "images").glob("*"):
@@ -798,18 +803,18 @@ def sync_qm_modules_public_assets(ela) -> dict:
         "../interactive/speaker-phase-corrected.html": "/skip",
     }
     sync_lesson_public_assets(
-        legacy_notes=mod3 / "01-QC-Foundations-Part-A" / "notes.md",
-        legacy_lesson_dir=mod3 / "01-QC-Foundations-Part-A",
+        legacy_notes=mod3 / "01 QC Foundations Part A Notes.md",
+        legacy_lesson_dir=mod3,
         public_asset_root=pub3,
         embed_url_map=interactive_map,
     )
     sync_lesson_public_assets(
-        legacy_notes=pkg / "notes.md",
+        legacy_notes=pkg / "03 QC Foundations.md",
         legacy_lesson_dir=pkg,
         public_asset_root=pkg_pub,
     )
     sync_lesson_public_assets(
-        legacy_notes=bloch_legacy / "notes.md",
+        legacy_notes=bloch_legacy / "Bloch_Sphere_Beginner_Notes.md",
         legacy_lesson_dir=bloch_legacy,
         public_asset_root=bloch_pub,
     )
@@ -818,6 +823,7 @@ def sync_qm_modules_public_assets(ela) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    add_source_root_argument(parser)
     parser.add_argument("--force", action="store_true")
     parser.add_argument(
         "--sync-assets",
@@ -825,6 +831,8 @@ def main() -> int:
         help="Copy public assets for modules 01–03 only (legacy read-only; no MDX)",
     )
     args = parser.parse_args()
+    apply_source_root_from_args(args)
+    exit_if_write_blocked(force=args.force)
     ela = load_ela()
 
     if args.sync_assets:

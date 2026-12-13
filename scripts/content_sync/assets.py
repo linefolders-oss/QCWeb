@@ -1,0 +1,39 @@
+"""HTML asset patching for content migration (path-independent)."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+EMBED_SCRIPT_OLD = re.compile(
+    r'<script\s+src="[^"]*qm-embed-child\.js"\s*defer\s*></script>',
+    re.IGNORECASE,
+)
+EMBED_SCRIPT_NEW = '<script src="/embed/qm-embed-child.js" defer></script>'
+
+
+def patch_html_embed_script(text: str) -> str:
+    text = re.sub(
+        r'src="(?:\.\./)+04-Shared-Resources/embed/qm-embed-child\.js"',
+        'src="/embed/qm-embed-child.js"',
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = re.sub(
+        r'src="(?:\.\./)+embed/qm-embed-child\.js"',
+        'src="/embed/qm-embed-child.js"',
+        text,
+        flags=re.IGNORECASE,
+    )
+    text = EMBED_SCRIPT_OLD.sub(EMBED_SCRIPT_NEW, text)
+    if "/embed/qm-embed-child.js" not in text and "qm-embed-child.js" not in text:
+        if "</body>" in text:
+            text = text.replace("</body>", f"{EMBED_SCRIPT_NEW}\n</body>")
+    return text
+
+
+def copy_and_patch_html(src: Path, dest: Path) -> None:
+    text = src.read_text(encoding="utf-8")
+    text = patch_html_embed_script(text)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(text, encoding="utf-8")

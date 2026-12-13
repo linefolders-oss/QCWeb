@@ -22,10 +22,14 @@ import sys
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parent.parent
-LEGACY_EMBED = Path(
-    r"C:\Personal\QuantumMechanics\Obsidian\MyLearningNotes"
-    r"\04-Shared-Resources\embed"
-)
+_SCRIPTS = PROJECT / "scripts"
+if str(_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS))
+
+from content_sync.cli_bootstrap import add_source_root_argument, apply_source_root_from_args
+from content_sync.migration_paths import shared_embed_root, set_migration_source_root
+from content_sync.write_guard import exit_if_write_blocked
+
 PUBLIC_EMBED = PROJECT / "public/embed"
 
 
@@ -37,11 +41,12 @@ def load_module(name: str, path: Path):
 
 
 def sync_shared_embed() -> int:
-    if not LEGACY_EMBED.is_dir():
-        raise FileNotFoundError(f"Legacy embed folder missing: {LEGACY_EMBED}")
+    legacy_embed = shared_embed_root()
+    if not legacy_embed.is_dir():
+        raise FileNotFoundError(f"Source embed folder missing: {legacy_embed}")
     PUBLIC_EMBED.mkdir(parents=True, exist_ok=True)
     n = 0
-    for f in sorted(LEGACY_EMBED.iterdir()):
+    for f in sorted(legacy_embed.iterdir()):
         if f.is_file():
             shutil.copy2(f, PUBLIC_EMBED / f.name)
             n += 1
@@ -51,15 +56,19 @@ def sync_shared_embed() -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
+    add_source_root_argument(parser)
     parser.add_argument(
         "--check-legacy",
         action="store_true",
-        help="Exit 1 if legacy embed path is missing",
+        help="Exit 1 if source embed path is missing",
     )
     args = parser.parse_args()
+    apply_source_root_from_args(args)
+    exit_if_write_blocked()
 
-    if args.check_legacy and not LEGACY_EMBED.is_dir():
-        print(f"Legacy not found: {LEGACY_EMBED}", file=sys.stderr)
+    legacy_embed = shared_embed_root()
+    if args.check_legacy and not legacy_embed.is_dir():
+        print(f"Source embed not found: {legacy_embed}", file=sys.stderr)
         return 1
 
     scripts = PROJECT / "scripts"
