@@ -308,10 +308,3 @@ Each factor has squared length $(1+1)/2=1$, so their combined state is normalize
 ---
 
 **Revision routine:** Rework Q19 (conjugate), Q22 (matrix), Q26–Q28 (interference), Q31–Q32 (periods) and Q35 (factorization) by hand. Those five clusters capture the heart of the supplied lecture.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

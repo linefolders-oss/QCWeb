@@ -1,0 +1,344 @@
+{
+  "lessons": [
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/02-linear-combinations-span-and-basis-vectors",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 3,
+      "image_skips": 10,
+      "image_creates": 0
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/04-matrix-multiplication-as-composition",
+      "title": null,
+      "html_updates": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/04-matrix-multiplication-as-composition/animations/animation-01.html",
+          "planned_operation": "update",
+          "prepared_sha256": "dda7f5864075d7dc149101ca53f330aadac7eaca66ce8472e319c4d57a3bca59",
+          "destination_sha256": "a8556a4352cab07b7a48d4385b9e4325b09ad510cd2ed2fed42e7515c4ae6190",
+          "ratio": 0.99957,
+          "reasons": [
+            "navigation_link_notes_md_vs_lecture_notes_md",
+            "embed_path_normalization_on_copy"
+          ],
+          "educational_risk": false,
+          "diff_opcode_count": 1
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/04-matrix-multiplication-as-composition/animations/animation-02.html",
+          "planned_operation": "update",
+          "prepared_sha256": "a462c631eb8d064ad64230debab041af68b14aef494c04efbcb37089717fb685",
+          "destination_sha256": "ab7ce0c0386b4fec2e57c0e0c843ccc2b3c3f9043ae1b1bf126d4ce140cb56fd",
+          "ratio": 0.999569,
+          "reasons": [
+            "navigation_link_notes_md_vs_lecture_notes_md",
+            "embed_path_normalization_on_copy"
+          ],
+          "educational_risk": false,
+          "diff_opcode_count": 1
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/04-matrix-multiplication-as-composition/animations/animation-03.html",
+          "planned_operation": "update",
+          "prepared_sha256": "a9e14494ce155f45a04d5514a9d45c5c6d2e1c45505227354d1d78737abd7d0b",
+          "destination_sha256": "e092aa779385e7ae816a03feba94a73f49d3aac5f11a913fb8a390f4f30dd685",
+          "ratio": 0.999577,
+          "reasons": [
+            "navigation_link_notes_md_vs_lecture_notes_md",
+            "embed_path_normalization_on_copy"
+          ],
+          "educational_risk": false,
+          "diff_opcode_count": 1
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/04-matrix-multiplication-as-composition/animations/animation-04.html",
+          "planned_operation": "update",
+          "prepared_sha256": "6768e1941d570049254330042f30ef93541d8019cd79da68d752031c072088c8",
+          "destination_sha256": "49262191a44ec1224c98b1f98cd7ac035dd801c3f97fbb36312dc91ee741640f",
+          "ratio": 0.999571,
+          "reasons": [
+            "navigation_link_notes_md_vs_lecture_notes_md",
+            "embed_path_normalization_on_copy"
+          ],
+          "educational_risk": false,
+          "diff_opcode_count": 1
+        }
+      ],
+      "html_skips": 0,
+      "image_skips": 10,
+      "image_creates": 0
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/06-the-determinant",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 7,
+      "image_skips": 0,
+      "image_creates": 0,
+      "html_creates": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/06-the-determinant/animations/animation-01-area-determinant.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/06-the-determinant/animations/animation-02-volume-determinant.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        }
+      ],
+      "other_asset_ops": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/06-the-determinant/images/concept-01-determinant-area-volume.png",
+          "status": "new_asset",
+          "asset_type": "image"
+        }
+      ]
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/07-inverse-matrices-column-space-and-null-space",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 0,
+      "image_skips": 0,
+      "image_creates": 0,
+      "html_creates": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/07-inverse-matrices-column-space-and-null-space/animations/animation-01-inverse-transformation.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/07-inverse-matrices-column-space-and-null-space/animations/animation-02-column-null-space.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        }
+      ],
+      "other_asset_ops": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/07-inverse-matrices-column-space-and-null-space/images/concept-01-inverse-column-null.png",
+          "status": "new_asset",
+          "asset_type": "image"
+        }
+      ]
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/08-nonsquare-matrices-as-transformations-between-dimensions",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 4,
+      "image_skips": 10,
+      "image_creates": 0
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/09-dot-products-and-duality",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 1,
+      "image_skips": 0,
+      "image_creates": 0,
+      "html_creates": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/09-dot-products-and-duality/animations/animation-01-dot-product-projection.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/09-dot-products-and-duality/animations/animation-02-duality-number-line.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        }
+      ],
+      "other_asset_ops": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/09-dot-products-and-duality/images/concept-01-dot-products-duality.png",
+          "status": "new_asset",
+          "asset_type": "image"
+        }
+      ]
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/10-cross-products",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 0,
+      "image_skips": 0,
+      "image_creates": 0,
+      "html_creates": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/10-cross-products/animations/animation-01-2d-signed-area.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/10-cross-products/animations/animation-02-3d-cross-product.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        }
+      ],
+      "other_asset_ops": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/10-cross-products/images/concept-01-cross-products.png",
+          "status": "new_asset",
+          "asset_type": "image"
+        }
+      ]
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/11-cross-products-in-the-light-of-linear-transformations",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 0,
+      "image_skips": 0,
+      "image_creates": 0,
+      "html_creates": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/11-cross-products-in-the-light-of-linear-transformations/animations/animation-01-duality-determinant.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/11-cross-products-in-the-light-of-linear-transformations/animations/animation-02-volume-geometry.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        }
+      ],
+      "other_asset_ops": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/11-cross-products-in-the-light-of-linear-transformations/images/concept-01-cross-products-through-duality.png",
+          "status": "new_asset",
+          "asset_type": "image"
+        }
+      ]
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/12-cramers-rule-explained-geometrically",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 3,
+      "image_skips": 9,
+      "image_creates": 0
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/13-change-of-basis",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 3,
+      "image_skips": 0,
+      "image_creates": 0,
+      "html_creates": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/13-change-of-basis/animations/animation-02-transformation-matrix.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        }
+      ],
+      "other_asset_ops": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/13-change-of-basis/images/concept-01-change-of-basis.png",
+          "status": "new_asset",
+          "asset_type": "image"
+        }
+      ]
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/14-eigenvectors-and-eigenvalues",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 8,
+      "image_skips": 0,
+      "image_creates": 0,
+      "html_creates": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/14-eigenvectors-and-eigenvalues/animations/animation-01-eigenvector-explorer.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/14-eigenvectors-and-eigenvalues/animations/animation-02-characteristic-equation.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/14-eigenvectors-and-eigenvalues/animations/animation-03-diagonalization-powers.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        }
+      ],
+      "other_asset_ops": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/14-eigenvectors-and-eigenvalues/images/concept-01-eigenvectors-eigenvalues.png",
+          "status": "new_asset",
+          "asset_type": "image"
+        }
+      ]
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/15-a-quick-trick-for-computing-eigenvalues",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 3,
+      "image_skips": 8,
+      "image_creates": 0
+    },
+    {
+      "lesson_id": "basic-mathematics/essence-linear-algebra/16-abstract-vector-spaces",
+      "title": null,
+      "html_updates": [],
+      "html_skips": 0,
+      "image_skips": 0,
+      "image_creates": 0,
+      "html_creates": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/16-abstract-vector-spaces/animations/animation-01-functions-as-vectors.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/16-abstract-vector-spaces/animations/animation-02-derivative-matrix.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        },
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/16-abstract-vector-spaces/animations/animation-03-vector-space-axioms.html",
+          "planned_operation": "create",
+          "reason": "missing_destination_file_on_production",
+          "source_exists": true
+        }
+      ],
+      "other_asset_ops": [
+        {
+          "destination": "basic-mathematics/essence-linear-algebra/16-abstract-vector-spaces/images/concept-01-abstract-vector-spaces.png",
+          "status": "new_asset",
+          "asset_type": "image"
+        }
+      ]
+    },
+    {
+      "lesson_id": "quantum-mechanics/module-07-gates-circuits-algorithms/core-algorithms-wrap-up-part-a-quick-revision",
+      "title": "Core Algorithms Wrap-up Part A \u2014 quick revision",
+      "html_updates": [],
+      "html_skips": 13,
+      "image_skips": 3,
+      "image_creates": 0
+    }
+  ],
+  "blocking_educational_risk": []
+}

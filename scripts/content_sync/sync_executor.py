@@ -30,7 +30,14 @@ from content_sync.mdx_compose import (
 )
 from content_sync.migration_preview import _convert_entry_body
 from content_sync.staging import assert_safe_staging_root, staging_layout
-from content_sync.sync_baseline import CLASS_DIVERGENT_PROTECTED, CLASS_SOURCE_MANAGED
+from content_sync.sync_baseline import (
+    CLASS_DIVERGENT_PROTECTED,
+    CLASS_EMPTY_SOURCE,
+    CLASS_PARTIAL_SOURCE,
+    CLASS_SOURCE_MANAGED,
+)
+
+_ADOPTABLE_PROTECTED = (CLASS_DIVERGENT_PROTECTED, CLASS_EMPTY_SOURCE, CLASS_PARTIAL_SOURCE)
 from content_sync.sync_conflicts import load_resolutions, resolution_entry_digest
 from content_sync.sync_fingerprints import converter_fingerprint, mapping_fingerprint
 from content_sync.sync_planner import SyncOpType, SyncOperation, SyncPlan
@@ -43,6 +50,8 @@ from content_sync.sync_state import (
     save_sync_state,
 )
 from content_sync.asset_discovery import sha256_file
+from content_sync.asset_manifest import AssetComparisonStatus
+from content_sync.paths import resolve_sync_journal_path
 from content_sync.write_guard import assert_safe_output_path, is_production_path
 
 _BACKUP_DIR_NAME = ".sync_backups"
@@ -75,8 +84,7 @@ def _release_lock(lock_path: Path) -> None:
 
 
 def _journal_write(project_root: Path, entries: list[dict]) -> None:
-    journal = project_root / JOURNAL_FILE.name if False else JOURNAL_FILE
-    journal = Path(__file__).with_name("sync_journal.json")
+    journal = resolve_sync_journal_path(project_root=project_root)
     journal.write_text(json.dumps({"entries": entries}, indent=2), encoding="utf-8")
 
 
@@ -150,6 +158,7 @@ def apply_sync_plan(
     registry_snapshot = snapshot_registry(registry_path)
     registered_slugs: list[str] = []
     lesson_state_touched = False
+    shared_destinations_written: set[str] = set()
     backup_root = project_root / _BACKUP_DIR_NAME
     backup_root.mkdir(exist_ok=True)
 
@@ -210,17 +219,22 @@ def apply_sync_plan(
             if is_production_path(dest_mdx, project_root) or is_production_path(public_root, project_root):
                 assert_safe_output_path(dest_mdx.relative_to(project_root))
 
+            rec_early = state.lessons.get(op.lesson_id)
+            asset_only_apply = (
+                op.reason in ("assets changed", "asset_fingerprint_init")
+                and rec_early is not None
+                and current_src_hash == rec_early.source_sha256
+                and dest_mdx.is_file()
+            )
             body, _ = _convert_entry_body(entry, src, config)
             prior_classification = (
-                state.lessons.get(op.lesson_id).classification
-                if state.lessons.get(op.lesson_id)
-                else None
+                rec_early.classification if rec_early is not None else None
             )
             adopt_res = resolutions.get(op.lesson_id)
             if (
                 adopt_res
                 and adopt_res.decision == "adopt_source"
-                and prior_classification == CLASS_DIVERGENT_PROTECTED
+                and prior_classification in _ADOPTABLE_PROTECTED
             ):
                 if adopt_res.source_sha256 and current_src_hash != adopt_res.source_sha256:
                     raise SyncApplyError(
@@ -259,11 +273,23 @@ def apply_sync_plan(
 
             dest_mdx.parent.mkdir(parents=True, exist_ok=True)
             wrote_mdx = False
-            if dest_mdx.is_file() and new_mdx == existing_mdx:
+            if asset_only_apply:
+                pass
+            elif dest_mdx.is_file() and new_mdx == existing_mdx:
                 wrote_mdx = False
             else:
                 tmp = dest_mdx.with_suffix(".mdx.sync_tmp")
                 tmp.write_text(new_mdx, encoding="utf-8")
+
+                from content_sync.mdx_compile_check import run_mdx_compile_check
+
+                compile_ok, compile_detail = run_mdx_compile_check([tmp], strict=True)
+                if not compile_ok:
+                    tmp.unlink(missing_ok=True)
+                    detail = compile_detail.get("stdout", "") or compile_detail.get("stderr", "")
+                    raise SyncApplyError(
+                        f"MDX/KaTeX compile check failed for {op.lesson_id}: {detail[:800]}"
+                    )
 
                 if dest_mdx.is_file():
                     backup = backup_root / entry.raw["destination_mdx"].replace("/", "__")
@@ -284,14 +310,81 @@ def apply_sync_plan(
                 result.files_written += 1
             result.executed.append(op.lesson_id)
 
+            rec = state.lessons.get(op.lesson_id)
+
             # Assets for this lesson from manifest
             if plan.asset_manifest:
+                lesson_asset_entries = [
+                    ae
+                    for ae in plan.asset_manifest.entries
+                    if op.lesson_id
+                    in (ae.owner_lesson_id, *ae.associated_lesson_ids)
+                ]
+                any_source_asset_change = False
+                if rec:
+                    for ae in lesson_asset_entries:
+                        prev_src = rec.asset_source_hashes.get(ae.destination)
+                        if (
+                            prev_src
+                            and ae.source_sha256
+                            and prev_src != ae.source_sha256
+                        ):
+                            any_source_asset_change = True
+                            break
                 for ae in plan.asset_manifest.entries:
                     if op.lesson_id not in (
                         ae.owner_lesson_id,
                         *ae.associated_lesson_ids,
                     ):
                         continue
+                    if ae.comparison_status == AssetComparisonStatus.IDENTICAL:
+                        if rec and ae.prepared_sha256:
+                            rec.asset_destinations[ae.destination] = ae.prepared_sha256
+                            if ae.source_sha256:
+                                rec.asset_source_hashes[ae.destination] = ae.source_sha256
+                        continue
+                    if ae.comparison_status in (
+                        AssetComparisonStatus.CONFLICT,
+                        AssetComparisonStatus.WEBSITE_MODIFIED,
+                    ):
+                        raise SyncApplyError(
+                            f"Asset conflict or website-managed drift: {ae.destination}"
+                        )
+                    if (
+                        ae.comparison_status == AssetComparisonStatus.PREPARED_DIFFERENCE
+                        and rec
+                    ):
+                        prev_src = rec.asset_source_hashes.get(ae.destination)
+                        if (
+                            prev_src
+                            and prev_src == ae.source_sha256
+                            and op.source_sha256 == rec.source_sha256
+                            and not any_source_asset_change
+                        ):
+                            raise SyncApplyError(
+                                f"Destination asset modified without source change: {ae.destination}"
+                            )
+                        if (
+                            any_source_asset_change
+                            and prev_src
+                            and prev_src == ae.source_sha256
+                        ):
+                            continue
+                    if ae.shared.value in ("shared", "module_shared"):
+                        from content_sync.shared_asset_reconciliation import (
+                            resolution_allows_prepared_asset_reconcile,
+                        )
+
+                        if not resolution_allows_prepared_asset_reconcile(resolutions, ae):
+                            raise SyncApplyError(
+                                f"Refusing to overwrite shared asset without review: {ae.destination}"
+                            )
+                        if ae.destination in shared_destinations_written:
+                            if rec and ae.prepared_sha256:
+                                rec.asset_destinations[ae.destination] = ae.prepared_sha256
+                                if ae.source_sha256:
+                                    rec.asset_source_hashes[ae.destination] = ae.source_sha256
+                            continue
                     src_asset = config.source.root / ae.source
                     dest_asset = public_root / ae.destination
                     dest_asset.parent.mkdir(parents=True, exist_ok=True)
@@ -306,8 +399,13 @@ def apply_sync_plan(
                     else:
                         shutil.copy2(src_asset, dest_asset)
                     result.files_written += 1
+                    if rec and ae.prepared_sha256:
+                        rec.asset_destinations[ae.destination] = ae.prepared_sha256
+                        if ae.source_sha256:
+                            rec.asset_source_hashes[ae.destination] = ae.source_sha256
+                    if ae.shared.value in ("shared", "module_shared"):
+                        shared_destinations_written.add(ae.destination)
 
-            rec = state.lessons.get(op.lesson_id)
             published_hash = sha256_file(dest_mdx) if dest_mdx.is_file() else None
             if rec:
                 rec.source_sha256 = current_src_hash
@@ -317,7 +415,7 @@ def apply_sync_plan(
                 if (
                     adopt_res
                     and adopt_res.decision == "adopt_source"
-                    and prior_classification == CLASS_DIVERGENT_PROTECTED
+                    and prior_classification in _ADOPTABLE_PROTECTED
                 ):
                     rec.classification = CLASS_SOURCE_MANAGED
                     rec.adoption_resolution_digest = resolution_entry_digest(adopt_res)

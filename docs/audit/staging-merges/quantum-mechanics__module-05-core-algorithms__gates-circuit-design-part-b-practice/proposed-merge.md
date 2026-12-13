@@ -460,10 +460,3 @@ The two-bit **wire** ordering and the two-bit **message** ordering are not the s
 ---
 
 **Practice method:** After finishing each section, go back to the relevant [offline animation](../Lecture_Notes.md#9-interactive-learning--offline-animations) and choose an input you have **not** tried. Predict the result on paper first; then use Play/Step to check it. When you can reproduce the calculation **without** the diagram, you know the idea rather than just recognizing it.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

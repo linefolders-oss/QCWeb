@@ -56,8 +56,10 @@ class AssetPreviewReport:
 def run_asset_preview(
     *,
     source_root: str | Path | None = None,
+    project_root: Path | None = None,
     module: int | None = None,
     chapter: int | None = None,
+    lesson: str | None = None,
     all_entries: bool = False,
     include_new: bool = False,
     stage_output: str | Path | None = None,
@@ -65,7 +67,8 @@ def run_asset_preview(
 ) -> AssetPreviewReport:
     set_migration_source_root(source_root)
     config = get_source_config(source_root)
-    content_map = validate_content_map(load_content_map(), config, project_root=_PROJECT)
+    root = project_root or _PROJECT
+    content_map = validate_content_map(load_content_map(), config, project_root=root)
     report = AssetPreviewReport(
         manifest=None,
         map_issues=list(content_map.issues),
@@ -77,9 +80,10 @@ def run_asset_preview(
 
     manifest = build_asset_manifest(
         config,
-        project_root=_PROJECT,
+        project_root=root,
         module=module,
         chapter=chapter,
+        lesson=lesson,
         all_entries=all_entries,
         include_new=include_new,
     )
@@ -89,7 +93,9 @@ def run_asset_preview(
     validations: list = []
     content_map_full = load_content_map()
     lessons = content_map_full.trackable_lesson_entries()
-    if module is not None:
+    if lesson:
+        lessons = [e for e in lessons if e.slug == lesson]
+    elif module is not None:
         lessons = content_map_full.filter_module(module)
     elif chapter is not None:
         lessons = content_map_full.filter_chapter(chapter)
@@ -102,11 +108,11 @@ def run_asset_preview(
 
     try:
         if stage_output:
-            safe = assert_safe_staging_root(Path(stage_output), _PROJECT)
+            safe = assert_safe_staging_root(Path(stage_output), root)
             staging_dir = safe
             report.staging_path = str(safe)
             report.staged_files = execute_manifest_to_staging(
-                manifest, safe, config, project_root=_PROJECT
+                manifest, safe, config, project_root=root
             )
             _, staged_public = staging_layout(safe)
         elif stage_in_memory and manifest.entries:
@@ -114,11 +120,11 @@ def run_asset_preview(
             staging_dir = Path(cleanup.name)
             report.staging_path = staging_dir.as_posix()
             report.staged_files = execute_manifest_to_staging(
-                manifest, staging_dir, config, project_root=_PROJECT
+                manifest, staging_dir, config, project_root=root
             )
             _, staged_public = staging_layout(staging_dir)
 
-        production_public = _PROJECT / "public"
+        production_public = root / "public"
 
         for lesson in lessons:
             if lesson.mapping_status in ("website_primary", "transcript_reference_only"):

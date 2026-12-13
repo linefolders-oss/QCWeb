@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-13T13:24:17.123545+00:00",
+  "backup_root": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Learning\\docs\\audit\\linefolders-backup-matrix-20261213T132416Z",
+  "files_changed": 5,
+  "changes": [
+    {
+      "path": "ClassNotes/05 Core Algorithms/01 Core Algorithms Part A/notes/lecture-notes.md",
+      "replacements": 125
+    },
+    {
+      "path": "ClassNotes/05 Core Algorithms/02 Core Algorithms Part B/notes/lecture-notes.md",
+      "replacements": 20
+    },
+    {
+      "path": "ClassNotes/05 Core Algorithms/03 Gates & Circuit Design Part B/Lecture_Notes.md",
+      "replacements": 15
+    },
+    {
+      "path": "ClassNotes/06 Gates, Circuit Design And Core Algorithms/01 Gates & Circuit Design (Part C)/Lecture_Notes.md",
+      "replacements": 36
+    },
+    {
+      "path": "ClassNotes/06 Gates, Circuit Design And Core Algorithms/02 Core Algorithms (Part C)/Lecture_Notes.md",
+      "replacements": 1
+    }
+  ]
+}

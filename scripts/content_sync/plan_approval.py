@@ -11,11 +11,13 @@ from content_sync.config import ContentSourceConfig
 from content_sync.content_registry import load_registry, snapshot_registry
 from content_sync.paths import resolve_registry_path, resolve_sync_state_path
 from content_sync.sync_fingerprints import converter_fingerprint, mapping_fingerprint
+from content_sync.plan_approval_assets import executable_assets_digest
+from content_sync.sync_conflicts import load_resolutions, resolution_entry_digest
 from content_sync.sync_planner import SyncOpType, SyncPlan
 from content_sync.sync_state import SyncState, load_sync_state
 
 PLAN_SCHEMA = "qm-content-approved-plan"
-PLAN_VERSION = 1
+PLAN_VERSION = 2
 
 
 class PlanApprovalError(RuntimeError):
@@ -24,6 +26,12 @@ class PlanApprovalError(RuntimeError):
 
 def _sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _resolutions_digest() -> str:
+    resolutions = load_resolutions()
+    digests = sorted(resolution_entry_digest(r) for r in resolutions.values())
+    return _sha256_text(json.dumps(digests, sort_keys=True))
 
 
 def _operation_digest(plan: SyncPlan) -> list[dict[str, Any]]:
@@ -65,9 +73,11 @@ def build_content_plan_snapshot(
         "registry_path": str(registry_path.resolve()),
         "state_digest": _sha256_text(json.dumps(state.to_dict() if state else {}, sort_keys=True)),
         "registry_digest": snapshot_registry(registry_path),
+        "resolutions_digest": _resolutions_digest(),
         "blocking": plan.blocking_count,
         "publication_ready": plan.validation_publication_ready,
         "executable_operations": _operation_digest(plan),
+        "executable_assets": executable_assets_digest(plan),
         "operation_counts": {
             t.value: sum(1 for o in plan.operations if o.op_type == t) for t in SyncOpType
         },
@@ -109,6 +119,9 @@ def load_approved_plan(path: Path) -> dict[str, Any]:
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema") != PLAN_SCHEMA:
         raise PlanApprovalError(f"Unsupported plan schema: {data.get('schema')}")
+    version = data.get("version", 1)
+    if version not in (1, PLAN_VERSION):
+        raise PlanApprovalError(f"Unsupported plan version: {version}")
     stored = data.get("fingerprint")
     recomputed = fingerprint_snapshot(data)
     if stored != recomputed:

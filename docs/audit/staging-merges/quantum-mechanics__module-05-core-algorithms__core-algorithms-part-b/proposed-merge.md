@@ -1497,10 +1497,3 @@ These are *reference notes*, placed at the end to preserve the lecturer's teachi
 | **Linear independence** | A new equation provides information that cannot already be obtained from previous equations |
 
 **How to study:** Run the interactive animations at the exact point they are linked, use Step instead of Play when the algebra becomes confusing, and only then attempt the self-test. The Markdown is self-contained except for the adjacent generated images and locally runnable HTML demonstrations.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

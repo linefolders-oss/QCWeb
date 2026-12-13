@@ -116,6 +116,14 @@ After adoption, repeat dry-run should show **`skip_unchanged`** without editing 
 
 ---
 
+## `publication_ready` with `--lesson` scope (2026-12-13)
+
+**Cause:** `build_asset_manifest()` treated only `--module`, `--chapter`, and `--all` as valid scopes. A `--lesson` plan left the asset manifest empty and added `global_conflicts: "Specify --module, --chapter, or --all"`, so `manifest_publication_ready()` returned False even with zero blocking lesson operations.
+
+**Fix:** Pass `lesson` into `build_asset_manifest`, `run_asset_preview`, and `select_lesson_entries`. MDX reference validation runs for the scoped lesson; pilot assets (2 HTML, 1 image) are inspected.
+
+---
+
 ## Remaining blockers
 
 - Production baseline, resolution activation, and pilot apply are still **human-gated** (not executed in this fix).

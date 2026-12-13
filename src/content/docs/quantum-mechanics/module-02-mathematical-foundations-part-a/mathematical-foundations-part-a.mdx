@@ -4,7 +4,6 @@ description: "Complex numbers, polar form, and roots of unity for quantum comput
 sidebar:
   order: 2
 ---
-
 # Mathematical Foundations Part A — Detailed Beginner Notes
 
 **Who these notes are for:** someone new to quantum computing who wants the maths explained slowly, with every step shown.
@@ -193,30 +192,63 @@ Input vector ──> │  Matrix U    │──▶ Output vector
 ```
 
    Simplified, the rule is just one line:
-$$\text{output vector} = U \times \text{input vector}$$
+
+   $$
+   \text{output vector} = U \times \text{input vector}
+   $$
+
    **Dont worry if you dont understand the below now**
 
    > **A concrete example: the quantum NOT gate (called the Pauli-X gate).** Its matrix is
    >
-   > $$> X = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} >$$
+   > $$
+   > X = \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}
+   > $$
    >
    > The two basic qubit states are the vectors
    >
-   > $$> |0\rangle = \begin{bmatrix} 1 \\ 0 \end{bmatrix} > \qquad > |1\rangle = \begin{bmatrix} 0 \\ 1 \end{bmatrix} >$$
+   > $$
+   > |0\rangle = \begin{bmatrix} 1 \\ 0 \end{bmatrix}
+   > \qquad
+   > |1\rangle = \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+   > $$
    >
    > Multiplying the matrix by the vector (row times column) gives the **"truth table" of the quantum gate**. Here are the two calculations:
    >
    > **Input $\lvert 0\rangle$:**
    >
-   > $$> \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} > \begin{bmatrix} 1 \\ 0 \end{bmatrix} > = > \begin{bmatrix} 0\cdot1 + 1\cdot0 \\ 1\cdot1 + 0\cdot0 \end{bmatrix} > = > \begin{bmatrix} 0 \\ 1 \end{bmatrix} > = \lvert 1\rangle >$$
+   > $$
+   > \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}
+   > \begin{bmatrix} 1 \\ 0 \end{bmatrix}
+   > =
+   > \begin{bmatrix} 0\cdot1 + 1\cdot0 \\ 1\cdot1 + 0\cdot0 \end{bmatrix}
+   > =
+   > \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+   > = \lvert 1\rangle
+   > $$
    >
    > **Input $\lvert 1\rangle$:**
    >
-   > $$> \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix} > \begin{bmatrix} 0 \\ 1 \end{bmatrix} > = > \begin{bmatrix} 0\cdot0 + 1\cdot1 \\ 1\cdot0 + 0\cdot1 \end{bmatrix} > = > \begin{bmatrix} 1 \\ 0 \end{bmatrix} > = \lvert 0\rangle >$$
+   > $$
+   > \begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}
+   > \begin{bmatrix} 0 \\ 1 \end{bmatrix}
+   > =
+   > \begin{bmatrix} 0\cdot0 + 1\cdot1 \\ 1\cdot0 + 0\cdot1 \end{bmatrix}
+   > =
+   > \begin{bmatrix} 1 \\ 0 \end{bmatrix}
+   > = \lvert 0\rangle
+   > $$
    >
    > And the summary (the "truth table" of the X gate):
    >
-   > $$> \begin{array}{c|c} > \text{Input state} & \text{Output state} \\ > \hline > \lvert 0\rangle & \lvert 1\rangle \\ > \lvert 1\rangle & \lvert 0\rangle > \end{array} >$$
+   > $$
+   > \begin{array}{c|c}
+   > \text{Input state} & \text{Output state} \\
+   > \hline
+   > \lvert 0\rangle & \lvert 1\rangle \\
+   > \lvert 1\rangle & \lvert 0\rangle
+   > \end{array}
+   > $$
    >
    > In one line: $X\lvert 0\rangle = \lvert 1\rangle$ and $X\lvert 1\rangle = \lvert 0\rangle$.
    >
@@ -224,7 +256,11 @@ $$\text{output vector} = U \times \text{input vector}$$
    >
    > A second example, the **Hadamard gate** $H$, does something with no classical equivalent. It takes a definite $0$ and produces a *mix* of $0$ and $1$ (a superposition):
    >
-   > $$> H = \frac{1}{\sqrt2}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix} > \qquad > H\begin{bmatrix} 1 \\ 0 \end{bmatrix} = \frac{1}{\sqrt2}\begin{bmatrix} 1 \\ 1 \end{bmatrix} >$$
+   > $$
+   > H = \frac{1}{\sqrt2}\begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}
+   > \qquad
+   > H\begin{bmatrix} 1 \\ 0 \end{bmatrix} = \frac{1}{\sqrt2}\begin{bmatrix} 1 \\ 1 \end{bmatrix}
+   > $$
    >
    > **What "unitary" means in plain words.** A matrix $U$ is unitary if it satisfies $U^\dagger U = I$, where $U^\dagger$ means "flip rows and columns, then take the conjugate of each entry" and $I$ is the identity matrix (the "do nothing" matrix). You do not need to master this yet; it is covered in a later class. For now, remember the two practical consequences:
    >
@@ -338,7 +374,11 @@ This section follows the lecturer from the moment he asks: *why did people even 
 ## 3.1 The problem: an equation with no solution
 
 The lecturer's answer: "when you write down an equation, sometimes it will not have a solution." His example:
-$$x^2 + 1 = 0$$
+
+$$
+x^2 + 1 = 0
+$$
+
 He asked: can we find a **real** number $x$ that works?
 
 **Step by step.**
@@ -362,7 +402,11 @@ The curve stays above the line $y = 0$, so **there is no real solution**.
 ## 3.2 The fix: invent a new number
 
 The lecturer: "we just sort of added an artificial sort of entity to it. We said, let us invent a number $i$." The only property we demand is:
-$$i^2 = -1$$
+
+$$
+i^2 = -1
+$$
+
 Key points from the lecture:
 
 - People call $i$ the **imaginary number**. The name is historical. It is just "an object, or a quantity" whose square is $-1$.
@@ -417,15 +461,28 @@ Now each step in detail.
 ### Step 2: why negative numbers were invented
 
 **Equation:**
-$$x + 5 = 0$$
+
+$$
+x + 5 = 0
+$$
+
 **Problem with natural numbers.** We are looking for a counting number $x$ so that adding $5$ gives $0$. But every natural number is at least $1$, so $x + 5$ is at least $6$. It can never be $0$. No solution.
 
 **Fix.** Invent negative numbers. Define $-5$ to be "the number that gives $0$ when you add $5$ to it":
-$$x = -5 \qquad\text{Check: } (-5) + 5 = 0 \ \checkmark$$
+
+$$
+x = -5
+\qquad\text{Check: } (-5) + 5 = 0 \ \checkmark
+$$
+
 ### Step 3: why rational numbers (fractions) were invented
 
 **Equation:**
-$$3x = 1$$
+
+$$
+3x = 1
+$$
+
 **Problem with integers.** We want a whole number $x$ so that three of it make exactly $1$. Try some:
 
 | $x$ | $0$ | $1$ | $2$ | $-1$ |
@@ -435,11 +492,20 @@ $$3x = 1$$
 The value $1$ is never hit: $3x$ jumps from $0$ to $3$ and skips over $1$. No integer works.
 
 **Fix.** Invent fractions. Define $\tfrac13$ to be "the number that gives $1$ when you multiply it by $3$":
-$$x = \frac{1}{3} \qquad\text{Check: } 3\cdot\frac13 = 1 \ \checkmark$$
+
+$$
+x = \frac{1}{3}
+\qquad\text{Check: } 3\cdot\frac13 = 1 \ \checkmark
+$$
+
 ### Step 4: why real numbers were invented
 
 **Equation:**
-$$x^2 = 2$$
+
+$$
+x^2 = 2
+$$
+
 **Problem with rational numbers.** We want a number whose square is exactly $2$. Fractions can get very close:
 
 | Try $x$ | $x^2$ | Compared with $2$ |
@@ -452,17 +518,32 @@ $$x^2 = 2$$
 The squares creep towards $2$, but **no fraction $p/q$ ever hits it exactly**. (This was proved in ancient Greece. Sketch: suppose $x = p/q$ in lowest terms. Then $p^2 = 2q^2$, so $p$ is even, so $q$ must be even too, which contradicts "lowest terms".)
 
 **Fix.** Invent real numbers, which include the **irrational** numbers. Define $\sqrt2$ to be "the positive number whose square is $2$":
-$$x = \sqrt{2} \approx 1.41421356\ldots \qquad\text{Check: } \left(\sqrt2\right)^2 = 2 \ \checkmark$$
+
+$$
+x = \sqrt{2} \approx 1.41421356\ldots
+\qquad\text{Check: } \left(\sqrt2\right)^2 = 2 \ \checkmark
+$$
+
 There is a second solution, $x = -\sqrt2$, because $\left(-\sqrt2\right)^2 = 2$ as well.
 
 ### Step 5: why complex numbers were invented
 
 **Equation:**
-$$x^2 = -1 \qquad\text{(the same as } x^2 + 1 = 0 \text{)}$$
+
+$$
+x^2 = -1
+\qquad\text{(the same as } x^2 + 1 = 0 \text{)}
+$$
+
 **Problem with real numbers.** The square of any real number is $0$ or positive, never $-1$. No real solution (this is exactly section 3.1).
 
 **Fix.** Invent $i$. Define $i$ to be "a number whose square is $-1$":
-$$x = i \qquad\text{Check: } i^2 = -1 \ \checkmark$$
+
+$$
+x = i
+\qquad\text{Check: } i^2 = -1 \ \checkmark
+$$
+
 And $x = -i$ works too, because $(-i)^2 = (-1)^2 i^2 = -1$.
 
 ### The pattern
@@ -507,9 +588,17 @@ This theorem is called the **Fundamental Theorem of Algebra**. In plain words: a
 | $x^2 + 2x + 5 = 0$ | 2 | none | $-1 + 2i$ and $-1 - 2i$ (two) |
 
 **Worked example: $x^2 + 2x + 5 = 0$.** Use the quadratic formula $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ with $a = 1$, $b = 2$, $c = 5$:
-$$x = \frac{-2 \pm \sqrt{4 - 20}}{2} = \frac{-2 \pm \sqrt{-16}}{2}$$
+
+$$
+x = \frac{-2 \pm \sqrt{4 - 20}}{2} = \frac{-2 \pm \sqrt{-16}}{2}
+$$
+
 With real numbers we would stop here, because $\sqrt{-16}$ does not exist. With $i$ we can continue: $\sqrt{-16} = 4i$, since $(4i)^2 = 16\,i^2 = -16$. So
-$$x = \frac{-2 \pm 4i}{2} = -1 \pm 2i$$
+
+$$
+x = \frac{-2 \pm 4i}{2} = -1 \pm 2i
+$$
+
 Check one solution, $x = -1 + 2i$: $x^2 = 1 - 4i + 4i^2 = -3 - 4i$, and $2x = -2 + 4i$. Then $x^2 + 2x + 5 = (-3 - 4i) + (-2 + 4i) + 5 = 0$. $\checkmark$
 
 Notice that both solutions are complex numbers, and that **no further new kind of number** was needed. This is what "any equation can always be solved in complex numbers" means.
@@ -523,7 +612,12 @@ So complex numbers are the **last stop**: no further new numbers are needed to s
 ## 4.1 Definition
 
 A **complex number** is a number of the form
-$$z = a + bi \qquad\text{where } a, b \text{ are real numbers}$$
+
+$$
+z = a + bi
+\qquad\text{where } a, b \text{ are real numbers}
+$$
+
 - $a$ is the **real part**, written $\operatorname{Re}(z)$.
 - $b$ is the **imaginary part**, written $\operatorname{Im}(z)$.
 
@@ -547,7 +641,11 @@ A complex number is **two real numbers**, so we can draw it as a point on a flat
 
 - horizontal axis = **real axis** (the value of $a$)
 - vertical axis = **imaginary axis** (the value of $b$)
-$$a + bi \;\longleftrightarrow\; \text{the point } (a, b)$$
+
+$$
+a + bi \;\longleftrightarrow\; \text{the point } (a, b)
+$$
+
 So:
 
 | Complex number | Point |
@@ -576,9 +674,17 @@ When the lecturer says "$\mathbb{C}$ is like $\mathbb{R}^2$", he means exactly t
 ## 5.1 Rule
 
 Add real parts together and imaginary parts together:
-$$(a + bi) + (c + di) = (a + c) + (b + d)i$$
+
+$$
+(a + bi) + (c + di) = (a + c) + (b + d)i
+$$
+
 **Example.** Add $3 + 2i$ and $1 - 4i$.
-$$(3 + 1) + (2 - 4)i = 4 - 2i$$
+
+$$
+(3 + 1) + (2 - 4)i = 4 - 2i
+$$
+
 ## 5.2 Geometric meaning
 
 This is **exactly** vector addition. If $z$ is the point $(a, b)$ and $w$ is the point $(c, d)$, complete the parallelogram. The sum $z + w$ is the **diagonal**.
@@ -596,15 +702,33 @@ Compare with the plain vectors from the lecture: $(5, 1) + (1, 4) = (6, 5)$. Sam
 ## 6.1 Rule
 
 Multiply as usual (every term by every term), then use $i^2 = -1$:
-$$(a + bi)(c + di) = ac + adi + bci + bd\,i^2$$
+
+$$
+(a + bi)(c + di) = ac + adi + bci + bd\,i^2
+$$
+
 Since $i^2 = -1$, the last term becomes $-bd$:
-$$(a + bi)(c + di) = (ac - bd) + (ad + bc)i$$
+
+$$
+(a + bi)(c + di) = (ac - bd) + (ad + bc)i
+$$
+
 The result is again a complex number.
 
 ## 6.2 Worked example
 
 Multiply $(3 + 2i)(1 - 4i)$:
-$$\begin{aligned} (3 + 2i)(1 - 4i) &= 3\cdot 1 + 3\cdot(-4i) + 2i\cdot 1 + 2i\cdot(-4i) \\ &= 3 - 12i + 2i - 8i^2 \\ &= 3 - 10i + 8 \\ &= 11 - 10i \end{aligned}$$
+
+$$
+\begin{aligned}
+(3 + 2i)(1 - 4i)
+&= 3\cdot 1 + 3\cdot(-4i) + 2i\cdot 1 + 2i\cdot(-4i) \\
+&= 3 - 12i + 2i - 8i^2 \\
+&= 3 - 10i + 8 \\
+&= 11 - 10i
+\end{aligned}
+$$
+
 (We used $-8i^2 = -8(-1) = +8$.)
 
 Another: $(3 + 2i)^2 = 9 + 12i + 4i^2 = 9 + 12i - 4 = 5 + 12i$.
@@ -639,7 +763,11 @@ To compute $i^{n}$, divide $n$ by 4 and keep the remainder:
 | 3 | $-i$ |
 
 **Example from the lecture.** $i^{26}$: $26 = 4\cdot 6 + 2$, so remainder $2$, so
-$$i^{26} = (i^4)^6 \cdot i^2 = 1\cdot(-1) = -1$$
+
+$$
+i^{26} = (i^4)^6 \cdot i^2 = 1\cdot(-1) = -1
+$$
+
 ## 7.3 The harder question
 
 How would you compute $(3 + 2i)^5$ or $(1 + i)^{10}$? Multiplying out 10 times is painful. There is a much better way, which needs polar form and Euler's formula (below). The lecturer set this up as a motivating puzzle.
@@ -653,7 +781,11 @@ These two ideas are used constantly in quantum computing.
 ## 8.1 Complex conjugate
 
 For $z = a + bi$, the **conjugate** flips the sign of the imaginary part:
-$$\bar z = a - bi$$
+
+$$
+\bar z = a - bi
+$$
+
 (Also written $z^*$. Physicists usually write $z^*$; the lecturer wrote $\bar z$.)
 
 **Geometry:** conjugating **reflects** the point across the real (horizontal) axis. The lecturer's words: "if this is your complex number, its conjugate geometrically sort of flips it... you get its reflection in the real axis."
@@ -672,7 +804,11 @@ Think of the real axis as a **mirror**. Place $z = 3 + 2i$ above the mirror, and
 ## 8.2 Modulus (length)
 
 The **modulus** of $z = a + bi$ is its distance from the origin:
-$$\lvert z\rvert = \sqrt{a^2 + b^2}$$
+
+$$
+\lvert z\rvert = \sqrt{a^2 + b^2}
+$$
+
 This is just Pythagoras on the point $(a, b)$. The lecturer's reminder: "if a point in 2D has coordinates $a, b$, then the length is the square root of $a^2 + b^2$. So $\lvert z\rvert$ is essentially used to denote how far $z$ is away from the origin."
 
 **Example:** $\lvert 3 + 4i\rvert = \sqrt{9 + 16} = 5$.
@@ -686,9 +822,17 @@ Other names: **absolute value**, **magnitude**, **norm**. Also called $r$.
 ## 8.3 The key identity
 
 Multiply $z$ by its conjugate:
-$$z\,\bar z = (a + bi)(a - bi) = a^2 - (bi)^2 = a^2 - b^2 i^2 = a^2 + b^2$$
+
+$$
+z\,\bar z = (a + bi)(a - bi) = a^2 - (bi)^2 = a^2 - b^2 i^2 = a^2 + b^2
+$$
+
 So:
-$$\boxed{\,z\,\bar z = \lvert z\rvert^2\,}$$
+
+$$
+\boxed{\,z\,\bar z = \lvert z\rvert^2\,}
+$$
+
 The result is **always a non-negative real number**. The lecturer said to remember this one above all: it will be used again and again. In quantum computing it becomes "**probability = amplitude times its conjugate**".
 
 ## 8.4 Properties
@@ -719,13 +863,31 @@ The lecturer's point: you do not need the letters $a$ and $b$. If you have $z$ a
 - **subtracting** them makes the real parts **cancel**, leaving only the imaginary part.
 
 ### Getting the real part (add)
-$$z + \bar z = (a + bi) + (a - bi) = a + a + bi - bi = 2a$$
+
+$$
+z + \bar z = (a + bi) + (a - bi) = a + a + bi - bi = 2a
+$$
+
 The $bi$ and $-bi$ cancel. We are left with $2a$, which is **twice** the real part. Divide by $2$ to get $a$ itself:
-$$\operatorname{Re}(z) = \frac{z + \bar z}{2}$$
+
+$$
+\operatorname{Re}(z) = \frac{z + \bar z}{2}
+$$
+
 ### Getting the imaginary part (subtract)
-$$z - \bar z = (a + bi) - (a - bi) = a - a + bi + bi = 2bi$$
+
+$$
+z - \bar z = (a + bi) - (a - bi) = a - a + bi + bi = 2bi
+$$
+
 This time the $a$ and $-a$ cancel (be careful with the minus sign: subtracting $(a - bi)$ turns $-bi$ into $+bi$). We are left with $2bi$. That is **not yet** the imaginary part. The imaginary part is the real number $b$, but $2bi$ has an extra $2$ and an extra $i$. Divide by both, that is, by $2i$:
-$$\operatorname{Im}(z) = \frac{z - \bar z}{2i} \qquad\text{because}\qquad \frac{2bi}{2i} = b$$
+
+$$
+\operatorname{Im}(z) = \frac{z - \bar z}{2i}
+\qquad\text{because}\qquad
+\frac{2bi}{2i} = b
+$$
+
 > The lecturer said that subtracting "gives the imaginary part". Strictly, you get $2bi$, so you also divide by $2i$ to get the real number $b$.
 
 ### Quick numerical check
@@ -750,13 +912,23 @@ Recall that $\bar z$ is the mirror image of $z$ in the real axis (section 8.1). 
 ## 9.1 The problem
 
 For real numbers, $5 \div 3$ is easy. What is
-$$\frac{2 + 3i}{5 + 6i}\ ?$$
+
+$$
+\frac{2 + 3i}{5 + 6i}\ ?
+$$
+
 You cannot just divide the parts separately.
 
 ## 9.2 The trick: multiply top and bottom by the conjugate of the denominator
 
 Because $w\bar w = \lvert w\rvert^2$ is a **real** number, the denominator becomes real. Then you only need to divide by a real number.
-$$\frac{z}{w} = \frac{z\,\bar w}{w\,\bar w} = \frac{z\,\bar w}{\lvert w\rvert^2}$$
+
+$$
+\frac{z}{w}
+= \frac{z\,\bar w}{w\,\bar w}
+= \frac{z\,\bar w}{\lvert w\rvert^2}
+$$
+
 (You multiply by $\bar w/\bar w$, which equals $1$, so the value does not change.)
 
 ## 9.3 Worked example from the lecture
@@ -766,25 +938,57 @@ Compute $\dfrac{3 + 2i}{1 - 4i}$.
 The conjugate of the denominator is $1 + 4i$.
 
 **Denominator:**
-$$(1 - 4i)(1 + 4i) = 1 + 16 = 17$$
+
+$$
+(1 - 4i)(1 + 4i) = 1 + 16 = 17
+$$
+
 **Numerator:**
-$$(3 + 2i)(1 + 4i) = 3 + 12i + 2i + 8i^2 = 3 + 14i - 8 = -5 + 14i$$
+
+$$
+(3 + 2i)(1 + 4i) = 3 + 12i + 2i + 8i^2 = 3 + 14i - 8 = -5 + 14i
+$$
+
 **Result:**
-$$\frac{3 + 2i}{1 - 4i} = \frac{-5 + 14i}{17} = -\frac{5}{17} + \frac{14}{17}\,i$$
+
+$$
+\frac{3 + 2i}{1 - 4i} = \frac{-5 + 14i}{17} = -\frac{5}{17} + \frac{14}{17}\,i
+$$
+
 Real part $-5/17$, imaginary part $14/17$.
 
 ## 9.4 Extra example
 
 $\dfrac{2 + 3i}{5 + 6i}$. Multiply by $\dfrac{5 - 6i}{5 - 6i}$:
-$$\text{numerator}: (2 + 3i)(5 - 6i) = 10 - 12i + 15i - 18i^2 = 28 + 3i$$
-$$\text{denominator}: 5^2 + 6^2 = 61$$
-$$\frac{2 + 3i}{5 + 6i} = \frac{28}{61} + \frac{3}{61}\,i$$
+
+$$
+\text{numerator}: (2 + 3i)(5 - 6i) = 10 - 12i + 15i - 18i^2 = 28 + 3i
+$$
+
+$$
+\text{denominator}: 5^2 + 6^2 = 61
+$$
+
+$$
+\frac{2 + 3i}{5 + 6i} = \frac{28}{61} + \frac{3}{61}\,i
+$$
+
 ## 9.5 Reciprocal of $i$
-$$\frac{1}{i} = \frac{1\cdot(-i)}{i\cdot(-i)} = \frac{-i}{-i^2} = \frac{-i}{1} = -i$$
+
+$$
+\frac{1}{i} = \frac{1\cdot(-i)}{i\cdot(-i)} = \frac{-i}{-i^2} = \frac{-i}{1} = -i
+$$
+
 Check: $i \cdot (-i) = -i^2 = 1$. Correct.
 
 ## 9.6 General reciprocal
-$$\frac{1}{z} = \frac{\bar z}{\lvert z\rvert^2} \qquad\text{or in parts:}\qquad \frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}$$
+
+$$
+\frac{1}{z} = \frac{\bar z}{\lvert z\rvert^2}
+\qquad\text{or in parts:}\qquad
+\frac{1}{a + bi} = \frac{a - bi}{a^2 + b^2}
+$$
+
 ---
 
 # 10. Polar form
@@ -838,11 +1042,27 @@ Take the right-angled triangle from the picture above and look at it by itself. 
 ![A right-angled triangle with angle theta, the side a next to the angle, the side b opposite it, and the hypotenuse r, with the formulas cos theta equals a over r and sin theta equals b over r](/quantum-mechanics/module-02-mathematical-foundations-part-a/images/trig-triangle-a-b-r.svg)
 
 Recall from trigonometry (appendix A.5): $\cos\theta$ is the side **next to** the angle divided by the hypotenuse, and $\sin\theta$ is the side **opposite** the angle divided by the hypotenuse. In our triangle that gives (the lecturer: "this is all you need to know"):
-$$\cos\theta = \frac{a}{r} \qquad \sin\theta = \frac{b}{r}$$
+
+$$
+\cos\theta = \frac{a}{r}
+\qquad
+\sin\theta = \frac{b}{r}
+$$
+
 Multiply both sides by $r$ to solve for $a$ and $b$:
-$$a = r\cos\theta \qquad b = r\sin\theta$$
+
+$$
+a = r\cos\theta
+\qquad
+b = r\sin\theta
+$$
+
 Now substitute these into $z = a + bi$ and take out the common factor $r$:
-$$z = a + bi = r\cos\theta + i\,r\sin\theta = r(\cos\theta + i\sin\theta)$$
+
+$$
+z = a + bi = r\cos\theta + i\,r\sin\theta = r(\cos\theta + i\sin\theta)
+$$
+
 Every complex number can be written this way. This is the **polar form** (in its first version; Euler's formula in the next section shortens it).
 
 **Quick numerical check** with $z = 2 + 3i$, where $r = \sqrt{13} \approx 3.606$ and $\theta \approx 56.31^\circ$ (so $\cos\theta \approx 0.5547$ and $\sin\theta \approx 0.8321$):
@@ -861,7 +1081,11 @@ The right-angled triangle above only works for angles between $0^\circ$ and $90^
 #### The circle picture
 
 Draw a circle of radius $r$ centred at the origin. Start at the positive $x$-axis and turn **anticlockwise** by the angle $\theta$. You land on a point of the circle, and the coordinates of that point are
-$$(a, b) = (r\cos\theta,\ r\sin\theta)$$
+
+$$
+(a, b) = (r\cos\theta,\ r\sin\theta)
+$$
+
 This is exactly the formula $a = r\cos\theta$, $b = r\sin\theta$ from above, now valid for all angles. On the **unit circle** ($r = 1$) the point is simply $(\cos\theta, \sin\theta)$. So:
 
 - $\cos\theta$ is **how far across** the point is (its $x$-coordinate);
@@ -897,7 +1121,13 @@ In the picture, the green segment is $\sin\theta$ (the height) and the red segme
 | IV (bottom right) | $+$ | $-$ |
 
 **Mirror trick for the second quadrant.** An angle in quadrant II can be written as $180^\circ - \theta$ with $\theta$ in quadrant I. Its point is the mirror image of the first-quadrant point across the $y$-axis, so the height stays the same and the sideways distance flips sign:
-$$\sin(180^\circ - \theta) = \sin\theta \qquad \cos(180^\circ - \theta) = -\cos\theta$$
+
+$$
+\sin(180^\circ - \theta) = \sin\theta
+\qquad
+\cos(180^\circ - \theta) = -\cos\theta
+$$
+
 For example, $135^\circ = 180^\circ - 45^\circ$, so $\sin 135^\circ = \dfrac{\sqrt2}{2}$ and $\cos 135^\circ = -\dfrac{\sqrt2}{2}$. This is why $-1 + i = \sqrt2\left(\cos 135^\circ + i\sin 135^\circ\right)$: check that $\sqrt2\cdot\left(-\tfrac{\sqrt2}{2}\right) = -1$ and $\sqrt2\cdot\tfrac{\sqrt2}{2} = 1$.
 
 #### The values you should know by heart
@@ -906,53 +1136,19 @@ Five angles appear again and again in quantum computing. Here are their sine and
 
 | Degrees $\theta$ | Radians $\theta$ | $\sin\theta$ | $\cos\theta$ |
 |---|---|---|---|
-| $0^\circ$ | $0$ | 
-$$\frac{\sqrt{0}}{2}=0$$
- | 
-$$\frac{\sqrt{4}}{2}=1$$
- |
-| $30^\circ$ | 
-$$\frac{\pi}{6}$$
- | 
-$$\frac{\sqrt{1}}{2}=\frac{1}{2}$$
- | 
-$$\frac{\sqrt{3}}{2}$$
- |
-| $45^\circ$ | 
-$$\frac{\pi}{4}$$
- | 
-$$\frac{\sqrt{2}}{2}$$
- | 
-$$\frac{\sqrt{2}}{2}$$
- |
-| $60^\circ$ | 
-$$\frac{\pi}{3}$$
- | 
-$$\frac{\sqrt{3}}{2}$$
- | 
-$$\frac{\sqrt{1}}{2}=\frac{1}{2}$$
- |
-| $90^\circ$ | 
-$$\frac{\pi}{2}$$
- | 
-$$\frac{\sqrt{4}}{2}=1$$
- | 
-$$\frac{\sqrt{0}}{2}=0$$
- |
+| $0^\circ$ | $0$ | $\frac{\sqrt{0}}{2}=0$ | $\frac{\sqrt{4}}{2}=1$ |
+| $30^\circ$ | $\frac{\pi}{6}$ | $\frac{\sqrt{1}}{2}=\frac{1}{2}$ | $\frac{\sqrt{3}}{2}$ |
+| $45^\circ$ | $\frac{\pi}{4}$ | $\frac{\sqrt{2}}{2}$ | $\frac{\sqrt{2}}{2}$ |
+| $60^\circ$ | $\frac{\pi}{3}$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{1}}{2}=\frac{1}{2}$ |
+| $90^\circ$ | $\frac{\pi}{2}$ | $\frac{\sqrt{4}}{2}=1$ | $\frac{\sqrt{0}}{2}=0$ |
 
 **How to read it, and a trick to remember it.**
 
 - Look at the **sine column** from top to bottom. The numbers under the square root are $0, 1, 2, 3, 4$ (all over $2$). Just count up: $\sqrt0, \sqrt1, \sqrt2, \sqrt3, \sqrt4$.
 - The **cosine column** is the same list **counted backwards**: $\sqrt4, \sqrt3, \sqrt2, \sqrt1, \sqrt0$.
-- Some of them simplify, because $\sqrt0 = 0$, $\sqrt1 = 1$ and $\sqrt4 = 2$. That is why 
-$$\sin 0^\circ = \frac{0}{2} = 0$$
-, $\sin 30^\circ = \frac12$, $\sin 90^\circ = \frac22 = 1$, and similarly for cosine.
+- Some of them simplify, because $\sqrt0 = 0$, $\sqrt1 = 1$ and $\sqrt4 = 2$. That is why $\sin 0^\circ = \frac{0}{2} = 0$, $\sin 30^\circ = \frac12$, $\sin 90^\circ = \frac22 = 1$, and similarly for cosine.
 - The columns are mirror images of each other because $\sin\theta = \cos(90^\circ - \theta)$. For example $\sin 30^\circ = \cos 60^\circ = \tfrac12$.
-- At $45^\circ$ the point is on the diagonal, so across and up are equal: 
-$$\sin 45^\circ = \cos 45^\circ = \frac{\sqrt2}{2}$$
-. This is the same number as 
-$$\frac{1}{\sqrt2}$$
- (multiply top and bottom by $\sqrt2$), which you saw in the $1 + i$ example.
+- At $45^\circ$ the point is on the diagonal, so across and up are equal: $\sin 45^\circ = \cos 45^\circ = \frac{\sqrt2}{2}$. This is the same number as $\frac{1}{\sqrt2}$ (multiply top and bottom by $\sqrt2$), which you saw in the $1 + i$ example.
 
 **Quick check.** Each row must satisfy $\cos^2\theta + \sin^2\theta = 1$ (Pythagoras on the unit circle). For $30^\circ$: $\left(\tfrac{\sqrt3}{2}\right)^2 + \left(\tfrac12\right)^2 = \tfrac34 + \tfrac14 = 1$. For $45^\circ$: $\tfrac12 + \tfrac12 = 1$.
 
@@ -970,7 +1166,14 @@ Here are the same five points on the unit circle. Each point is $(\cos\theta, \s
 (The values for $0^\circ$ and $90^\circ$ come from the circle: at $0^\circ$ the point is $(1, 0)$ and at $90^\circ$ it is $(0, 1)$.)
 
 ### From $(a, b)$ to $(r, \theta)$
-$$r = \sqrt{a^2 + b^2} \qquad \theta = \arctan\!\left(\frac{b}{a}\right) \ \text{(take care with the quadrant)}$$
+
+$$
+r = \sqrt{a^2 + b^2}
+\qquad
+\theta = \arctan\!\left(\frac{b}{a}\right)
+\ \text{(take care with the quadrant)}
+$$
+
 Where does the $\arctan$ come from? Divide the two equations $b = r\sin\theta$ and $a = r\cos\theta$: the $r$ cancels and we get $\dfrac{b}{a} = \dfrac{\sin\theta}{\cos\theta} = \tan\theta$. Then $\theta$ is the angle whose tangent is $b/a$.
 
 For $z = 2 + 3i$: $r = \sqrt{2^2 + 3^2} = \sqrt{13} \approx 3.61$, and $\theta = \arctan(3/2) \approx 56.3^\circ$ (about $0.983$ radians).
@@ -998,15 +1201,27 @@ The lecturer's example: "if I give you a complex number $1 + i$, how will I know
 **Step 1: plot the point.** $1 + i = 1 + 1\cdot i$, so both the real part and the imaginary part are $1$. The point is $(1, 1)$. (The lecturer: "both the coordinates are 1 and 1".)
 
 **Step 2: find the length $r$.** Pythagoras on the triangle with both sides equal to $1$:
-$$r = \sqrt{1^2 + 1^2} = \sqrt{2} \approx 1.414$$
+
+$$
+r = \sqrt{1^2 + 1^2} = \sqrt{2} \approx 1.414
+$$
+
 **Step 3: find the angle $\theta$.** The two sides of the triangle are equal, so the arrow bisects the right angle between the axes. That makes $\theta = 45^\circ$. (Check with the formula: $\tan\theta = b/a = 1/1 = 1$, and $\arctan 1 = 45^\circ$.)
 
 **Step 4: convert the angle to radians.** Quantum computing uses radians, so convert. The lecturer: "if you remember, $360$ degrees is $2\pi$." Then
-$$45^\circ = \frac{45}{360}\times 2\pi = \frac{1}{8}\times 2\pi = \frac{\pi}{4}$$
+
+$$
+45^\circ = \frac{45}{360}\times 2\pi = \frac{1}{8}\times 2\pi = \frac{\pi}{4}
+$$
+
 So $\theta = \dfrac{\pi}{4}$ radians.
 
 **Step 5: write the polar form.** Substitute $r = \sqrt2$ and $\theta = \pi/4$ into $z = r(\cos\theta + i\sin\theta)$:
-$$1 + i = \sqrt2\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)$$
+
+$$
+1 + i = \sqrt2\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)
+$$
+
 **Check.** $\cos(\pi/4) = \sin(\pi/4) = 1/\sqrt2$. So $\sqrt2\cdot\tfrac{1}{\sqrt2}(1 + i) = 1\cdot(1 + i) = 1 + i$. It matches the number we started with.
 
 > **Transcript note:** the transcript says "this length here will be square $\sqrt{2}$". It means "the square root of 2", $\sqrt2$.
@@ -1018,35 +1233,63 @@ The lecturer pointed out the obvious complaint: this looks *more* complicated th
 # 11. Euler's formula
 
 ## 11.1 The formula
-$$\boxed{\,e^{i\theta} = \cos\theta + i\sin\theta\,}$$
+
+$$
+\boxed{\,e^{i\theta} = \cos\theta + i\sin\theta\,}
+$$
+
 This is one of the most important formulas in all of mathematics. It lets you replace the two-term expression $\cos\theta + i\sin\theta$ with a single term $e^{i\theta}$.
 
 So every complex number can be written as
-$$z = r\,e^{i\theta}$$
+
+$$
+z = r\,e^{i\theta}
+$$
+
 where $r$ is the length and $\theta$ the angle. This is **polar form**.
 
 For example:
-$$1 + i = \sqrt2\,e^{i\pi/4}$$
+
+$$
+1 + i = \sqrt2\,e^{i\pi/4}
+$$
+
 **How do we get $\sqrt2\,e^{i\pi/4}$ from $1 + i$?** Follow the same steps as in section 10.4, and then apply Euler's formula once at the end:
 
 1. **Length.** The point $1 + i$ is $(1, 1)$, so $r = \sqrt{1^2 + 1^2} = \sqrt2$. This is the number in front of the $e$.
 2. **Angle.** The arrow points exactly halfway between the two axes, so $\theta = 45^\circ$. In radians, $45^\circ = \dfrac{\pi}{4}$. This is the number multiplying $i$ in the exponent.
 3. **Polar form with cosine and sine.** Put $r$ and $\theta$ into $z = r(\cos\theta + i\sin\theta)$:
-$$1 + i = \sqrt2\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)$$
+
+$$
+1 + i = \sqrt2\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)
+$$
+
 4. **Euler's formula.** The bracket is exactly the left-hand side of Euler's formula with $\theta = \pi/4$, so it equals $e^{i\pi/4}$:
-$$\cos\frac{\pi}{4} + i\sin\frac{\pi}{4} = e^{i\pi/4} \quad\Longrightarrow\quad 1 + i = \sqrt2\;e^{i\pi/4}$$
+
+$$
+\cos\frac{\pi}{4} + i\sin\frac{\pi}{4} = e^{i\pi/4}
+\quad\Longrightarrow\quad
+1 + i = \sqrt2\;e^{i\pi/4}
+$$
+
 So in $\sqrt2\,e^{i\pi/4}$, the $\sqrt2$ is the **length** of the arrow and the $\pi/4$ (the angle, in radians) sits in the exponent next to $i$.
 
-**Quick check, going backwards.** Expand $\sqrt2\,e^{i\pi/4}$ with Euler's formula. Since 
-$$\cos\frac{\pi}{4} = \sin\frac{\pi}{4} = \dfrac{1}{\sqrt2}$$
-:
-$$\sqrt2\,e^{i\pi/4} = \sqrt2\left(\frac{1}{\sqrt2} + i\,\frac{1}{\sqrt2}\right) = 1 + i \ \checkmark$$
+**Quick check, going backwards.** Expand $\sqrt2\,e^{i\pi/4}$ with Euler's formula. Since $\cos\frac{\pi}{4} = \sin\frac{\pi}{4} = \dfrac{1}{\sqrt2}$:
+
+$$
+\sqrt2\,e^{i\pi/4} = \sqrt2\left(\frac{1}{\sqrt2} + i\,\frac{1}{\sqrt2}\right) = 1 + i \ \checkmark
+$$
+
 (Section 11.3 below repeats this idea for other numbers and shows the general rule.)
 
 ## 11.2 "But what does $e^{i\theta}$ even mean?"
 
 The lecturer raised this on purpose. $2^3$ means $2\cdot2\cdot2$, but "$e$ multiplied by itself $i\theta$ times" makes no sense. So we **define** the exponential differently, using an infinite sum:
-$$e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \cdots$$
+
+$$
+e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \frac{x^4}{4!} + \cdots
+$$
+
 Here $e \approx 2.718$. This works for any $x$, including complex $x$.
 
 - Example: $e^2 = 1 + 2 + \tfrac{4}{2} + \tfrac{8}{6} + \cdots \approx 7.389$.
@@ -1062,21 +1305,31 @@ Two things to take on trust (as the lecturer asked):
 Now the lecturer returns to the example $1 + i$ from section 10.4 and shows why Euler's formula is useful. His words: "So this is a truly magical formula... two terms get compressed into one term."
 
 **Where we left off.** In section 10.4 we wrote
-$$1 + i = \sqrt2\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)$$
+
+$$
+1 + i = \sqrt2\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)
+$$
+
 The bracket has **two terms**: a cosine term and an $i$ times sine term. The earlier complaint was that this looks more complicated than $1 + i$.
 
 **Apply Euler's formula.** Euler's formula says $\cos\theta + i\sin\theta = e^{i\theta}$ for **any** angle $\theta$. Take $\theta = \pi/4$:
-$$\cos\frac{\pi}{4} + i\sin\frac{\pi}{4} = e^{i\pi/4}$$
+
+$$
+\cos\frac{\pi}{4} + i\sin\frac{\pi}{4} = e^{i\pi/4}
+$$
+
 The two-term bracket collapses to a single term. Substitute this back:
-$$1 + i = \sqrt2\,e^{i\pi/4}$$
+
+$$
+1 + i = \sqrt2\,e^{i\pi/4}
+$$
+
 Compare the three ways of writing the same number:
 
 | Form | Expression for $1 + i$ | Number of pieces |
 |---|---|---|
 | Rectangular (real and imaginary parts) | $1 + i$ | 2 (the numbers $1$ and $1$) |
-| Polar with cosine and sine | 
-$$\sqrt2\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)$$
- | 3 (length, cosine, sine) |
+| Polar with cosine and sine | $\sqrt2\left(\cos\frac{\pi}{4} + i\sin\frac{\pi}{4}\right)$ | 3 (length, cosine, sine) |
 | **Polar with Euler's formula** | $\sqrt2\,e^{i\pi/4}$ | **2 (length and angle)** |
 
 The last form is the shortest *and* the most informative: you can read off the length $\sqrt2$ and the angle $\pi/4$ immediately.
@@ -1084,7 +1337,11 @@ The last form is the shortest *and* the most informative: you can read off the l
 ### The general rule
 
 The same thing works for **every** complex number. Start with the polar form from section 10.3 and compress the bracket:
-$$z = r\left(\cos\theta + i\sin\theta\right) = r\,e^{i\theta}$$
+
+$$
+z = r\left(\cos\theta + i\sin\theta\right) = r\,e^{i\theta}
+$$
+
 The lecturer's summary: "every complex number $z$ can be written in this form, $z = r\,e^{i\theta}$, where $r$ is a real number and $e^{i\theta}$ is essentially denoting $\cos\theta + i\sin\theta$."
 
 How to read it:
@@ -1110,7 +1367,11 @@ So $z = r\,e^{i\theta}$ means "**stretch** by $r$, **pointing** at angle $\theta
 ### Going back the other way
 
 To turn $r\,e^{i\theta}$ back into $a + bi$, expand with Euler's formula. For example $2\,e^{i\pi/3}$:
-$$2\,e^{i\pi/3} = 2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right) = 2\left(\frac12 + i\,\frac{\sqrt3}{2}\right) = 1 + i\sqrt3$$
+
+$$
+2\,e^{i\pi/3} = 2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right) = 2\left(\frac12 + i\,\frac{\sqrt3}{2}\right) = 1 + i\sqrt3
+$$
+
 ### Why bother?
 
 The new form is not only shorter. Because $e^{i\theta}$ follows the **normal rules of exponents** (section 11.2), powers and products become easy. That is exactly what the lecturer does next, in section 12 (powers, such as $(1 + i)^{10}$) and section 13 (products and rotations).
@@ -1120,9 +1381,19 @@ The new form is not only shorter. Because $e^{i\theta}$ follows the **normal rul
 The lecturer said the proof uses the series above (a **Taylor series**) and skipped it. Here is the idea, for the curious.
 
 Put $x = i\theta$ and use $i^2 = -1,\ i^3 = -i,\ i^4 = 1,\dots$:
-$$e^{i\theta} = 1 + i\theta - \frac{\theta^2}{2!} - i\frac{\theta^3}{3!} + \frac{\theta^4}{4!} + i\frac{\theta^5}{5!} - \cdots$$
+
+$$
+e^{i\theta} = 1 + i\theta - \frac{\theta^2}{2!} - i\frac{\theta^3}{3!} + \frac{\theta^4}{4!} + i\frac{\theta^5}{5!} - \cdots
+$$
+
 Group the terms **without** $i$ and the terms **with** $i$:
-$$e^{i\theta} = \underbrace{\left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right)}_{\cos\theta} + i\,\underbrace{\left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right)}_{\sin\theta}$$
+
+$$
+e^{i\theta}
+= \underbrace{\left(1 - \frac{\theta^2}{2!} + \frac{\theta^4}{4!} - \cdots\right)}_{\cos\theta}
++ i\,\underbrace{\left(\theta - \frac{\theta^3}{3!} + \frac{\theta^5}{5!} - \cdots\right)}_{\sin\theta}
+$$
+
 Those two brackets are exactly the known series for $\cos\theta$ and $\sin\theta$. So $e^{i\theta} = \cos\theta + i\sin\theta$.
 
 ## 11.5 Special values
@@ -1148,13 +1419,31 @@ The line $e^{i\pi} = -1$ (equivalently $e^{i\pi} + 1 = 0$) is the famous **Euler
 Step 1. Write in polar form: $1 + i = \sqrt2\,e^{i\pi/4}$.
 
 Step 2. Raise to the 10th power. Use $(AB)^n = A^n B^n$ and $(e^{x})^n = e^{nx}$:
-$$(1 + i)^{10} = \left(\sqrt2\right)^{10}\left(e^{i\pi/4}\right)^{10} = 2^5\; e^{i\,10\pi/4} = 32\,e^{i\,5\pi/2}$$
+
+$$
+(1 + i)^{10} = \left(\sqrt2\right)^{10}\left(e^{i\pi/4}\right)^{10}
+= 2^5\; e^{i\,10\pi/4}
+= 32\,e^{i\,5\pi/2}
+$$
+
 Step 3. Convert back with Euler's formula:
-$$32\left(\cos\frac{5\pi}{2} + i\sin\frac{5\pi}{2}\right)$$
+
+$$
+32\left(\cos\frac{5\pi}{2} + i\sin\frac{5\pi}{2}\right)
+$$
+
 Now $\dfrac{5\pi}{2} = 2\pi + \dfrac{\pi}{2}$, so it is the same as $\dfrac{\pi}{2}$ after one full turn: $\cos = 0$, $\sin = 1$. 
-$$(1 + i)^{10} = 32\,i$$
+
+$$
+(1 + i)^{10} = 32\,i
+$$
+
 ## 12.2 General recipe: raising to a power
-$$\left(r\,e^{i\theta}\right)^n = r^n\,e^{i\,n\theta}$$
+
+$$
+\left(r\,e^{i\theta}\right)^n = r^n\,e^{i\,n\theta}
+$$
+
 Lengths get raised to the power $n$. Angles get **multiplied** by $n$. (This is called **de Moivre's theorem**.)
 
 ## 12.3 The unit circle: where is $e^{i\theta}$ on the plane?
@@ -1164,7 +1453,11 @@ The lecturer now asks: "What is the geometric meaning of all this? Where is $e^{
 ### Step 1: find the real and imaginary parts of $e^{i\theta}$
 
 By Euler's formula,
-$$e^{i\theta} = \cos\theta + i\sin\theta$$
+
+$$
+e^{i\theta} = \cos\theta + i\sin\theta
+$$
+
 So $e^{i\theta}$ is a complex number with
 
 - **real part** $\cos\theta$ (how far across),
@@ -1175,7 +1468,11 @@ On the complex plane it is the point $(\cos\theta,\ \sin\theta)$. In the picture
 ### Step 2: find its length (modulus)
 
 The modulus of a complex number is the square root of (real part squared plus imaginary part squared) (section 8.2). Here that is
-$$\lvert e^{i\theta}\rvert = \sqrt{\cos^2\theta + \sin^2\theta} = \sqrt{1} = 1$$
+
+$$
+\lvert e^{i\theta}\rvert = \sqrt{\cos^2\theta + \sin^2\theta} = \sqrt{1} = 1
+$$
+
 The step $\cos^2\theta + \sin^2\theta = 1$ is the identity from appendix A.5, which comes from Pythagoras. The lecturer: "What is the modulus of this complex number? The modulus is $1$. Why? Because $\cos^2\theta + \sin^2\theta$ is $1$."
 
 ### Step 3: the unit circle
@@ -1208,7 +1505,13 @@ How to remember the angles: $\pi$ radians is $180^\circ$, a half turn. So $\pi/2
 ## 12.4 Going around the circle
 
 A full turn is $2\pi$, so you land on the same point:
-$$e^{i0} = e^{i2\pi} = e^{i4\pi} = \cdots \qquad e^{i(\theta + 2\pi)} = e^{i\theta}$$
+
+$$
+e^{i0} = e^{i2\pi} = e^{i4\pi} = \cdots
+\qquad
+e^{i(\theta + 2\pi)} = e^{i\theta}
+$$
+
 ## 12.5 Negative angles
 
 A negative angle means turning **clockwise**. For example, $e^{-i\pi/6}$ is the point $30^\circ$ **below** the positive real axis. Note also that $e^{-i\theta}$ is the **conjugate** of $e^{i\theta}$ (a reflection across the real axis).
@@ -1222,17 +1525,35 @@ This is the most important geometric idea of the lecture.
 ## 13.1 The rule
 
 Take two complex numbers in polar form:
-$$z_1 = r_1 e^{i\theta_1} \qquad z_2 = r_2 e^{i\theta_2}$$
+
+$$
+z_1 = r_1 e^{i\theta_1}
+\qquad
+z_2 = r_2 e^{i\theta_2}
+$$
+
 Then
-$$z_1 z_2 = r_1 r_2\; e^{i(\theta_1 + \theta_2)}$$
+
+$$
+z_1 z_2 = r_1 r_2\; e^{i(\theta_1 + \theta_2)}
+$$
+
 In words:
 
 > **Lengths multiply. Angles add.**
 
 **Why this is true.** Multiply the two numbers and regroup the factors. Multiplication of numbers can be done in any order, so the real numbers $r_1$, $r_2$ can be moved together, and so can the two exponentials:
-$$z_1 z_2 = \left(r_1 e^{i\theta_1}\right)\left(r_2 e^{i\theta_2}\right) = r_1 r_2\; e^{i\theta_1}\, e^{i\theta_2}$$
+
+$$
+z_1 z_2 = \left(r_1 e^{i\theta_1}\right)\left(r_2 e^{i\theta_2}\right) = r_1 r_2\; e^{i\theta_1}\, e^{i\theta_2}
+$$
+
 Now use the exponent rule $e^{A}e^{B} = e^{A+B}$ (section 11.2: $e^{i\theta}$ "behaves like normal exponentiation"). With $A = i\theta_1$ and $B = i\theta_2$, the angles add in the exponent:
-$$e^{i\theta_1}\, e^{i\theta_2} = e^{i\theta_1 + i\theta_2} = e^{i(\theta_1 + \theta_2)}$$
+
+$$
+e^{i\theta_1}\, e^{i\theta_2} = e^{i\theta_1 + i\theta_2} = e^{i(\theta_1 + \theta_2)}
+$$
+
 Putting the pieces together gives the rule above. This is the whole reason for writing numbers as $r\,e^{i\theta}$.
 
 **The geometric picture.** The lecturer describes it with two arrows $z_1$ and $z_2$ drawn from the origin, at angles $\theta_1$ and $\theta_2$ measured from the real axis:
@@ -1254,7 +1575,11 @@ His point: "if I tell you where the initial two complex numbers were, you can fi
 If $\lvert w\rvert = 1$, then $\lvert zw\rvert = \lvert z\rvert$. Length stays the same, only the angle changes. So **multiplying by $e^{i\phi}$ rotates $z$ by $\phi$**, without changing how big it is.
 
 **Why.** Take $w = e^{i\phi}$. Its length is $r_2 = 1$ and its angle is $\phi$. The rule from 13.1 then says
-$$zw = (r_1\cdot 1)\, e^{i(\theta_1 + \phi)} = r_1\, e^{i(\theta_1 + \phi)}$$
+
+$$
+zw = (r_1\cdot 1)\, e^{i(\theta_1 + \phi)} = r_1\, e^{i(\theta_1 + \phi)}
+$$
+
 The length is still $r_1$ (multiplying by $1$ changes nothing) and the angle has grown by $\phi$. In the picture, $z$ has length $2.6$ at $25^\circ$ and $w = e^{i\,45^\circ}$ is the short purple arrow of length $1$. The product $zw$ is the same length as $z$ (it stays on the dashed circle) but is turned by $45^\circ$ anticlockwise, to $25^\circ + 45^\circ = 70^\circ$.
 
 ![The arrow z of length 2.6 at 25 degrees is turned by 45 degrees along a dashed circle to zw, which has the same length at 70 degrees; w is a short arrow of length 1 at 45 degrees](/quantum-mechanics/module-02-mathematical-foundations-part-a/images/multiplication-by-unit-number-rotates.svg)
@@ -1269,7 +1594,11 @@ The lecturer's question: what happens when we multiply a complex number by $i$?
 
 - *Picture way.* Where does $i$ sit on the complex plane? Its real part is $0$ and its imaginary part is $1$, so it is the point $(0, 1)$, straight up the imaginary axis. That arrow has length $1$ and makes an angle of $\dfrac{\pi}{2}$ ($90^\circ$) with the real axis. In polar form (length $1$, angle $\pi/2$) that is $e^{i\pi/2}$. It is the orange dot in the picture below.
 - *Formula way.* Use Euler's formula:
-$$e^{i\pi/2} = \cos\frac{\pi}{2} + i\sin\frac{\pi}{2} = 0 + i\cdot 1 = i$$
+
+$$
+e^{i\pi/2} = \cos\frac{\pi}{2} + i\sin\frac{\pi}{2} = 0 + i\cdot 1 = i
+$$
+
 **Step 2: apply the rule from 13.1.** Multiplying by $e^{i\pi/2}$ means:
 
 - *Length:* $i$ has length $1$, and "lengths multiply", so the length of the number is multiplied by $1$ and **does not change**.
@@ -1292,7 +1621,13 @@ Notice the numbers: $(3, 4)$ becomes $(-4, 3)$. In general, $i(a + bi) = ai + bi
 ## 13.4 Recap example from the lecture
 
 After the $i$ discussion the lecturer says "let's recap, let's take an example". He picks two numbers:
-$$z = 2\,e^{i\pi/10} \qquad w = 4\,e^{i\pi/2}$$
+
+$$
+z = 2\,e^{i\pi/10}
+\qquad
+w = 4\,e^{i\pi/2}
+$$
+
 Read off the two lengths and the two angles:
 
 | | Length | Angle |
@@ -1301,13 +1636,25 @@ Read off the two lengths and the two angles:
 | $w = 4\,e^{i\pi/2}$ | $4$ | $\dfrac{\pi}{2}$ (that is $90^\circ$). "sitting here ... length 4, angle $\pi/2$" |
 
 **Step 1: multiply the lengths.**
-$$\text{new length} = 2\times4 = 8$$
+
+$$
+\text{new length} = 2\times4 = 8
+$$
+
 **Step 2: add the angles.** To add fractions we need a common denominator. Write $\dfrac{\pi}{2} = \dfrac{5\pi}{10}$:
-$$\text{new angle} = \frac{\pi}{10} + \frac{\pi}{2} = \frac{\pi}{10} + \frac{5\pi}{10} = \frac{6\pi}{10} = \frac{3\pi}{5}$$
+
+$$
+\text{new angle} = \frac{\pi}{10} + \frac{\pi}{2} = \frac{\pi}{10} + \frac{5\pi}{10} = \frac{6\pi}{10} = \frac{3\pi}{5}
+$$
+
 (In degrees this is $18^\circ + 90^\circ = 108^\circ$, and $\dfrac{3\pi}{5}$ radians is indeed $108^\circ$.)
 
 **Step 3: write the answer.**
-$$zw = 8\,e^{i\,3\pi/5}$$
+
+$$
+zw = 8\,e^{i\,3\pi/5}
+$$
+
 Here is the picture. The **blue arrow** is $z$ (length $2$, angle $18^\circ$). The **red arrow** is $w$ (length $4$, pointing straight up at $90^\circ$). The **green arrow** is the product $zw$. It is $8$ long, and it points at $108^\circ$, which is the blue angle plus the red angle (the green dashed arc covers both):
 
 ![Multiplying z equals 2 e to the i pi over 10 by w equals 4 e to the i pi over 2: the product is an arrow of length 8 at angle 3 pi over 5, which is the sum of the two angles](/quantum-mechanics/module-02-mathematical-foundations-part-a/images/multiplication-lengths-multiply-angles-add.svg)
@@ -1360,7 +1707,11 @@ The natural question: **where are these $n$ solutions?** With real numbers you f
 - *Angle.* Say $z$ is at angle $\theta$. Multiplying $z$ by itself adds the angle each time: after $n$ factors of $z$ the angle is $n\theta$.
 
 **Worked example: $z^{10} = 1$.** Draw the unit circle and divide it into **10 equal parts**, as the lecturer does. A full turn is $360^\circ = 2\pi$ radians, so each slice is
-$$\theta = \frac{2\pi}{10} = \frac{\pi}{5} = 36^\circ$$
+
+$$
+\theta = \frac{2\pi}{10} = \frac{\pi}{5} = 36^\circ
+$$
+
 Here are the ten cut points. The orange dot at $0^\circ$ is the number $1$. The red dot is the first point, $z = e^{i2\pi/10}$:
 
 ![The unit circle divided into 10 equal slices of 36 degrees; the ten cut points form a regular decagon and are the ten solutions of z to the power 10 equals 1](/quantum-mechanics/module-02-mathematical-foundations-part-a/images/roots-of-unity-10th.svg)
@@ -1380,8 +1731,15 @@ So $z^{10} = 1$. In symbols: $z^{10} = \left(e^{i2\pi/10}\right)^{10} = e^{i\,2\
 **General rule.** We need to land back at the point $1$, which is angle $0$, or any whole number of full turns: $n\theta = 2\pi k$.
 
 So
-$$\theta = \frac{2\pi k}{n},\quad k = 0, 1, 2, \dots, n-1$$
-$$\boxed{\,z_k = e^{\,i\,2\pi k/n}\,}$$
+
+$$
+\theta = \frac{2\pi k}{n},\quad k = 0, 1, 2, \dots, n-1
+$$
+
+$$
+\boxed{\,z_k = e^{\,i\,2\pi k/n}\,}
+$$
+
 **Meaning:** cut the unit circle into $n$ equal slices, starting at the point $1$. The $n$ cut points are the $n$ roots of unity. They form a regular $n$-sided polygon.
 
 ## 14.3 Examples
@@ -1393,9 +1751,19 @@ Here are the first few cases side by side. In each picture the unit circle is cu
 **Square roots of unity** ($n = 2$): divide the circle into $2$ parts of $180^\circ$. Angles $0$ and $\pi$ give $1$ and $-1$. This matches the school answer to $x^2 = 1$.
 
 **Cube roots of unity** ($n = 3$): the lecturer says "divide the unit circle into three equal parts: this is one part, second part, third part". Each part has angle $\dfrac{2\pi}{3} = 120^\circ$ (the transcript says "2π by three, 120 degrees"). So the three roots are at $0,\ 2\pi/3,\ 4\pi/3$ (that is $0^\circ, 120^\circ, 240^\circ$):
-$$1,\qquad e^{i2\pi/3} = -\tfrac12 + \tfrac{\sqrt3}{2}i,\qquad e^{i4\pi/3} = -\tfrac12 - \tfrac{\sqrt3}{2}i$$
+
+$$
+1,\qquad
+e^{i2\pi/3} = -\tfrac12 + \tfrac{\sqrt3}{2}i,\qquad
+e^{i4\pi/3} = -\tfrac12 - \tfrac{\sqrt3}{2}i
+$$
+
 **Fourth roots of unity** ($n = 4$): angles $0, \pi/2, \pi, 3\pi/2$:
-$$1,\quad i,\quad -1,\quad -i$$
+
+$$
+1,\quad i,\quad -1,\quad -i
+$$
+
 **Tenth roots of unity** ($n = 10$): ten points spaced $2\pi/10 = 36^\circ$ apart. This was the example the lecturer drew (see the two pictures in 14.2).
 
 **Check the cube roots.** Let $\omega = e^{i2\pi/3}$. Then $\omega^3 = e^{i\,2\pi} = 1$ (three turns of $120^\circ$ make a full $360^\circ$). Likewise $\left(e^{i4\pi/3}\right)^3 = e^{i\,4\pi} = 1$ (two full turns). So the three points of the triangle really are the three solutions of $z^3 = 1$. This is the picture's use: **cut the circle into $n$ equal parts and read off all $n$ solutions**, with no need to solve the equation by algebra.
@@ -1411,7 +1779,11 @@ At the end the lecturer asked: solve $z^4 = 2$.
 With real numbers there is one positive answer, $2^{1/4} \approx 1.189$. With complex numbers there are **four**:
 
 > Take one solution and multiply by each of the four 4th roots of unity.
-$$z \in \left\{\,2^{1/4},\ \ i\cdot2^{1/4},\ \ -2^{1/4},\ \ -i\cdot2^{1/4}\,\right\}$$
+
+$$
+z \in \left\{\,2^{1/4},\ \ i\cdot2^{1/4},\ \ -2^{1/4},\ \ -i\cdot2^{1/4}\,\right\}
+$$
+
 Check one: $\left(i\cdot2^{1/4}\right)^4 = i^4\cdot 2 = 2$. 
 
 This is the general rule: a degree-$n$ equation has $n$ solutions in $\mathbb{C}$.
@@ -1448,13 +1820,26 @@ The lecturer said many examples will use real numbers, but the following connect
 ## 16.1 Amplitudes are complex numbers
 
 A single qubit state is a vector with two entries called **amplitudes**:
-$$\begin{bmatrix}\alpha \\ \beta\end{bmatrix} \qquad \alpha,\beta\in\mathbb{C}$$
+
+$$
+\begin{bmatrix}\alpha \\ \beta\end{bmatrix}
+\qquad \alpha,\beta\in\mathbb{C}
+$$
+
 ## 16.2 Probability uses modulus squared
 
 When you measure, the probability of an outcome is **modulus squared** of its amplitude:
-$$P = \lvert\alpha\rvert^2 = \alpha\,\bar\alpha$$
+
+$$
+P = \lvert\alpha\rvert^2 = \alpha\,\bar\alpha
+$$
+
 This is the identity $z\bar z = \lvert z\rvert^2$ from section 8.3. The probabilities must add to 1:
-$$\lvert\alpha\rvert^2 + \lvert\beta\rvert^2 = 1$$
+
+$$
+\lvert\alpha\rvert^2 + \lvert\beta\rvert^2 = 1
+$$
+
 ## 16.3 Phase is $e^{i\theta}$
 
 Writing an amplitude as $r\,e^{i\theta}$ separates its **size** $r$ (which controls probability) from its **phase** $\theta$ (an angle). Multiplying by $e^{i\phi}$ changes only the phase: a rotation on the unit circle.
@@ -1478,7 +1863,15 @@ The QFT, central to Shor's algorithm, is built from the $n$-th roots of unity.
 # 17. One-page cheat sheet
 
 **Definition**
-$$i^2 = -1 \qquad z = a + bi \qquad \operatorname{Re}(z) = a,\ \operatorname{Im}(z) = b$$
+
+$$
+i^2 = -1
+\qquad
+z = a + bi
+\qquad
+\operatorname{Re}(z) = a,\ \operatorname{Im}(z) = b
+$$
+
 **Operations**
 
 | Operation | Formula |
@@ -1492,13 +1885,35 @@ $$i^2 = -1 \qquad z = a + bi \qquad \operatorname{Re}(z) = a,\ \operatorname{Im}
 | Divide | $z/w = z\bar w / \lvert w\rvert^2$ |
 
 **Polar form**
-$$z = r e^{i\theta} \qquad e^{i\theta} = \cos\theta + i\sin\theta \qquad \lvert e^{i\theta}\rvert = 1$$
+
+$$
+z = r e^{i\theta}
+\qquad
+e^{i\theta} = \cos\theta + i\sin\theta
+\qquad
+\lvert e^{i\theta}\rvert = 1
+$$
+
 **Rules**
-$$r_1e^{i\theta_1}\cdot r_2e^{i\theta_2} = r_1r_2\,e^{i(\theta_1 + \theta_2)} \qquad \left(re^{i\theta}\right)^n = r^n e^{in\theta}$$
+
+$$
+r_1e^{i\theta_1}\cdot r_2e^{i\theta_2} = r_1r_2\,e^{i(\theta_1 + \theta_2)}
+\qquad
+\left(re^{i\theta}\right)^n = r^n e^{in\theta}
+$$
+
 **Roots of unity**
-$$z^n = 1 \iff z = e^{i2\pi k/n},\quad k = 0,\dots,n-1$$
+
+$$
+z^n = 1 \iff z = e^{i2\pi k/n},\quad k = 0,\dots,n-1
+$$
+
 **Special values**
-$$e^{i0} = 1,\quad e^{i\pi/2} = i,\quad e^{i\pi} = -1,\quad e^{i3\pi/2} = -i,\quad e^{i2\pi} = 1$$
+
+$$
+e^{i0} = 1,\quad e^{i\pi/2} = i,\quad e^{i\pi} = -1,\quad e^{i3\pi/2} = -i,\quad e^{i2\pi} = 1
+$$
+
 **Quick facts**
 
 - Adding = vector addition (parallelogram).
@@ -1616,13 +2031,27 @@ Mathematicians kept inventing new kinds of numbers when old ones could not answe
 Each set contains the previous ones: $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}$.
 
 ## A.2 Rules for exponents (powers)
-$$a^m \cdot a^n = a^{m+n} \qquad (a^m)^n = a^{mn} \qquad a^0 = 1$$
+
+$$
+a^m \cdot a^n = a^{m+n}
+\qquad
+(a^m)^n = a^{mn}
+\qquad
+a^0 = 1
+$$
+
 Example: $2^3 \cdot 2^7 = 2^{10}$. The lecturer relies on these rules in the complex case, so be comfortable with them.
 
 ## A.3 Pythagoras
 
 For a right-angled triangle with the two short sides $a$ and $b$, the long side (hypotenuse) $r$ satisfies
-$$r^2 = a^2 + b^2 \quad\Longrightarrow\quad r = \sqrt{a^2 + b^2}$$
+
+$$
+r^2 = a^2 + b^2
+\quad\Longrightarrow\quad
+r = \sqrt{a^2 + b^2}
+$$
+
 This will be the **length** of a complex number.
 
 ## A.4 Degrees and radians
@@ -1645,9 +2074,21 @@ Conversion: radians $= \text{degrees} \times \dfrac{\pi}{180}$.
 ## A.5 Sine and cosine
 
 Take a right-angled triangle with an angle $\theta$, hypotenuse $r$, side next to the angle $a$ and side opposite the angle $b$:
-$$\cos\theta = \frac{a}{r} \qquad \sin\theta = \frac{b}{r}$$
+
+$$
+\cos\theta = \frac{a}{r}
+\qquad
+\sin\theta = \frac{b}{r}
+$$
+
 Rearranged:
-$$a = r\cos\theta \qquad b = r\sin\theta$$
+
+$$
+a = r\cos\theta
+\qquad
+b = r\sin\theta
+$$
+
 Useful values:
 
 | $\theta$ | $\cos\theta$ | $\sin\theta$ |
@@ -1659,7 +2100,11 @@ Useful values:
 | $2\pi$ | $1$ | $0$ |
 
 And the identity that follows from Pythagoras:
-$$\cos^2\theta + \sin^2\theta = 1$$
+
+$$
+\cos^2\theta + \sin^2\theta = 1
+$$
+
 More on this (the four quadrants, the signs of $\cos$ and $\sin$, and the values for $30^\circ$, $45^\circ$, $60^\circ$) is in section 10.3, "Trigonometry basics".
 
 > **Note on the transcript:** the lecturer briefly said "cos θ is b by h" and then corrected himself. The correct statement, with $a$ next to the angle, is $\cos\theta = a/r$.
@@ -1667,11 +2112,23 @@ More on this (the four quadrants, the signs of $\cos$ and $\sin$, and the values
 ## A.6 Factorials
 
 $n!$ means "multiply all whole numbers from $1$ up to $n$":
-$$3! = 3\cdot2\cdot1 = 6 \qquad 4! = 24 \qquad 5! = 120$$
+
+$$
+3! = 3\cdot2\cdot1 = 6
+\qquad
+4! = 24
+\qquad
+5! = 120
+$$
+
 By convention $0! = 1$. Factorials appear in the formula for $e^x$.
 
 ## A.7 Vectors as lists of numbers
 
 A vector in the plane is a pair such as $(5, 3)$: go $5$ along the $x$-direction and $3$ along the $y$-direction. You add vectors by adding matching entries:
-$$(5, 1) + (1, 4) = (6, 5)$$
+
+$$
+(5, 1) + (1, 4) = (6, 5)
+$$
+
 Geometrically, you complete a **parallelogram**, and the sum is the diagonal. Complex numbers add the same way, as you will see.

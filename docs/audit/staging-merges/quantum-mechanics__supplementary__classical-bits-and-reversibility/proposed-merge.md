@@ -128,8 +128,9 @@ From here on we only care about reversible operations, because those are the one
 **Previous:** [Tensor products](../01-mathematical-foundations/05-tensor-products.md) · **Next:** [The qubit](04-the-qubit.md)
 
 
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
+<!-- RECONCILIATION STAGING
+Decision: merge_useful_content_from_multiple_sources
+Most complete (heuristic): website
+Categories: other_meaningful_differences
+Merge website-only sections from published-mdx.md body; preserve LessonEmbed paths.
 -->

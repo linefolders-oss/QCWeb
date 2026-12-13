@@ -61,6 +61,16 @@ class TestAssetSync(unittest.TestCase):
             "quantum-mechanics/module-04-qc-foundations-continued/assets/quiz.html",
         )
 
+    def test_map_supplementary_assets_images_flatten(self) -> None:
+        lesson = Path("/tmp/MyNotes/MarkdownNotes")
+        f = lesson / "assets" / "images" / "circuit.png"
+        dest = map_source_asset_to_destination(
+            f,
+            lesson,
+            "quantum-mechanics/supplementary/images",
+        )
+        self.assertEqual(dest, "quantum-mechanics/supplementary/images/circuit.png")
+
     def test_discover_html_and_images_fixture(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

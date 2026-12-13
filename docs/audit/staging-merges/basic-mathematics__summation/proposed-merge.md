@@ -968,8 +968,9 @@ renderQuiz();
 **The most important takeaway:** Summation is just a compact way of adding terms. In quantum computing, the terms happen to be complex amplitudes multiplied by basis states.
 
 
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
+<!-- RECONCILIATION STAGING
+Decision: requires_manual_educational_review
+Most complete (heuristic): linefolders
+Categories: different_lesson_organization, incorrect_or_conflicting_educational_content, website_specific_components_or_imports
+Merge website-only sections from published-mdx.md body; preserve LessonEmbed paths.
 -->

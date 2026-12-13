@@ -2811,10 +2811,3 @@ After your first reading, be able to answer five questions in your own words:
 5. What does $U^\dagger U=I$ guarantee?
 
 If you can solve the practice problems through question 16 in **§18** and explain these five ideas, you are ready for the next lecture's introduction to multiple qubits and tensor products.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

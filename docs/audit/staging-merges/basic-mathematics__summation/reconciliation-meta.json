@@ -1,0 +1,38 @@
+{
+  "lesson_id": "basic-mathematics/summation",
+  "title": null,
+  "destination_mdx": "basic-mathematics/summation.mdx",
+  "lesson_url_path": "/basic-mathematics/summation/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "different_lesson_organization",
+    "incorrect_or_conflicting_educational_content",
+    "website_specific_components_or_imports"
+  ],
+  "recommended_decision": "requires_manual_educational_review",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Large textual divergence; judge accuracy manually before merge.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\BasicMaths\\Summation\\Summation_Basics.md",
+  "source_sha256": "44126dbce3a9dceeac0c0d15da384fb1503e7d7ef3b09865f0d91ed2b1296983",
+  "destination_sha256": "6d5f7e1ab93d4dd896f1387a06009aa1c9112298dc77952d9213088231e5bd0b",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\basic-mathematics__summation\\proposed-merge.md",
+  "proposed_content_sha256": "bb02056a5666ce05e2a21f2f418177b4e1fd19ffb7a0ec601330d40425dc282d",
+  "obsidian_historical_path": null,
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.6395,
+  "word_counts": {
+    "converted_linefolders": 3511,
+    "published_mdx_body": 1968,
+    "obsidian_historical": 0
+  },
+  "sections_added_from_website": [
+    "website: 6.2 What does $\\{0,1\\}^n$ mean?"
+  ],
+  "sections_linefolders_only": [
+    "linefolders-only (review before drop): 6.2 What does $\\\\lbrace 0,1\\\\rbrace ^n$ mean?"
+  ],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {},
+  "staging_directory": "docs\\audit\\staging-merges\\basic-mathematics__summation"
+}

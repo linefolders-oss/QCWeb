@@ -4,8 +4,11 @@ description: "Query algorithms through Simon and Fourier preview."
 sidebar:
   order: 4
 ---
-
 import LessonEmbed from '../../../../components/LessonEmbed.astro';
+
+
+
+
 
 # Core Algorithms (Part C): Simon's Algorithm, Change of Basis, and the Road to the Quantum Fourier Transform
 
@@ -26,7 +29,7 @@ The professor follows this journey:
 3. **Explain why interference helps:** unwanted answers cancel, leaving only bit strings $z$ satisfying $s\cdot z=0$.
 4. **Use ordinary algebra to finish:** several clues become equations that a classical computer solves.
 5. **Reinterpret Hadamard as a basis change:** the same vector has different coordinates in the $|0\rangle,|1\rangle$ and $|+\rangle,|-\rangle$ bases.
-6. **Introduce characters:** parity signs $(-1)^\lbrace s\cdot x\rbrace $ convert XOR/addition into multiplication.
+6. **Introduce characters:** parity signs $(-1)^{s\cdot x}$ convert XOR/addition into multiplication.
 7. **Move from binary strings to modular integers:** to discover numerical periods, we need a bigger family of waves made with complex roots of unity.
 
 **Why important?** Simon's algorithm gives an exponential *query-complexity separation* between quantum and classical algorithms under a specific oracle promise. The Fourier viewpoint then leads toward quantum period-finding and Shor's factoring algorithm.
@@ -37,7 +40,7 @@ The professor follows this journey:
 
 ### How to use these notes
 
-Read Sections 2 and 3 in order. Whenever a diagram or animation is linked, first predict what will happen, then press **Step** or **Play** and compare your reasoning. Every major subsection includes common mistakes and a short comprehension check. Full worked practice answers are in [`Practice questions`](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c-practice/)(/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c-practice/).
+Read Sections 2 and 3 in order. Whenever a diagram or animation is linked, first predict what will happen, then press **Step** or **Play** and compare your reasoning. Every major subsection includes common mistakes and a short comprehension check. Full worked practice answers are in [`practice/practice_questions.md`](practice/practice_questions.md).
 
 ![Map of the lecture: the same hidden structure viewed through three descriptions](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/images/diagram_01.svg)
 
@@ -50,7 +53,12 @@ Read Sections 2 and 3 in order. Whenever a diagram or animation is linked, first
 A **bit** is a classical value, either 0 or 1. A *3-bit string* is an ordered list such as `101` (three positions, not the decimal number one hundred and one). An $n$-bit string has $2^n$ possibilities, because every position has two choices. For $n=3$, these are `000`, `001`, `010`, `011`, `100`, `101`, `110`, `111`.
 
 A **qubit** may be in a combination of basis states:
-$$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle, \qquad |\alpha|^2+|\beta|^2=1.$$
+
+$$
+|\psi\rangle=\alpha|0\rangle+\beta|1\rangle,
+\qquad |\alpha|^2+|\beta|^2=1.
+$$
+
 Here $|0\rangle$ and $|1\rangle$ are basis states; $\alpha$ and $\beta$ are complex-number *amplitudes*; and $|\alpha|^2$, $|\beta|^2$ are the probabilities of measuring 0 and 1 in this basis. The probabilities must sum to 1 because a measurement produces one of these outcomes. A register of $n$ qubits has $2^n$ computational-basis states. For instance $|101\rangle=|1\rangle\otimes|0\rangle\otimes|1\rangle$. The symbol $\otimes$, pronounced *tensor product*, combines systems; it is **not** ordinary scalar multiplication.
 
 **Supplementary numerical example.** If $|\psi\rangle=(3/5)|0\rangle+(4/5)|1\rangle$, then $P(0)=9/25$ and $P(1)=16/25$; $9/25+16/25=1$. *Common mistake:* the amplitudes themselves need not add to 1; **squared magnitudes** do.
@@ -58,9 +66,18 @@ Here $|0\rangle$ and $|1\rangle$ are basis states; $\alpha$ and $\beta$ are comp
 ### 2.2 XOR and parity: arithmetic with bits
 
 XOR is an addition rule **modulo 2**: $0\oplus0=0$, $0\oplus1=1$, $1\oplus0=1$, $1\oplus1=0$. The last rule is crucial: two 1s produce an *even* count, represented by 0. With strings, XOR acts on matching positions:
-$$101\oplus110 =(1\oplus1)(0\oplus1)(1\oplus0)=011.$$
+
+$$
+101\oplus110
+=(1\oplus1)(0\oplus1)(1\oplus0)=011.
+$$
+
 **Parity** asks whether a count is even (0) or odd (1). The *binary dot product* collects particular positions and takes their parity:
-$$a\cdot x=(a_1x_1+a_2x_2+\cdots+a_nx_n)\bmod 2.$$
+
+$$
+a\cdot x=(a_1x_1+a_2x_2+\cdots+a_nx_n)\bmod 2.
+$$
+
 The symbols $a_i,x_i$ are the individual 0-or-1 bits. Multiplication means ordinary 0/1 multiplication and the final sum is reduced modulo 2. The string $a$ is a **mask**: where it contains 1, it selects the corresponding bit of $x$.
 
 For $a=101$, $x=110$: $a\cdot x=(1\cdot1+0\cdot1+1\cdot0)\bmod2=1$. For $a=110$, $x=101$: $(1+0+0)\bmod2=1$.
@@ -70,24 +87,53 @@ For $a=101$, $x=110$: $a\cdot x=(1\cdot1+0\cdot1+1\cdot0)\bmod2=1$. For $a=110$,
 ### 2.3 Hadamard: one gate, two outcomes, and a sign
 
 The **Hadamard gate**, written $H$, converts computational basis states to the $+/-$ basis:
-$$|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2},\qquad |-\rangle=\frac{|0\rangle-|1\rangle}{\sqrt2};$$
-$$H|0\rangle=|+\rangle,\quad H|1\rangle=|-\rangle, \quad H|+\rangle=|0\rangle,\quad H|-\rangle=|1\rangle.$$
+
+$$
+|+\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2},\qquad
+|-\rangle=\frac{|0\rangle-|1\rangle}{\sqrt2};
+$$
+$$
+H|0\rangle=|+\rangle,\quad H|1\rangle=|-\rangle,
+\quad H|+\rangle=|0\rangle,\quad H|-\rangle=|1\rangle.
+$$
+
 **Intuition:** $H$ does not merely toss a coin. It creates **signed amplitudes**, enabling them to reinforce or cancel when later operations combine paths.
 
 The matrix form is
-$$H=\frac1{\sqrt2}\begin{pmatrix}1&1\\\\1&-1\end{pmatrix}, \qquad H^2=I.$$
+$$
+H=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad H^2=I.
+$$
+
 The square-root factor keeps the state normalized. Multiplying $H$ by the column vector $(1,0)^T$ gives $(1,1)^T/\sqrt2$; multiplying by $(0,1)^T$ gives $(1,-1)^T/\sqrt2$. The superscript $T$ means transpose: we write a row as a column.
 
 ### 2.4 Several Hadamards: the key formula
 
-$H^\lbrace \otimes n\rbrace $ means “apply one Hadamard to **each** of $n$ qubits.” The professor repeatedly uses
-$$\boxed{H^{\otimes n}|x\rangle =\frac1{\sqrt{2^n}}\sum_{z\in\{0,1\}^n}(-1)^{x\cdot z}|z\rangle.} \tag{1}$$
-Every symbol has a job: $n$ is the number of bits; $x$ is the starting string; $z$ ranges over all possible strings; $x\cdot z$ is parity; $(-1)^0=+1$ and $(-1)^1=-1$; the factor $1/\sqrt\lbrace 2^n\rbrace $ normalizes the $2^n$ equal-sized amplitudes.
+$H^{\otimes n}$ means “apply one Hadamard to **each** of $n$ qubits.” The professor repeatedly uses
+
+$$
+\boxed{H^{\otimes n}|x\rangle
+=\frac1{\sqrt{2^n}}\sum_{z\in\{0,1\}^n}(-1)^{x\cdot z}|z\rangle.}
+\tag{1}
+$$
+
+Every symbol has a job: $n$ is the number of bits; $x$ is the starting string; $z$ ranges over all possible strings; $x\cdot z$ is parity; $(-1)^0=+1$ and $(-1)^1=-1$; the factor $1/\sqrt{2^n}$ normalizes the $2^n$ equal-sized amplitudes.
 
 **Step-by-step for $x=10$:**
-$$H^{\otimes2}|10\rangle =H|1\rangle\otimes H|0\rangle =\frac{|0\rangle-|1\rangle}{\sqrt2}\otimes \frac{|0\rangle+|1\rangle}{\sqrt2}.$$
+
+$$
+H^{\otimes2}|10\rangle
+=H|1\rangle\otimes H|0\rangle
+=\frac{|0\rangle-|1\rangle}{\sqrt2}\otimes
+ \frac{|0\rangle+|1\rangle}{\sqrt2}.
+$$
+
 Distribute the tensor product across the sums:
-$$=\frac12(|00\rangle+|01\rangle-|10\rangle-|11\rangle).$$
+
+$$
+=\frac12(|00\rangle+|01\rangle-|10\rangle-|11\rangle).
+$$
+
 The signs can be checked independently with $x\cdot z$. For $z=10$, $10\cdot10=1$, giving $-1$; for $z=01$, the dot product is 0, giving $+1$. Each outcome has probability $(1/2)^2=1/4$ **if measured immediately**, even though the signs differ. Later interference reveals why those signs matter.
 
 **Visual explanation:** [Step through a Hadamard on multiple qubits](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/animations/animation_01.html)
@@ -105,21 +151,40 @@ The signs can be checked independently with $x\cdot z$. For $z=10$, $10\cdot10=1
 ### 2.5 Phase kickback and what a query measures
 
 A **black-box function** (also called an **oracle**) is a device whose behavior we can query without inspecting its internal implementation. If $f(x)$ is one bit, the standard reversible oracle is
-$$U_f|x\rangle|y\rangle=|x\rangle|y\oplus f(x)\rangle.$$
+
+$$
+U_f|x\rangle|y\rangle=|x\rangle|y\oplus f(x)\rangle.
+$$
+
 Put the second register into $|-\rangle$. Because flipping $|-\rangle$ contributes a minus sign,
-$$U_f|x\rangle|-\rangle=(-1)^{f(x)}|x\rangle|-\rangle.$$
+
+$$
+U_f|x\rangle|-\rangle=(-1)^{f(x)}|x\rangle|-\rangle.
+$$
+
 Check each possibility: for $f(x)=0$, no flip and sign $+1$; for $f(x)=1$, an $X$ acts on $|-\rangle=(|0\rangle-|1\rangle)/\sqrt2$, giving $(|1\rangle-|0\rangle)/\sqrt2=-|-\rangle$. This effect is called **phase kickback**. It converts a function value into a useful **relative phase**, rather than merely writing a classical output.
 
 Applying phase kickback to an equal superposition makes the *phase state*
-$$|\psi_f\rangle=\frac1{\sqrt{2^n}} \sum_x (-1)^{f(x)}|x\rangle. \tag{2}$$
+
+$$
+|\psi_f\rangle=\frac1{\sqrt{2^n}}
+\sum_x (-1)^{f(x)}|x\rangle.
+\tag{2}
+$$
+
 This works directly here because $f(x)$ is a single **bit**. Simon's oracle returns a string, so his version of the algorithm follows a different route.
 
 ### 2.6 Inner products, interference and changing coordinates
 
 Two different paths can contribute amplitude to the same outcome. Their amplitudes **add before probabilities are calculated**. Hence $a+(-a)=0$ makes an outcome impossible, while $a+a=2a$ makes it stronger. This is **interference**, not multiplication of probabilities.
 
-A **basis** is a set of independent reference directions used to describe a vector. The physical vector does not change when you change coordinates. For an orthonormal basis $\\lbrace |b_j\rangle\\rbrace $, its coordinates are given by
-$$|\psi\rangle=\sum_j c_j|b_j\rangle,\qquad c_j=\langle b_j|\psi\rangle.$$
+A **basis** is a set of independent reference directions used to describe a vector. The physical vector does not change when you change coordinates. For an orthonormal basis $\{|b_j\rangle\}$, its coordinates are given by
+
+$$
+|\psi\rangle=\sum_j c_j|b_j\rangle,\qquad
+c_j=\langle b_j|\psi\rangle.
+$$
+
 The bracket $\langle b_j|\psi\rangle$ is an **inner product**; it measures the complex amplitude of the component in direction $|b_j\rangle$. The bra $\langle b_j|$ is the conjugate-transpose of the ket $|b_j\rangle$. In our early Hadamard examples, coefficients are real, so complex conjugation does not alter them. We return to this idea in Section 3.5.
 
 **Check Your Understanding — prerequisites**
@@ -140,18 +205,28 @@ The bracket $\langle b_j|\psi\rangle$ is an **inner product**; it measures the c
 
 | Problem | Promise about $f$ | What we want | Quantum oracle queries | Classical comparison |
 |---|---|---|---:|---|
-| Deutsch–Jozsa | Function is constant or exactly balanced | Which case? | 1 (exact) | Deterministic exact worst case $2^\lbrace n-1\rbrace +1$; randomized bounded-error much less |
+| Deutsch–Jozsa | Function is constant or exactly balanced | Which case? | 1 (exact) | Deterministic exact worst case $2^{n-1}+1$; randomized bounded-error much less |
 | Bernstein–Vazirani | $f(x)=s\cdot x$ for a hidden string $s$ | All bits of $s$ | 1 (exact) | $n$ classical queries for an exact deterministic solution |
-| Simon | $f(x)=f(y)$ iff $y=x$ or $y=x\oplus s$, $s\neq0$ | Hidden XOR mask $s$ | $O(n)$ with high success probability | $\Theta(2^\lbrace n/2\rbrace )$ queries for bounded-error randomized algorithms under the promise |
+| Simon | $f(x)=f(y)$ iff $y=x$ or $y=x\oplus s$, $s\neq0$ | Hidden XOR mask $s$ | $O(n)$ with high success probability | $\Theta(2^{n/2})$ queries for bounded-error randomized algorithms under the promise |
 
 *Source versus additional teaching:* The professor compares these query advantages. The randomized-versus-deterministic qualification and the formal $\Theta$ notation above clarify the assumptions, rather than changing the lecture's message.
 
 #### Deutsch–Jozsa: using the all-zero amplitude
 
-For the phase state from Equation (2), apply $H^\lbrace \otimes n\rbrace $ once more:
-$$H^{\otimes n}|\psi_f\rangle =\frac1{2^n}\sum_z\left[\sum_x(-1)^{f(x)+x\cdot z}\right]|z\rangle.$$
-**Derivation (no skipped normalization):** each of the two Hadamard preparations contributes $1/\sqrt\lbrace 2^n\rbrace $; multiplying the factors gives $1/2^n$. The coefficient of a particular $z$ comes from summing contributions from every $x$. For $z=0^n$, the dot product $x\cdot0^n=0$, so
-$$A(0^n)=\frac1{2^n}\sum_x(-1)^{f(x)}. \tag{3}$$
+For the phase state from Equation (2), apply $H^{\otimes n}$ once more:
+
+$$
+H^{\otimes n}|\psi_f\rangle
+=\frac1{2^n}\sum_z\left[\sum_x(-1)^{f(x)+x\cdot z}\right]|z\rangle.
+$$
+
+**Derivation (no skipped normalization):** each of the two Hadamard preparations contributes $1/\sqrt{2^n}$; multiplying the factors gives $1/2^n$. The coefficient of a particular $z$ comes from summing contributions from every $x$. For $z=0^n$, the dot product $x\cdot0^n=0$, so
+
+$$
+A(0^n)=\frac1{2^n}\sum_x(-1)^{f(x)}.
+\tag{3}
+$$
+
 - If $f(x)=0$ always, every term is $+1$, and $A(0^n)=+1$.
 - If $f(x)=1$ always, every term is $-1$, and $A(0^n)=-1$.
 - If $f$ is balanced, half the signs are positive and half negative, so $A(0^n)=0$.
@@ -165,9 +240,19 @@ A constant function therefore yields all zeros **with probability 1**, because $
 #### Bernstein–Vazirani: an entire hidden string in one measurement
 
 Here $f(x)=s\cdot x$, so the phase state is
-$$|\psi_s\rangle=\frac1{\sqrt{2^n}}\sum_x(-1)^{s\cdot x}|x\rangle =H^{\otimes n}|s\rangle.$$
+
+$$
+|\psi_s\rangle=\frac1{\sqrt{2^n}}\sum_x(-1)^{s\cdot x}|x\rangle
+=H^{\otimes n}|s\rangle.
+$$
+
 Applying the Hadamards again gives
-$$H^{\otimes n}|\psi_s\rangle =(H^{\otimes n})^2|s\rangle=|s\rangle,$$
+
+$$
+H^{\otimes n}|\psi_s\rangle
+=(H^{\otimes n})^2|s\rangle=|s\rangle,
+$$
+
 because $H^2=I$ on each qubit. The final computational-basis measurement returns the hidden string $s$ exactly. This is not unrestricted reading of the oracle's entire truth table: the promise that $f$ is **a linear parity function** is what makes the method possible.
 
 **Supplementary example:** if $s=101$, the oracle encodes the parity of bits 1 and 3. The final answer is exactly `101`, not a random sample of the input strings.
@@ -190,7 +275,7 @@ because $H^2=I$ on each qubit. The final computational-basis measurement returns
 2. Why does Bernstein–Vazirani need the second Hadamard layer?
 3. Would one query solve Deutsch–Jozsa exactly if the constant/balanced promise were removed?
 
-*Quick answers:* 1. Equal numbers of + and − terms cancel. 2. It converts the phase pattern $H^\lbrace \otimes n\rbrace |s\rangle$ back to $|s\rangle$. 3. No, the two alternatives would no longer be fully specified.
+*Quick answers:* 1. Equal numbers of + and − terms cancel. 2. It converts the phase pattern $H^{\otimes n}|s\rangle$ back to $|s\rangle$. 3. No, the two alternatives would no longer be fully specified.
 
 ### 3.2 Simon's problem: discover a string that secretly pairs inputs
 
@@ -199,12 +284,27 @@ because $H^2=I$ on each qubit. The final computational-basis measurement returns
 **Why do we need it?** If we identify $s$, we uncover a hidden symmetry. Classical black-box access typically needs many queries to encounter a collision; the quantum method creates information about the symmetry without having to find an explicit matching pair.
 
 **Technical statement (Simon's promise):**
-$$f:\{0,1\}^n\longrightarrow\{0,1\}^n, \quad s\in\{0,1\}^n,\quad s\neq0^n,$$
-$$\boxed{f(x)=f(y)\iff y=x\ \text{or}\ y=x\oplus s.} \tag{4}$$
+
+$$
+f:\{0,1\}^n\longrightarrow\{0,1\}^n,
+\quad s\in\{0,1\}^n,\quad s\neq0^n,
+$$
+$$
+\boxed{f(x)=f(y)\iff y=x\ \text{or}\ y=x\oplus s.}
+\tag{4}
+$$
+
 This means **exactly two different inputs** share each output that occurs. We call the function **2-to-1 on its image**. The condition $s\neq0^n$ guarantees the partner differs from the original input. In the spoken lecture, “addition by $s$” means XOR here, not ordinary integer addition.
 
 **Professor's three-bit mask example, reconstructed carefully.** Choose $s=110$. Then
-$$000\oplus110=110,\quad 001\oplus110=111,\quad 010\oplus110=100,\quad 011\oplus110=101.$$
+
+$$
+000\oplus110=110,\quad
+001\oplus110=111,\quad
+010\oplus110=100,\quad
+011\oplus110=101.
+$$
+
 This divides eight inputs into four pairs. Below is a **supplementary explicit oracle** satisfying the same promise; the professor illustrates pairs but does not require this exact table.
 
 | Input $x$ | Partner $x\oplus110$ | Shared output $f(x)$ |
@@ -217,10 +317,19 @@ This divides eight inputs into four pairs. Below is a **supplementary explicit o
 One simple formula that produces those outputs is $f(x_1x_2x_3)=0(x_1\oplus x_2)x_3$, where juxtaposition assembles a three-bit string: a leading `0`, the XOR of the first two bits, and the third bit. The two members of a pair always have the same XOR of the first two bits and the same third bit.
 
 **Find $s$ classically if a collision is discovered.** If $f(001)=f(111)$, compute
-$$s=001\oplus111=(0\oplus1)(0\oplus1)(1\oplus1)=110.$$
-**Why classical queries cost about $2^\lbrace n/2\rbrace $.** There are $2^n$ possible inputs. After making $k$ queries, there are approximately $k(k-1)/2$ distinct pairs of queried inputs to compare. Each queried pair has a small chance (on the order of $1/2^n$) of being the hidden partner. The expected number of matching pairs becomes order 1 when
-$$\frac{k^2}{2^n}\approx1 \quad\Longrightarrow\quad k\approx\sqrt{2^n}=2^{n/2}.$$
-This is the **birthday-paradox intuition** and explains the classical randomized query scaling. It is not a claim that the input space has only $2^\lbrace n/2\rbrace $ elements: it contains $2^n$ elements; the square root comes from counting pairs of queries.
+
+$$
+s=001\oplus111=(0\oplus1)(0\oplus1)(1\oplus1)=110.
+$$
+
+**Why classical queries cost about $2^{n/2}$.** There are $2^n$ possible inputs. After making $k$ queries, there are approximately $k(k-1)/2$ distinct pairs of queried inputs to compare. Each queried pair has a small chance (on the order of $1/2^n$) of being the hidden partner. The expected number of matching pairs becomes order 1 when
+
+$$
+\frac{k^2}{2^n}\approx1
+\quad\Longrightarrow\quad k\approx\sqrt{2^n}=2^{n/2}.
+$$
+
+This is the **birthday-paradox intuition** and explains the classical randomized query scaling. It is not a claim that the input space has only $2^{n/2}$ elements: it contains $2^n$ elements; the square root comes from counting pairs of queries.
 
 **Visual explanation:** [Try every XOR pairing and identify the hidden mask](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/animations/animation_03.html)
 
@@ -253,7 +362,12 @@ This is the main derivation of the first half of the lecture. We will keep the n
 #### What is the oracle, and why is an output register needed?
 
 Unlike Deutsch–Jozsa, Simon's $f(x)$ is a **whole $n$-bit string**, not one bit. We therefore use $n$ input qubits and $n$ output qubits. The reversible oracle is
-$$\boxed{U_f|x\rangle|y\rangle=|x\rangle|y\oplus f(x)\rangle.} \tag{5}$$
+
+$$
+\boxed{U_f|x\rangle|y\rangle=|x\rangle|y\oplus f(x)\rangle.}
+\tag{5}
+$$
+
 - $|x\rangle$: the register we want to examine (unchanged by the oracle).
 - $|y\rangle$: an auxiliary output register.
 - $y\oplus f(x)$: the bitwise XOR of the two strings, so output length is still $n$.
@@ -264,50 +378,107 @@ $$\boxed{U_f|x\rangle|y\rangle=|x\rangle|y\oplus f(x)\rangle.} \tag{5}$$
 For the explicit supplementary three-bit function from Section 3.2, compute $x_1\oplus x_2$ into one blank output wire using **two CNOTs** (controls $x_1,x_2$), copy $x_3$ into another blank output wire using one CNOT, and leave the remaining output wire at zero. That is one possible reversible oracle implementation; the professor treats $U_f$ as a supplied black box rather than requiring us to synthesize arbitrary $f$.
 
 #### Step 1: start with zeros
-$$|\Psi_0\rangle=|0^n\rangle\otimes|0^n\rangle.$$
+
+$$
+|\Psi_0\rangle=|0^n\rangle\otimes|0^n\rangle.
+$$
+
 There are **two** registers of $n$ qubits, so a total of $2n$ qubits. The notation $0^n$ means $n$ zeros (for $n=3$, `000`).
 
 #### Step 2: spread the first register over all inputs
 
 Apply $H$ to every input qubit, leaving the second register alone:
-$$|\Psi_1\rangle =\left(\frac1{\sqrt{2^n}}\sum_x|x\rangle\right)|0^n\rangle =\frac1{\sqrt{2^n}}\sum_x|x\rangle|0^n\rangle. \tag{6}$$
-**Why the coefficient?** All $2^n$ inputs have the same amplitude $1/\sqrt\lbrace 2^n\rbrace $, and the total probability is $2^n(1/2^n)=1$.
+
+$$
+|\Psi_1\rangle
+=\left(\frac1{\sqrt{2^n}}\sum_x|x\rangle\right)|0^n\rangle
+=\frac1{\sqrt{2^n}}\sum_x|x\rangle|0^n\rangle.
+\tag{6}
+$$
+
+**Why the coefficient?** All $2^n$ inputs have the same amplitude $1/\sqrt{2^n}$, and the total probability is $2^n(1/2^n)=1$.
 
 #### Step 3: call the oracle once
 
 Each term $|x\rangle|0^n\rangle$ becomes $|x\rangle|f(x)\rangle$. Since a quantum gate is linear, it works term by term:
-$$|\Psi_2\rangle=U_f|\Psi_1\rangle =\frac1{\sqrt{2^n}}\sum_x|x\rangle|f(x)\rangle. \tag{7}$$
+
+$$
+|\Psi_2\rangle=U_f|\Psi_1\rangle
+=\frac1{\sqrt{2^n}}\sum_x|x\rangle|f(x)\rangle.
+\tag{7}
+$$
+
 The first and second registers are now correlated. For example, under $s=110$, the terms $|000\rangle|000\rangle$ and $|110\rangle|000\rangle$ both carry the same output string.
 
 #### Step 4: measure the output register
 
 Suppose the output measurement reads $f(x_0)$. By the promise, only two input strings could have produced it: $x_0$ and $x_0\oplus s$. Every other term is removed by the measurement. The **normalized** state of the input register becomes
-$$\boxed{|\Psi_3\rangle=\frac{|x_0\rangle+|x_0\oplus s\rangle}{\sqrt2}.} \tag{8}$$
-**Why $1/\sqrt2$?** Before normalization, each survivor had amplitude $1/\sqrt\lbrace 2^n\rbrace $. The measurement selects one particular output (probability $2/2^n$). Conditional on that outcome, the remaining two equally likely inputs each need probability $1/2$, hence amplitude $1/\sqrt2$. We do **not** learn $x_0$ itself from measuring the output, only the shared function value. The two input alternatives remain in superposition.
+
+$$
+\boxed{|\Psi_3\rangle=\frac{|x_0\rangle+|x_0\oplus s\rangle}{\sqrt2}.}
+\tag{8}
+$$
+
+**Why $1/\sqrt2$?** Before normalization, each survivor had amplitude $1/\sqrt{2^n}$. The measurement selects one particular output (probability $2/2^n$). Conditional on that outcome, the remaining two equally likely inputs each need probability $1/2$, hence amplitude $1/\sqrt2$. We do **not** learn $x_0$ itself from measuring the output, only the shared function value. The two input alternatives remain in superposition.
 
 **Professor's example:** with $s=110$, the input may collapse to $(|001\rangle+|111\rangle)/\sqrt2$. If you measure the first register *now*, you get either `001` or `111`. Neither result by itself tells you $s$. So the algorithm does something different: another Hadamard layer.
 
 #### Step 5: apply Hadamards to the input register
 
 Use Equation (1) on each of the two terms:
-$$H^{\otimes n}|\Psi_3\rangle =\frac1{\sqrt2}\left(H^{\otimes n}|x_0\rangle+ H^{\otimes n}|x_0\oplus s\rangle\right).$$
+
+$$
+H^{\otimes n}|\Psi_3\rangle
+=\frac1{\sqrt2}\left(H^{\otimes n}|x_0\rangle+
+H^{\otimes n}|x_0\oplus s\rangle\right).
+$$
+
 Expand both with the Hadamard rule:
-$$=\frac1{\sqrt{2\cdot2^n}}\sum_z\left[ (-1)^{x_0\cdot z}+(-1)^{(x_0\oplus s)\cdot z} \right]|z\rangle. \tag{9}$$
+
+$$
+=\frac1{\sqrt{2\cdot2^n}}\sum_z\left[
+(-1)^{x_0\cdot z}+(-1)^{(x_0\oplus s)\cdot z}
+\right]|z\rangle.
+\tag{9}
+$$
+
 **Key property of the binary dot product:**
-$$(x_0\oplus s)\cdot z=(x_0\cdot z+s\cdot z)\bmod2.$$
+
+$$
+(x_0\oplus s)\cdot z=(x_0\cdot z+s\cdot z)\bmod2.
+$$
+
 Therefore the second sign can be factored:
-$$(-1)^{(x_0\oplus s)\cdot z} =(-1)^{x_0\cdot z}(-1)^{s\cdot z}.$$
+
+$$
+(-1)^{(x_0\oplus s)\cdot z}
+=(-1)^{x_0\cdot z}(-1)^{s\cdot z}.
+$$
+
 Substitute it into Equation (9):
-$$\boxed{|\Psi_4\rangle= \frac1{\sqrt{2^{n+1}}}\sum_z (-1)^{x_0\cdot z}\left[1+(-1)^{s\cdot z}\right]|z\rangle.} \tag{10}$$
+
+$$
+\boxed{|\Psi_4\rangle=
+\frac1{\sqrt{2^{n+1}}}\sum_z
+(-1)^{x_0\cdot z}\left[1+(-1)^{s\cdot z}\right]|z\rangle.}
+\tag{10}
+$$
+
 This is the crucial expression. Work out the two cases instead of jumping to the conclusion:
 
-| Condition | Value of $(-1)^\lbrace s\cdot z\rbrace $ | Bracket $1+(-1)^\lbrace s\cdot z\rbrace $ | Resulting amplitude |
+| Condition | Value of $(-1)^{s\cdot z}$ | Bracket $1+(-1)^{s\cdot z}$ | Resulting amplitude |
 |---|---:|---:|---|
-| $s\cdot z=0$ | $+1$ | $2$ | $\pm2/\sqrt\lbrace 2^\lbrace n+1\rbrace \rbrace =\pm1/\sqrt\lbrace 2^\lbrace n-1\rbrace \rbrace $ |
+| $s\cdot z=0$ | $+1$ | $2$ | $\pm2/\sqrt{2^{n+1}}=\pm1/\sqrt{2^{n-1}}$ |
 | $s\cdot z=1$ | $-1$ | $0$ | exactly zero |
 
-The sign $\pm$ in surviving amplitudes depends on $x_0\cdot z$, but their **squared magnitudes** are all $1/2^\lbrace n-1\rbrace $. Therefore:
-$$\boxed{\mathrm{Every final measurement returns a uniformly random}}z \text{ satisfying }s\cdot z=0.} \tag{11}$$
+The sign $\pm$ in surviving amplitudes depends on $x_0\cdot z$, but their **squared magnitudes** are all $1/2^{n-1}$. Therefore:
+
+$$
+\boxed{\text{Every final measurement returns a uniformly random }z
+\text{ satisfying }s\cdot z=0.}
+\tag{11}
+$$
+
 **What was the quantum gain?** Instead of looking for two inputs with the same $f(x)$, interference gives a linear equation about their hidden relationship.
 
 ![Simon's complete quantum circuit, including the measurement of the output register](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/images/diagram_04.svg)
@@ -325,7 +496,12 @@ $$\boxed{\mathrm{Every final measurement returns a uniformly random}}z \text{ sa
 #### Why exactly half of the $z$ strings survive
 
 For any nonzero $s$, find a position where $s_i=1$. Choose **all other $n-1$ bits of $z$** freely. The equation $s\cdot z=0$ then fixes the selected bit $z_i$ uniquely: set it so that the overall parity is even. There are two choices for each of the other $n-1$ positions, hence
-$$\boxed{\#\{z:s\cdot z=0\}=2^{n-1}.} \tag{12}$$
+
+$$
+\boxed{\#\{z:s\cdot z=0\}=2^{n-1}.}
+\tag{12}
+$$
+
 **Supplementary 4-bit example based on the professor's argument:** let $s=1011$ and $z=?b_2b_3b_4$. Then $s\cdot z=z_1\oplus z_3\oplus z_4$, so $z_1=z_3\oplus z_4$. The other three bits can be chosen in $2^3=8$ ways and each choice determines the first bit.
 
 #### Detailed three-bit measurement table ($s=110$)
@@ -343,7 +519,7 @@ Here $s\cdot z=z_1\oplus z_2$ because the third bit of $s$ is zero.
 | 110 | 0 | Yes | 1/4 |
 | 111 | 0 | Yes | 1/4 |
 
-For example, if $x_0=001$ and $z=111$, then $x_0\cdot z=1$, $s\cdot z=0$, and Equation (10) gives amplitude $-2/4=-1/2$ (here $n=3$, so $\sqrt\lbrace 2^\lbrace n+1\rbrace \rbrace =4$). Its probability is $1/4$. If $z=101$, then $s\cdot z=1$; the two contributions cancel regardless of $x_0$.
+For example, if $x_0=001$ and $z=111$, then $x_0\cdot z=1$, $s\cdot z=0$, and Equation (10) gives amplitude $-2/4=-1/2$ (here $n=3$, so $\sqrt{2^{n+1}}=4$). Its probability is $1/4$. If $z=101$, then $s\cdot z=1$; the two contributions cancel regardless of $x_0$.
 
 **Common mistakes:** (i) treating a coefficient of $-1/2$ as probability $-1/2$; the probability is $1/4$; (ii) claiming the output measurement gives the mask $s$; it gives a value of $f$; (iii) omitting normalization so the resulting probabilities do not sum to 1; (iv) believing $x_0$ determines which outcomes are possible; it only affects their signs, not the support.
 
@@ -360,35 +536,64 @@ For example, if $x_0=001$ and $z=111$, then $x_0\cdot z=1$, $s\cdot z=0$, and Eq
 **Intuition before the mathematics.** Every run produces a clue, but some clues are repetitive. Imagine learning a password with questions like “is the first bit zero?” and later receiving “the first bit plus the second bit is zero.” Together those say something new. But if you already knew both bits were zero, hearing “their sum is zero” adds nothing.
 
 A run returns $z$ and therefore an equation
-$$z_1s_1\oplus z_2s_2\oplus\cdots\oplus z_ns_n=0. \tag{13}$$
-All the $z_i$ are known; the $s_i$ are unknown. The arithmetic is over $\mathrm\lbrace GF\rbrace (2)$, meaning the numbers $0,1$ with XOR as addition. This is just linear algebra with a two-value number system.
+
+$$
+z_1s_1\oplus z_2s_2\oplus\cdots\oplus z_ns_n=0.
+\tag{13}
+$$
+
+All the $z_i$ are known; the $s_i$ are unknown. The arithmetic is over $\mathrm{GF}(2)$, meaning the numbers $0,1$ with XOR as addition. This is just linear algebra with a two-value number system.
 
 #### A complete worked solution for $n=3$
 
 Suppose repeated valid measurements give the **independent** clues
-$$z^{(1)}=001,\qquad z^{(2)}=110.$$
-For $z^\lbrace (1)\rbrace $, Equation (13) reads
-$$0s_1\oplus0s_2\oplus1s_3=0 \quad\Rightarrow\quad s_3=0.$$
-For $z^\lbrace (2)\rbrace $, it reads
-$$1s_1\oplus1s_2\oplus0s_3=0 \quad\Rightarrow\quad s_1\oplus s_2=0,$$
+
+$$
+z^{(1)}=001,\qquad z^{(2)}=110.
+$$
+
+For $z^{(1)}$, Equation (13) reads
+
+$$
+0s_1\oplus0s_2\oplus1s_3=0
+\quad\Rightarrow\quad s_3=0.
+$$
+
+For $z^{(2)}$, it reads
+
+$$
+1s_1\oplus1s_2\oplus0s_3=0
+\quad\Rightarrow\quad s_1\oplus s_2=0,
+$$
+
 which means $s_1=s_2$. Combining both conditions gives two candidates: $000$ and $110$. But the Simon promise tells us $s\neq000$, so **the secret must be $s=110$**.
 
 **Why only two independent clues?** In three bits, each independent homogeneous equation typically cuts the candidate set in half. With $n-1$ independent equations, the solution space has dimension one: it contains $000$ and one nonzero candidate. The promise selects the latter. The professor describes needing “about $n$” clues; precisely, **$n-1$ independent clues suffice** in the nonzero-secret version.
 
 #### What counts as a *new* clue?
 
-Suppose your first two measurements are $z^\lbrace (1)\rbrace =1000$ and $z^\lbrace (2)\rbrace =0100$. You now know $s_1=0$ and $s_2=0$. If the next measurement is $1100$, its equation is $s_1\oplus s_2=0$, which follows from the first two equations. It is **dependent**, not new information.
+Suppose your first two measurements are $z^{(1)}=1000$ and $z^{(2)}=0100$. You now know $s_1=0$ and $s_2=0$. If the next measurement is $1100$, its equation is $s_1\oplus s_2=0$, which follows from the first two equations. It is **dependent**, not new information.
 
 The **span** of $r$ independent strings consists of all XOR combinations of those strings. Each coefficient is either 0 (leave this string out) or 1 (include it), yielding exactly $2^r$ distinct sums. A new measurement is useful only if it lies **outside** the current span; otherwise it repeats information already present.
 
-For $s\neq0$, the valid $z$'s live in a space of size $2^\lbrace n-1\rbrace $. If we have $r$ independent clues, $2^r$ valid strings are in their span. Thus the next uniformly random valid sample adds new information with probability
-$$\boxed{P(\text{new clue}\mid\text{rank }r)=1-\frac{2^r}{2^{n-1}} =1-2^{r-(n-1)}.} \tag{14}$$
+For $s\neq0$, the valid $z$'s live in a space of size $2^{n-1}$. If we have $r$ independent clues, $2^r$ valid strings are in their span. Thus the next uniformly random valid sample adds new information with probability
+
+$$
+\boxed{P(\text{new clue}\mid\text{rank }r)=1-\frac{2^r}{2^{n-1}}
+=1-2^{r-(n-1)}.}
+\tag{14}
+$$
+
 For example, if $n=4$, the valid space has $2^3=8$ strings. With one independent clue, its span has two strings (the zero string and that clue), so the next sample is new with probability $1-2/8=3/4$. With two independent clues, the span has four strings, so the next has probability $1-4/8=1/2$. This is why a few extra runs are helpful.
 
 #### Gaussian elimination: what the classical computer does
 
 Collect the measured $z$'s as rows of a matrix $M$. Find a nonzero vector $s$ satisfying
-$$Ms=0\pmod2.$$
+
+$$
+Ms=0\pmod2.
+$$
+
 A legal row operation is to XOR one row into another; it preserves the solution set. Keep removing redundant rows until the matrix has independent rows. If its rank reaches $n-1$, the nonzero null-space solution is unique. After recovering a candidate, you can validate the promise with an additional oracle test if desired (for example, check that $f(0^n)=f(s)$); oracle access and the promise are still required for such validation.
 
 **Why this is a hybrid quantum/classical algorithm:** the quantum device supplies the equations; an ordinary laptop solves them. This is a recurring pattern in quantum algorithms: use the quantum computer for what produces useful information, then do inexpensive classical post-processing.
@@ -396,10 +601,14 @@ A legal row operation is to XOR one row into another; it preserves the solution 
 #### How many repetitions are enough?
 
 A simple high-probability result discussed by the professor is that after
-$$m=n-1+k\quad\text{independent runs},$$
-the probability of having **enough independent information** is at least approximately $1-2^\lbrace -k\rbrace $; a standard union-bound proof gives the precise lower bound $1-2^\lbrace -k\rbrace $ (or slightly better). So when $k=10$, the success probability is at least $1-1/1024\approx99.90\%$. Note that the **runs are independent samples**, not necessarily independent equations; finding independence is precisely the task.
 
-**Supplementary explanation of this bound:** Imagine any nonzero vector $t$ distinct from $s$. The chance that one uniformly sampled valid $z$ also satisfies $t\cdot z=0$ is $1/2$ if $t$ is not the secret direction. After $m$ runs that chance is $2^\lbrace -m\rbrace $. There are at most $2^\lbrace n-1\rbrace -1$ distinct competing directions to rule out after accounting for the valid subspace. Adding these failure probabilities (the *union bound*) gives less than $2^\lbrace n-1\rbrace 2^\lbrace -m\rbrace =2^\lbrace -k\rbrace $. The extra $k$ samples make accidental ambiguities unlikely.
+$$
+m=n-1+k\quad\text{independent runs},
+$$
+
+the probability of having **enough independent information** is at least approximately $1-2^{-k}$; a standard union-bound proof gives the precise lower bound $1-2^{-k}$ (or slightly better). So when $k=10$, the success probability is at least $1-1/1024\approx99.90\%$. Note that the **runs are independent samples**, not necessarily independent equations; finding independence is precisely the task.
+
+**Supplementary explanation of this bound:** Imagine any nonzero vector $t$ distinct from $s$. The chance that one uniformly sampled valid $z$ also satisfies $t\cdot z=0$ is $1/2$ if $t$ is not the secret direction. After $m$ runs that chance is $2^{-m}$. There are at most $2^{n-1}-1$ distinct competing directions to rule out after accounting for the valid subspace. Adding these failure probabilities (the *union bound*) gives less than $2^{n-1}2^{-m}=2^{-k}$. The extra $k$ samples make accidental ambiguities unlikely.
 
 ![Rows, XOR elimination, rank and one-dimensional null space](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/images/diagram_05.svg)
 
@@ -436,13 +645,34 @@ Do not confuse **query complexity** with a claim that every implementation is ex
 **Simple explanation.** Suppose you tell a friend where a point is using east and north. Your friend uses two diagonal directions. You both describe the **same physical point**, but the pairs of numbers differ. That is a change of basis.
 
 For one qubit, the first basis consists of $|0\rangle$ and $|1\rangle$; the alternative basis consists of $|+\rangle$ and $|-\rangle$. A state written in the computational basis is
-$$|g\rangle=\alpha|0\rangle+\beta|1\rangle.$$
+
+$$
+|g\rangle=\alpha|0\rangle+\beta|1\rangle.
+$$
+
 From Section 2.3,
-$$|0\rangle=\frac{|+\rangle+|-\rangle}{\sqrt2},\qquad |1\rangle=\frac{|+\rangle-|-\rangle}{\sqrt2}.$$
+
+$$
+|0\rangle=\frac{|+\rangle+|-\rangle}{\sqrt2},\qquad
+|1\rangle=\frac{|+\rangle-|-\rangle}{\sqrt2}.
+$$
+
 Substitute these expressions for $|0\rangle$ and $|1\rangle$:
-$$|g\rangle= \alpha\frac{|+\rangle+|-\rangle}{\sqrt2} +\beta\frac{|+\rangle-|-\rangle}{\sqrt2}.$$
+
+$$
+|g\rangle=
+\alpha\frac{|+\rangle+|-\rangle}{\sqrt2}
++\beta\frac{|+\rangle-|-\rangle}{\sqrt2}.
+$$
+
 Collect the $|+\rangle$ and $|-\rangle$ terms:
-$$\boxed{|g\rangle=\underbrace{\frac{\alpha+\beta}{\sqrt2}}_{\alpha'}|+\rangle +\underbrace{\frac{\alpha-\beta}{\sqrt2}}_{\beta'}|-\rangle.} \tag{15}$$
+
+$$
+\boxed{|g\rangle=\underbrace{\frac{\alpha+\beta}{\sqrt2}}_{\alpha'}|+\rangle
++\underbrace{\frac{\alpha-\beta}{\sqrt2}}_{\beta'}|-\rangle.}
+\tag{15}
+$$
+
 **Every symbol:** $\alpha,\beta$ are the old coordinates, $\alpha',\beta'$ are the new coordinates, and $1/\sqrt2$ comes from the normalized basis vectors. The **physical state is identical** on both sides. We did not operate on the qubit; we only rewrote it.
 
 **Supplementary numerical example:** start with $|g\rangle=|0\rangle$, so $\alpha=1,\beta=0$. Then $\alpha'=1/\sqrt2$, $\beta'=1/\sqrt2$. Thus $|0\rangle=(|+\rangle+|-\rangle)/\sqrt2$. If instead $|g\rangle=|+\rangle$, its $+/-$ coordinates are $(1,0)$: it lies exactly along the $+$ basis direction.
@@ -457,9 +687,20 @@ Two related statements must be kept separate:
 Why do the same numbers appear? Because $H$ maps the $+/-$ basis to the computational basis. This lets us measure $+/-$-basis information using a Hadamard followed by ordinary computational-basis measurement.
 
 **Two-qubit version.** The four new basis states are
-$$|++\rangle,\quad|+-\rangle,\quad|-+\rangle,\quad|--\rangle.$$
+
+$$
+|++\rangle,\quad|+-\rangle,\quad|-+\rangle,\quad|--\rangle.
+$$
+
 Expand one completely:
-$$|+-\rangle =\frac{|0\rangle+|1\rangle}{\sqrt2}\otimes \frac{|0\rangle-|1\rangle}{\sqrt2} =\frac{|00\rangle-|01\rangle+|10\rangle-|11\rangle}{2}.$$
+
+$$
+|+-\rangle
+=\frac{|0\rangle+|1\rangle}{\sqrt2}\otimes
+ \frac{|0\rangle-|1\rangle}{\sqrt2}
+=\frac{|00\rangle-|01\rangle+|10\rangle-|11\rangle}{2}.
+$$
+
 All four form an **orthonormal basis**: every state has norm 1 and distinct basis vectors have inner product zero. For example $\langle+|-\rangle=(1-1)/2=0$, and therefore $\langle++|+-\rangle=\langle+|+\rangle\langle+|-\rangle=1\cdot0=0$.
 
 ![The same qubit state described in the computational and Hadamard bases](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/images/diagram_06.svg)
@@ -487,46 +728,123 @@ All four form an **orthonormal basis**: every state has norm 1 and distinct basi
 ### 3.7 The multi-qubit Fourier/Hadamard basis
 
 For $n$ qubits, there are $2^n$ computational basis states $|x\rangle$. The professor introduces another set of $2^n$ states, indexed by a bit string $\gamma$:
-$$\boxed{|F_\gamma\rangle=H^{\otimes n}|\gamma\rangle =\frac1{\sqrt{2^n}}\sum_{x\in\{0,1\}^n}(-1)^{\gamma\cdot x}|x\rangle.} \tag{16}$$
-Here $\gamma$ labels **which plus/minus basis vector** is being considered: for every 0 in $\gamma$, use $|+\rangle$; for every 1, use $|-\rangle$. Thus
-$$\gamma=001\quad\Longrightarrow\quad |F_{001}\rangle=|++-\rangle.$$
-**Derive the sign pattern by hand** rather than memorizing it:
-$$|++-\rangle =\frac1{\sqrt8}(|0\rangle+|1\rangle) \otimes(|0\rangle+|1\rangle) \otimes(|0\rangle-|1\rangle).$$
-The first and second factors contribute a $+1$ sign whether their bit is 0 or 1. The last factor contributes $+1$ if $x_3=0$ and $-1$ if $x_3=1$. Therefore
-$$|F_{001}\rangle=\frac1{\sqrt8}\big( |000\rangle-|001\rangle+|010\rangle-|011\rangle +|100\rangle-|101\rangle+|110\rangle-|111\rangle \big).$$
-This is precisely the pattern $(-1)^\lbrace 001\cdot x\rbrace =(-1)^\lbrace x_3\rbrace $. For $\gamma=101$, the signs instead depend on the parity $x_1\oplus x_3$. Each $|F_\gamma\rangle$ has **all $2^n$ computational basis components** with equal magnitudes and a structured pattern of signs.
 
-**Why is it a basis?** $H$ is unitary, so applying $H^\lbrace \otimes n\rbrace $ to the orthonormal set $\\lbrace |\gamma\rangle\\rbrace $ produces another orthonormal set $\\lbrace |F_\gamma\rangle\\rbrace $. Thus any $n$-qubit vector can be expressed uniquely in either basis.
+$$
+\boxed{|F_\gamma\rangle=H^{\otimes n}|\gamma\rangle
+=\frac1{\sqrt{2^n}}\sum_{x\in\{0,1\}^n}(-1)^{\gamma\cdot x}|x\rangle.}
+\tag{16}
+$$
+
+Here $\gamma$ labels **which plus/minus basis vector** is being considered: for every 0 in $\gamma$, use $|+\rangle$; for every 1, use $|-\rangle$. Thus
+
+$$
+\gamma=001\quad\Longrightarrow\quad
+|F_{001}\rangle=|++-\rangle.
+$$
+
+**Derive the sign pattern by hand** rather than memorizing it:
+
+$$
+|++-\rangle
+=\frac1{\sqrt8}(|0\rangle+|1\rangle)
+\otimes(|0\rangle+|1\rangle)
+\otimes(|0\rangle-|1\rangle).
+$$
+
+The first and second factors contribute a $+1$ sign whether their bit is 0 or 1. The last factor contributes $+1$ if $x_3=0$ and $-1$ if $x_3=1$. Therefore
+
+$$
+|F_{001}\rangle=\frac1{\sqrt8}\big(
+|000\rangle-|001\rangle+|010\rangle-|011\rangle
++|100\rangle-|101\rangle+|110\rangle-|111\rangle
+\big).
+$$
+
+This is precisely the pattern $(-1)^{001\cdot x}=(-1)^{x_3}$. For $\gamma=101$, the signs instead depend on the parity $x_1\oplus x_3$. Each $|F_\gamma\rangle$ has **all $2^n$ computational basis components** with equal magnitudes and a structured pattern of signs.
+
+**Why is it a basis?** $H$ is unitary, so applying $H^{\otimes n}$ to the orthonormal set $\{|\gamma\rangle\}$ produces another orthonormal set $\{|F_\gamma\rangle\}$. Thus any $n$-qubit vector can be expressed uniquely in either basis.
 
 #### Fourier coefficients are the coordinates in this new basis
 
 Start with a general state
-$$|g\rangle=\sum_{x\in\{0,1\}^n}g_x|x\rangle, \qquad\sum_x|g_x|^2=1.$$
+
+$$
+|g\rangle=\sum_{x\in\{0,1\}^n}g_x|x\rangle,
+\qquad\sum_x|g_x|^2=1.
+$$
+
 Here $g_x$ is the computational-basis amplitude of $|x\rangle$. We want numbers $\widehat g(\gamma)$ satisfying
-$$|g\rangle=\sum_\gamma\widehat g(\gamma)|F_\gamma\rangle. \tag{17}$$
+
+$$
+|g\rangle=\sum_\gamma\widehat g(\gamma)|F_\gamma\rangle.
+\tag{17}
+$$
+
 Because the new basis is orthonormal, take the inner product with $\langle F_\gamma|$ on both sides. On the right, every term vanishes except the one labeled $\gamma$. Therefore
-$$\widehat g(\gamma)=\langle F_\gamma|g\rangle.$$
+
+$$
+\widehat g(\gamma)=\langle F_\gamma|g\rangle.
+$$
+
 Insert the explicit expression of $F_\gamma$ and the original vector:
-$$\widehat g(\gamma) =\left(\frac1{\sqrt{2^n}}\sum_x(-1)^{\gamma\cdot x}\langle x|\right) \left(\sum_y g_y|y\rangle\right).$$
+
+$$
+\widehat g(\gamma)
+=\left(\frac1{\sqrt{2^n}}\sum_x(-1)^{\gamma\cdot x}\langle x|\right)
+\left(\sum_y g_y|y\rangle\right).
+$$
+
 Multiply the sums:
-$$=\frac1{\sqrt{2^n}}\sum_{x,y}(-1)^{\gamma\cdot x}g_y\langle x|y\rangle.$$
+
+$$
+=\frac1{\sqrt{2^n}}\sum_{x,y}(-1)^{\gamma\cdot x}g_y\langle x|y\rangle.
+$$
+
 Orthonormality means $\langle x|y\rangle=1$ if $x=y$, otherwise 0. Only terms with $x=y$ remain:
-$$\boxed{\widehat g(\gamma) =\frac1{\sqrt{2^n}}\sum_x(-1)^{\gamma\cdot x}g_x.} \tag{18}$$
+
+$$
+\boxed{\widehat g(\gamma)
+=\frac1{\sqrt{2^n}}\sum_x(-1)^{\gamma\cdot x}g_x.}
+\tag{18}
+$$
+
 These numbers are the **Walsh–Hadamard transform** or Fourier coefficients on the group of bit strings under XOR. They are not the original amplitudes; they are **weighted sums of the original amplitudes**, with the $+/-$ weights selected by $\gamma$.
 
 #### Concrete two-bit example, all intermediate steps
 
 Let
-$$|g\rangle=\frac{|00\rangle+|01\rangle}{\sqrt2},$$
-so $g_\lbrace 00\rbrace =1/\sqrt2$, $g_\lbrace 01\rbrace =1/\sqrt2$, $g_\lbrace 10\rbrace =0$, $g_\lbrace 11\rbrace =0$. With $n=2$, the overall factor in Equation (18) is $1/2$. Calculate each Fourier coordinate:
-$$\begin{aligned} \widehat g(00)&=\tfrac12(g_{00}+g_{01}+g_{10}+g_{11})=\tfrac1{\sqrt2},\\ \widehat g(01)&=\tfrac12(g_{00}-g_{01}+g_{10}-g_{11})=0,\\ \widehat g(10)&=\tfrac12(g_{00}+g_{01}-g_{10}-g_{11})=\tfrac1{\sqrt2},\\ \widehat g(11)&=\tfrac12(g_{00}-g_{01}-g_{10}+g_{11})=0. \end{aligned}$$
+
+$$
+|g\rangle=\frac{|00\rangle+|01\rangle}{\sqrt2},
+$$
+
+so $g_{00}=1/\sqrt2$, $g_{01}=1/\sqrt2$, $g_{10}=0$, $g_{11}=0$. With $n=2$, the overall factor in Equation (18) is $1/2$. Calculate each Fourier coordinate:
+
+$$
+\begin{aligned}
+\widehat g(00)&=\tfrac12(g_{00}+g_{01}+g_{10}+g_{11})=\tfrac1{\sqrt2},\\
+\widehat g(01)&=\tfrac12(g_{00}-g_{01}+g_{10}-g_{11})=0,\\
+\widehat g(10)&=\tfrac12(g_{00}+g_{01}-g_{10}-g_{11})=\tfrac1{\sqrt2},\\
+\widehat g(11)&=\tfrac12(g_{00}-g_{01}-g_{10}+g_{11})=0.
+\end{aligned}
+$$
+
 Therefore in the new basis the same state is
-$$|g\rangle=\frac{|F_{00}\rangle+|F_{10}\rangle}{\sqrt2}.$$
-Applying $H^\lbrace \otimes2\rbrace $ to the original state, meanwhile, produces $(|00\rangle+|10\rangle)/\sqrt2$ in the computational basis—**same coefficients**, but now represented on the computational labels after a physical operation.
+
+$$
+|g\rangle=\frac{|F_{00}\rangle+|F_{10}\rangle}{\sqrt2}.
+$$
+
+Applying $H^{\otimes2}$ to the original state, meanwhile, produces $(|00\rangle+|10\rangle)/\sqrt2$ in the computational basis—**same coefficients**, but now represented on the computational labels after a physical operation.
 
 **The professor's all-plus observation:** for $\gamma=0^n$, every weight is $+1$, so
-$$\boxed{\widehat g(0^n)=\frac1{\sqrt{2^n}}\sum_x g_x.} \tag{19}$$
-This is a normalized **sum** of the old amplitudes. The arithmetic mean would be $(1/2^n)\sum_x g_x$, so it is related to the coefficient by a factor $1/\sqrt\lbrace 2^n\rbrace $. The lecture informally calls this the “average”; the normalization matters in exact calculations. For the *uniformly normalized phase state* $g_x=(-1)^\lbrace f(x)\rbrace /\sqrt\lbrace 2^n\rbrace $, Equation (19) becomes exactly the average sign $(1/2^n)\sum_x(-1)^\lbrace f(x)\rbrace $, matching Deutsch–Jozsa.
+
+$$
+\boxed{\widehat g(0^n)=\frac1{\sqrt{2^n}}\sum_x g_x.}
+\tag{19}
+$$
+
+This is a normalized **sum** of the old amplitudes. The arithmetic mean would be $(1/2^n)\sum_x g_x$, so it is related to the coefficient by a factor $1/\sqrt{2^n}$. The lecture informally calls this the “average”; the normalization matters in exact calculations. For the *uniformly normalized phase state* $g_x=(-1)^{f(x)}/\sqrt{2^n}$, Equation (19) becomes exactly the average sign $(1/2^n)\sum_x(-1)^{f(x)}$, matching Deutsch–Jozsa.
 
 **Why does this matter?** A particular coordinate can reveal a global pattern in exponentially many amplitudes. The quantum machine manipulates those amplitudes together, but **one measurement still returns one outcome**; it cannot print all $2^n$ Fourier coefficients for free. Nor can an arbitrary classical data list be loaded into amplitudes without cost. The quantum advantage comes from the promise and how the state is prepared.
 
@@ -542,11 +860,11 @@ This is a normalized **sum** of the old amplitudes. The arithmetic mean would be
 
 .
 
-**Common mistakes:** thinking $\gamma=001$ means the state $|001\rangle$ rather than $|++-\rangle$ when used as a Fourier-basis label; forgetting the $1/\sqrt\lbrace 2^n\rbrace $ factor; calling the physical transformed state and the re-expressed original state the same *operation*; assuming amplitudes can all be read from a single experiment.
+**Common mistakes:** thinking $\gamma=001$ means the state $|001\rangle$ rather than $|++-\rangle$ when used as a Fourier-basis label; forgetting the $1/\sqrt{2^n}$ factor; calling the physical transformed state and the re-expressed original state the same *operation*; assuming amplitudes can all be read from a single experiment.
 
 **Check Your Understanding**
 
-1. What product state is $|F_\lbrace 101\rbrace \rangle$?
+1. What product state is $|F_{101}\rangle$?
 2. For $n=2$, what is $\widehat g(00)$ when $|g\rangle=|00\rangle$?
 3. Why does $\gamma=0^n$ use all positive weights?
 
@@ -566,21 +884,57 @@ For a one-bit number $b$, let $\chi(b)=(-1)^b$. Check the four possibilities:
 | 1 | 1 | 0 | +1 | (−1)(−1)=+1 |
 
 The property also works for bit strings. Fix any label $\gamma$ and define
-$$\boxed{\chi_\gamma(x)=(-1)^{\gamma\cdot x}.} \tag{20}$$
+
+$$
+\boxed{\chi_\gamma(x)=(-1)^{\gamma\cdot x}.}
+\tag{20}
+$$
+
 Then
-$$\chi_\gamma(x\oplus y) =(-1)^{\gamma\cdot(x\oplus y)} =(-1)^{\gamma\cdot x+\gamma\cdot y} =(-1)^{\gamma\cdot x}(-1)^{\gamma\cdot y} =\chi_\gamma(x)\chi_\gamma(y). \tag{21}$$
+
+$$
+\chi_\gamma(x\oplus y)
+=(-1)^{\gamma\cdot(x\oplus y)}
+=(-1)^{\gamma\cdot x+\gamma\cdot y}
+=(-1)^{\gamma\cdot x}(-1)^{\gamma\cdot y}
+=\chi_\gamma(x)\chi_\gamma(y).
+\tag{21}
+$$
+
 In the middle exponent we may add integers because $(-1)^m$ only depends on whether $m$ is even or odd. There are $2^n$ such characters, one for every mask $\gamma$. They correspond exactly to the Hadamard/Fourier basis wave patterns.
 
 #### Hidden shift $\Rightarrow$ Fourier coefficients vanish in a predictable way
 
 The professor returns to Simon's key symmetry. The two-term input state after measuring the oracle-output register was
-$$|g\rangle=\frac{|x_0\rangle+|x_0\oplus s\rangle}{\sqrt2}.$$
+
+$$
+|g\rangle=\frac{|x_0\rangle+|x_0\oplus s\rangle}{\sqrt2}.
+$$
+
 Its Fourier coefficient at label $\gamma$, using Equation (18), is
-$$\widehat g(\gamma) =\frac1{\sqrt{2^{n+1}}} \left[(-1)^{\gamma\cdot x_0}+ (-1)^{\gamma\cdot(x_0\oplus s)}\right].$$
+
+$$
+\widehat g(\gamma)
+=\frac1{\sqrt{2^{n+1}}}
+\left[(-1)^{\gamma\cdot x_0}+
+(-1)^{\gamma\cdot(x_0\oplus s)}\right].
+$$
+
 Factor using the character property:
-$$=\frac{(-1)^{\gamma\cdot x_0}}{\sqrt{2^{n+1}}} \left[1+(-1)^{\gamma\cdot s}\right].$$
+
+$$
+=\frac{(-1)^{\gamma\cdot x_0}}{\sqrt{2^{n+1}}}
+\left[1+(-1)^{\gamma\cdot s}\right].
+$$
+
 Therefore the coefficient is zero whenever $\gamma\cdot s=1$; only coordinates with $\gamma\cdot s=0$ survive. The **support** of a Fourier transform means the set of labels at which the coefficient is **nonzero**. In Simon's problem,
-$$\boxed{\operatorname{supp}(\widehat g) \subseteq\{\gamma:\gamma\cdot s=0\}.} \tag{22}$$
+
+$$
+\boxed{\operatorname{supp}(\widehat g)
+\subseteq\{\gamma:\gamma\cdot s=0\}.}
+\tag{22}
+$$
+
 For the equal two-term state, in fact every such $\gamma$ survives, so the inclusion is equality. This is the general principle highlighted by the professor: **symmetry in one description becomes a restriction on where Fourier information can appear**.
 
 **Connection to the three algorithms:**
@@ -595,7 +949,7 @@ For the equal two-term state, in fact every such $\gamma$ survives, so the inclu
 
 1. For $\gamma=0101$, which bits of $x$ influence $\chi_\gamma(x)$?
 2. Why does $\chi_\gamma(x\oplus y)=\chi_\gamma(x)\chi_\gamma(y)$ matter for Simon's algorithm?
-3. Is $H^\lbrace \otimes n\rbrace $ the general QFT for *all* kinds of integer addition?
+3. Is $H^{\otimes n}$ the general QFT for *all* kinds of integer addition?
 
 *Answers:* 1. Bits 2 and 4. 2. It factors the hidden-shift sign, exposing cancellation. 3. No: it is the Fourier transform for XOR on bit strings; the cyclic integer case needs complex phases.
 
@@ -603,20 +957,30 @@ For the equal two-term state, in fact every such $\gamma$ survives, so the inclu
 
 Consider a musical sound containing several notes. Looking at the raw amplitude over time is like staring at a wiggly line: it may be hard to identify the notes. A **Fourier transform** expresses the signal as a combination of standard waves; the strength of each wave reveals which frequencies are present.
 
-In the binary situation above, the standard waves are patterns of $+1$ and $-1$ selected by $\chi_\gamma(x)$. They are the analogs of frequencies. Changing basis extracts the corresponding coefficients $\widehat g(\gamma)$. When the algebraic structure is **XOR**, $H^\lbrace \otimes n\rbrace $ is the appropriate Fourier transform. When it is integer addition around a clock, we need different waves, built from complex-number rotations.
+In the binary situation above, the standard waves are patterns of $+1$ and $-1$ selected by $\chi_\gamma(x)$. They are the analogs of frequencies. Changing basis extracts the corresponding coefficients $\widehat g(\gamma)$. When the algebraic structure is **XOR**, $H^{\otimes n}$ is the appropriate Fourier transform. When it is integer addition around a clock, we need different waves, built from complex-number rotations.
 
 **Important qualification:** The Fourier transform does not automatically extract every property of an arbitrary unknown function with one measurement. It rearranges amplitudes in a way that can make a particular promised property easy to detect.
 
 ### 3.10 From bits to integers: modular arithmetic and $\mathbb Z_N$
 
 **Why change the arithmetic?** Simon's secret uses bitwise XOR: $1\oplus1=0$. Factoring and numerical period-finding involve adding ordinary integers. The professor therefore introduces the cyclic number system
-$$\mathbb Z_N=\{0,1,2,\ldots,N-1\},$$
+
+$$
+\mathbb Z_N=\{0,1,2,\ldots,N-1\},
+$$
+
 where addition wraps around after $N-1$. We write $(a+b)\bmod N$ for the remainder after dividing the sum by $N$.
 
 **Everyday analogy:** a 12-hour clock: after 11 comes 0 (or 12), and 10 plus 4 hours reads 2.
 
 **Professor's $N=6$ examples:**
-$$3+4=7\equiv1\pmod6; \qquad4+4=8\equiv2\pmod6; \qquad3\times5=15\equiv3\pmod6.$$
+
+$$
+3+4=7\equiv1\pmod6;
+\qquad4+4=8\equiv2\pmod6;
+\qquad3\times5=15\equiv3\pmod6.
+$$
+
 The $\equiv$ sign means “has the same remainder modulo.” **Step-by-step:** 7 divided by 6 leaves remainder 1; 8 divided by 6 leaves remainder 2; 15 divided by 6 leaves remainder 3. No number falls outside $0,1,2,3,4,5$.
 
 For quantum registers, the lecturer focuses on $N=2^k$, so every label from 0 through $N-1$ has an exact representation using **$k$ bits**. For example, in $\mathbb Z_8$, decimal 5 corresponds to $|101\rangle$ on three qubits. The *same register* can be discussed as $|5\rangle$ when emphasizing modular arithmetic or $|101\rangle$ when emphasizing its implementation.
@@ -624,7 +988,12 @@ For quantum registers, the lecturer focuses on $N=2^k$, so every label from 0 th
 **Crucial distinction:** The group $\mathbb Z_8$ has elements 0–7 with addition modulo 8, whereas the bit-string group $\mathbb Z_2^3$ has eight three-bit strings with **bitwise XOR**. They have the **same number of labels but a different addition rule**. In the first, $3+1\equiv4\pmod8$; in the second, `011 XOR 001 = 010` (binary 2).
 
 The general state looks familiar:
-$$|\psi\rangle=\sum_{x=0}^{N-1}\alpha_x|x\rangle, \quad\sum_x|\alpha_x|^2=1.$$
+
+$$
+|\psi\rangle=\sum_{x=0}^{N-1}\alpha_x|x\rangle,
+\quad\sum_x|\alpha_x|^2=1.
+$$
+
 The difference is how we interpret labels and shifts, not the number of amplitudes.
 
 ![Bitwise XOR compared with modular arithmetic on a clock](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/images/diagram_08.svg)
@@ -639,7 +1008,7 @@ The difference is how we interpret labels and shifts, not the number of amplitud
 
 .
 
-**Common mistakes:** treating $\mathbb Z_8$ addition as XOR; assuming all arithmetic is confined to $\\lbrace 0,1\\rbrace $; confusing $N$ (number of possible integer labels) with $k=\log_2 N$ (number of qubits).
+**Common mistakes:** treating $\mathbb Z_8$ addition as XOR; assuming all arithmetic is confined to $\{0,1\}$; confusing $N$ (number of possible integer labels) with $k=\log_2 N$ (number of qubits).
 
 **Check Your Understanding**
 
@@ -652,7 +1021,12 @@ The difference is how we interpret labels and shifts, not the number of amplitud
 ### 3.11 Characters of $\mathbb Z_N$: complex roots of unity
 
 The professor asks: what replaces the $\pm1$ patterns when we use **addition modulo $N$**? We want a nonzero function $\chi:\mathbb Z_N\to\mathbb C$ with the same multiplication property:
-$$\boxed{\chi((x+y)\bmod N)=\chi(x)\chi(y).} \tag{23}$$
+
+$$
+\boxed{\chi((x+y)\bmod N)=\chi(x)\chi(y).}
+\tag{23}
+$$
+
 #### First deduction: $\chi(0)=1$
 
 Setting $x=y=0$ gives $\chi(0)=\chi(0)^2$, so $\chi(0)$ is either 0 or 1. For a **nonzero character**, it must be 1. More formally, if $\chi(0)=0$, then $\chi(x)=\chi(x+0)=\chi(x)\chi(0)=0$ for every $x$, giving only the identically zero function, which is not an allowed character.
@@ -660,34 +1034,79 @@ Setting $x=y=0$ gives $\chi(0)=\chi(0)^2$, so $\chi(0)$ is either 0 or 1. For a 
 #### Second deduction: $\chi(1)^N=1$
 
 In $\mathbb Z_N$, adding 1 to itself $N$ times returns 0. Applying the property repeatedly,
-$$\chi(0)=\chi(\underbrace{1+\cdots+1}_{N\text{ times}}) =\underbrace{\chi(1)\cdots\chi(1)}_{N\text{ factors}} =\chi(1)^N.$$
+
+$$
+\chi(0)=\chi(\underbrace{1+\cdots+1}_{N\text{ times}})
+=\underbrace{\chi(1)\cdots\chi(1)}_{N\text{ factors}}
+=\chi(1)^N.
+$$
+
 But $\chi(0)=1$, therefore
-$$\boxed{\chi(1)^N=1.} \tag{24}$$
+
+$$
+\boxed{\chi(1)^N=1.}
+\tag{24}
+$$
+
 Thus $\chi(1)$ must be an **$N$-th root of unity**: a complex number whose $N$-th power equals 1.
 
 #### What are complex roots of unity?
 
 The imaginary unit $i$ obeys $i^2=-1$. A complex number $a+bi$ can be drawn as a point $(a,b)$ in the plane. A complex number on the **unit circle** has length 1. The angle $\theta$ is represented by **Euler's formula**:
-$$\boxed{e^{i\theta}=\cos\theta+i\sin\theta.}$$
+
+$$
+\boxed{e^{i\theta}=\cos\theta+i\sin\theta.}
+$$
+
 So multiplication of unit complex numbers adds angles. If we go around a full circle, the angle changes by $2\pi$ radians (360 degrees) and we return to 1:
-$$e^{i2\pi}=\cos2\pi+i\sin2\pi=1.$$
+
+$$
+e^{i2\pi}=\cos2\pi+i\sin2\pi=1.
+$$
+
 Define the primitive $N$-th root
-$$\boxed{\omega_N=e^{2\pi i/N}.} \tag{25}$$
+
+$$
+\boxed{\omega_N=e^{2\pi i/N}.}
+\tag{25}
+$$
+
 Its $N$ distinct powers are
-$$1,\omega_N,\omega_N^2,\ldots,\omega_N^{N-1}, \quad\omega_N^N=1.$$
+
+$$
+1,\omega_N,\omega_N^2,\ldots,\omega_N^{N-1},
+\quad\omega_N^N=1.
+$$
+
 These points divide the circle into $N$ equally spaced angles. Not all roots are primitive; for example $\omega_8^2=i$ only visits four distinct points under repeated powers, yet it is still an eighth root of unity because $i^8=1$.
 
 **Supplementary numerical example: $N=4$.** The primitive root is
-$$\omega_4=e^{2\pi i/4}=e^{i\pi/2}=i.$$
+
+$$
+\omega_4=e^{2\pi i/4}=e^{i\pi/2}=i.
+$$
+
 Its powers are $1,i,-1,-i$. Multiply each by itself four times to check the root property: $1^4=1$, $i^4=1$, $(-1)^4=1$, $(-i)^4=1$. The points lie east, north, west and south on the complex unit circle.
 
 #### Every character comes from one of the roots
 
 Once $\chi(1)$ is fixed, $\chi(x)=\chi(1)^x$ because $x$ is 1 added to itself $x$ times. We have $N$ choices for $\chi(1)$, indexed by $r=0,1,\dots,N-1$:
-$$\boxed{\chi_r(x)=\omega_N^{rx}=e^{2\pi i rx/N}.} \tag{26}$$
+
+$$
+\boxed{\chi_r(x)=\omega_N^{rx}=e^{2\pi i rx/N}.}
+\tag{26}
+$$
+
 Check the defining property:
-$$\chi_r((x+y)\bmod N) =\omega_N^{r(x+y)} =\omega_N^{rx}\omega_N^{ry} =\chi_r(x)\chi_r(y).$$
-Reducing $x+y$ modulo $N$ does not change the answer because multiplying the exponent by an extra $N$ contributes $\omega_N^\lbrace rN\rbrace =1$.
+
+$$
+\chi_r((x+y)\bmod N)
+=\omega_N^{r(x+y)}
+=\omega_N^{rx}\omega_N^{ry}
+=\chi_r(x)\chi_r(y).
+$$
+
+Reducing $x+y$ modulo $N$ does not change the answer because multiplying the exponent by an extra $N$ contributes $\omega_N^{rN}=1$.
 
 **Why not just $(-1)^x$?** That is a valid character for **even** $N$, but it gives only one particular alternating pattern. We need a complete set of $N$ characters for a Fourier basis on $\mathbb Z_N$. For odd $N$, $(-1)^x$ is **not** compatible with wraparound (e.g. $x=N-1,y=1$). The complex roots produce exactly the required family.
 
@@ -706,15 +1125,38 @@ Reducing $x+y$ modulo $N$ does not change the answer because multiplying the exp
 #### The geometric cancellation identity
 
 The professor illustrates that equally spaced unit-circle arrows cancel when added. The precise identity is
-$$\boxed{\sum_{x=0}^{N-1}\omega_N^{rx} =\begin{cases} N,&r\equiv0\pmod N,\\ 0,&r\not\equiv0\pmod N. \end{cases}} \tag{27}$$
-**Derive it using geometric series.** Let $q=\omega_N^r$. If $r\equiv0\pmod N$, then $q=1$ and every term in $1+q+\cdots+q^\lbrace N-1\rbrace $ is 1; there are $N$ terms, so the sum is $N$.
+
+$$
+\boxed{\sum_{x=0}^{N-1}\omega_N^{rx}
+=\begin{cases}
+N,&r\equiv0\pmod N,\\
+0,&r\not\equiv0\pmod N.
+\end{cases}}
+\tag{27}
+$$
+
+**Derive it using geometric series.** Let $q=\omega_N^r$. If $r\equiv0\pmod N$, then $q=1$ and every term in $1+q+\cdots+q^{N-1}$ is 1; there are $N$ terms, so the sum is $N$.
 
 Otherwise $q\neq1$, and the series sum is
-$$S=1+q+q^2+\cdots+q^{N-1}.$$
+
+$$
+S=1+q+q^2+\cdots+q^{N-1}.
+$$
+
 Multiply by $q$:
-$$qS=q+q^2+\cdots+q^{N-1}+q^N.$$
+
+$$
+qS=q+q^2+\cdots+q^{N-1}+q^N.
+$$
+
 Subtract:
-$$S-qS=1-q^N \quad\Rightarrow\quad S(1-q)=1-q^N.$$
+
+$$
+S-qS=1-q^N
+\quad\Rightarrow\quad
+S(1-q)=1-q^N.
+$$
+
 Since $q=\omega_N^r$, $q^N=1$, so the numerator is zero. As $q\neq1$, division by $1-q$ is allowed, giving $S=0$. Geometrically the arrows might trace the complete circle once, or a smaller regular polygon repeatedly; either way their sum is zero.
 
 **Supplementary $N=8,r=2$ check:** $q=\omega_8^2=i$. The terms are $1,i,-1,-i,1,i,-1,-i$: two complete copies of a four-point polygon, summing to zero.
@@ -725,21 +1167,32 @@ Since $q=\omega_N^r$, $q^N=1$, so the numerator is zero. As $q\neq1$, division b
 
 1. What are the fourth roots of unity?
 2. Evaluate $\chi_2(3)$ for $N=4$.
-3. What is $\sum_\lbrace x=0\rbrace ^7\omega_8^\lbrace 3x\rbrace $? Why?
+3. What is $\sum_{x=0}^7\omega_8^{3x}$? Why?
 
-*Answers:* 1. $1,i,-1,-i$. 2. $\omega_4^\lbrace 6\rbrace =i^6=-1$. 3. Zero; $r=3$ is not divisible by 8.
+*Answers:* 1. $1,i,-1,-i$. 2. $\omega_4^{6}=i^6=-1$. 3. Zero; $r=3$ is not divisible by 8.
 
 ### 3.12 Preview: from Hadamard waves to the general Quantum Fourier Transform
 
 This last part is **a preview**, not a full QFT lesson. The lecture ends after deriving the characters and cancellation identity, with a promise to construct the corresponding Fourier basis and gates in the next session. The following formula is added as a bridge to that session.
 
 On the cyclic number system $\mathbb Z_N$, the natural *supplementary* transform is
-$$\boxed{\operatorname{QFT}_N|x\rangle =\frac1{\sqrt N}\sum_{y=0}^{N-1}\omega_N^{xy}|y\rangle.} \tag{28}$$
-Here $N=2^k$ can represent a register of $k$ qubits; $x$ is the input **integer label**; $y$ ranges over all output labels; $\omega_N^\lbrace xy\rbrace $ is a complex phase; and $1/\sqrt N$ normalizes the result. This construction uses the same character idea but with **complex phases** instead of just $+1/-1$. The choice of a plus sign in the exponent is one standard convention; a minus sign defines the inverse transform in another convention.
+
+$$
+\boxed{\operatorname{QFT}_N|x\rangle
+=\frac1{\sqrt N}\sum_{y=0}^{N-1}\omega_N^{xy}|y\rangle.}
+\tag{28}
+$$
+
+Here $N=2^k$ can represent a register of $k$ qubits; $x$ is the input **integer label**; $y$ ranges over all output labels; $\omega_N^{xy}$ is a complex phase; and $1/\sqrt N$ normalizes the result. This construction uses the same character idea but with **complex phases** instead of just $+1/-1$. The choice of a plus sign in the exponent is one standard convention; a minus sign defines the inverse transform in another convention.
 
 **A tiny example, just to see the new ingredient:** with $N=4$, $\omega_4=i$, and $x=1$,
-$$\operatorname{QFT}_4|1\rangle =\frac12(|0\rangle+i|1\rangle-|2\rangle-i|3\rangle).$$
-Compare this with $H^\lbrace \otimes2\rbrace |01\rangle=(|00\rangle-|01\rangle+|10\rangle-|11\rangle)/2$. Both use the same four computational labels, but the **patterns of phases differ** because the underlying addition rules differ.
+
+$$
+\operatorname{QFT}_4|1\rangle
+=\frac12(|0\rangle+i|1\rangle-|2\rangle-i|3\rangle).
+$$
+
+Compare this with $H^{\otimes2}|01\rangle=(|00\rangle-|01\rangle+|10\rangle-|11\rangle)/2$. Both use the same four computational labels, but the **patterns of phases differ** because the underlying addition rules differ.
 
 **Why it matters:** numerical *period finding* asks for a secret period in patterns such as $f(x)=f(x+r)=f(x+2r)=\cdots$, with arithmetic done on integers rather than XOR masks. Such a regularity is the kind of hidden symmetry the QFT can convert into measurable information. The professor says this is the road to **factoring**. Full period-finding, Shor's algorithm and complete QFT circuits are **not derived in this lecture**.
 
@@ -747,7 +1200,7 @@ Compare this with $H^\lbrace \otimes2\rbrace |01\rangle=(|00\rangle-|01\rangle+|
 
 ### 3.13 Where the professor stops
 
-The professor closes by emphasizing that the ideas remain the same—**hidden symmetry, characters, basis change and interference**—but the next lecture will require more comfort with complex numbers. The takeaway is not to memorize complex exponentials blindly: understand why $\omega_N^\lbrace x+y\rbrace =\omega_N^x\omega_N^y$ is the correct replacement for $(-1)^\lbrace a\oplus b\rbrace =(-1)^a(-1)^b$, and why the character patterns must respect wraparound modulo $N$.
+The professor closes by emphasizing that the ideas remain the same—**hidden symmetry, characters, basis change and interference**—but the next lecture will require more comfort with complex numbers. The takeaway is not to memorize complex exponentials blindly: understand why $\omega_N^{x+y}=\omega_N^x\omega_N^y$ is the correct replacement for $(-1)^{a\oplus b}=(-1)^a(-1)^b$, and why the character patterns must respect wraparound modulo $N$.
 
 ---
 
@@ -756,21 +1209,21 @@ The professor closes by emphasizing that the ideas remain the same—**hidden sy
 | Formula | Symbols and meaning | When to use it | Mini-example |
 |---|---|---|---|
 | $a\cdot x=\bigoplus_i a_ix_i$ | XOR parity of selected bit positions | Binary masks and Simon clues | $101\cdot110=1$ |
-| $H^\lbrace \otimes n\rbrace |x\rangle=2^\lbrace -n/2\rbrace \sum_z(-1)^\lbrace x\cdot z\rbrace |z\rangle$ | Hadamard on all $n$ qubits; parity controls sign | Expand Hadamard outputs | $H^\lbrace \otimes2\rbrace |00\rangle$: all 4 signs positive |
-| $|\psi_f\rangle=2^\lbrace -n/2\rbrace \sum_x(-1)^\lbrace f(x)\rbrace |x\rangle$ | Single-bit oracle values encoded as phases | Deutsch–Jozsa/BV | $f=0$: all positive phases |
-| $A(0^n)=2^\lbrace -n\rbrace \sum_x(-1)^\lbrace f(x)\rbrace $ | Amplitude at all zeros after the final H layer | Deutsch–Jozsa constant vs balanced | balanced $\Rightarrow A=0$ |
-| $U_f|x,y\rangle=|x,y\oplus f(x)\rangle$ | Reversible oracle with output register | Simon and other oracles | $y=0\Rightarrow$ writes $f(x)$ |
-| $|\Psi_3\rangle=(|x_0\rangle+|x_0\oplus s\rangle)/\sqrt2$ | Paired inputs after measuring oracle output | Simon's interference | $s=110,x_0=001$: pair 001/111 |
-| $P(z)=2^\lbrace -(n-1)\rbrace $ if $s\cdot z=0$, else 0 | Uniform distribution on the perpendicular subspace | Interpret Simon measurements | $n=3$: 4 possible results, each 1/4 |
+| $H^{\otimes n}\vert x\rangle=2^{-n/2}\sum_z(-1)^{x\cdot z}\vert z\rangle$ | Hadamard on all $n$ qubits; parity controls sign | Expand Hadamard outputs | $H^{\otimes2}\vert 00\rangle$: all 4 signs positive |
+| $\vert \psi_f\rangle=2^{-n/2}\sum_x(-1)^{f(x)}\vert x\rangle$ | Single-bit oracle values encoded as phases | Deutsch–Jozsa/BV | $f=0$: all positive phases |
+| $A(0^n)=2^{-n}\sum_x(-1)^{f(x)}$ | Amplitude at all zeros after the final H layer | Deutsch–Jozsa constant vs balanced | balanced $\Rightarrow A=0$ |
+| $U_f\vert x,y\rangle=\vert x,y\oplus f(x)\rangle$ | Reversible oracle with output register | Simon and other oracles | $y=0\Rightarrow$ writes $f(x)$ |
+| $\vert \Psi_3\rangle=(\vert x_0\rangle+\vert x_0\oplus s\rangle)/\sqrt2$ | Paired inputs after measuring oracle output | Simon's interference | $s=110,x_0=001$: pair 001/111 |
+| $P(z)=2^{-(n-1)}$ if $s\cdot z=0$, else 0 | Uniform distribution on the perpendicular subspace | Interpret Simon measurements | $n=3$: 4 possible results, each 1/4 |
 | $Ms=0\pmod2$ | Classical equations from measured $z$'s | Recover Simon's secret | rows 001,110 imply $s=110$ under promise |
-| $|F_\gamma\rangle=2^\lbrace -n/2\rbrace \sum_x(-1)^\lbrace \gamma\cdot x\rbrace |x\rangle$ | Hadamard/Fourier basis vector indexed by $\gamma$ | Change basis | $F_\lbrace 01\rbrace =|+-\rangle$ |
-| $\widehat g(\gamma)=2^\lbrace -n/2\rbrace \sum_x(-1)^\lbrace \gamma\cdot x\rbrace g_x$ | Normalized Fourier coefficient of amplitudes $g_x$ | Extract a parity-weighted pattern | $\widehat g(0)=\sum_xg_x/\sqrt\lbrace 2^n\rbrace $ |
-| $\chi_\gamma(x)=(-1)^\lbrace \gamma\cdot x\rbrace $ | XOR character, maps addition to multiplication | Factor hidden-shift phases | $\chi_\gamma(x\oplus s)=\chi_\gamma(x)\chi_\gamma(s)$ |
+| $\vert F_\gamma\rangle=2^{-n/2}\sum_x(-1)^{\gamma\cdot x}\vert x\rangle$ | Hadamard/Fourier basis vector indexed by $\gamma$ | Change basis | $F_{01}=\vert +-\rangle$ |
+| $\widehat g(\gamma)=2^{-n/2}\sum_x(-1)^{\gamma\cdot x}g_x$ | Normalized Fourier coefficient of amplitudes $g_x$ | Extract a parity-weighted pattern | $\widehat g(0)=\sum_xg_x/\sqrt{2^n}$ |
+| $\chi_\gamma(x)=(-1)^{\gamma\cdot x}$ | XOR character, maps addition to multiplication | Factor hidden-shift phases | $\chi_\gamma(x\oplus s)=\chi_\gamma(x)\chi_\gamma(s)$ |
 | $a+b\pmod N$ | Integer addition with wraparound | Cyclic group $\mathbb Z_N$ | $5+6=3\pmod8$ |
-| $\omega_N=e^\lbrace 2\pi i/N\rbrace $ | Primitive $N$-th root of unity | Waves in $\mathbb Z_N$ | $\omega_4=i$ |
-| $\chi_r(x)=\omega_N^\lbrace rx\rbrace $ | Character indexed by frequency $r$ | Complex Fourier basis | $\chi_2(1)=-1$ for $N=4$ |
-| $\sum_\lbrace x=0\rbrace ^\lbrace N-1\rbrace \omega_N^\lbrace rx\rbrace =N$ if $r=0$, else 0 | Roots-of-unity cancellation for $r\bmod N$ | Fourier orthogonality | $1+i-1-i=0$ |
-| $\mathrm\lbrace QFT\rbrace _N|x\rangle=N^\lbrace -1/2\rbrace \sum_y\omega_N^\lbrace xy\rbrace |y\rangle$ | **Preview**, cyclic Fourier transform | Next lecture: period finding | $N=4,x=1$: phases $1,i,-1,-i$ |
+| $\omega_N=e^{2\pi i/N}$ | Primitive $N$-th root of unity | Waves in $\mathbb Z_N$ | $\omega_4=i$ |
+| $\chi_r(x)=\omega_N^{rx}$ | Character indexed by frequency $r$ | Complex Fourier basis | $\chi_2(1)=-1$ for $N=4$ |
+| $\sum_{x=0}^{N-1}\omega_N^{rx}=N$ if $r=0$, else 0 | Roots-of-unity cancellation for $r\bmod N$ | Fourier orthogonality | $1+i-1-i=0$ |
+| $\mathrm{QFT}_N\vert x\rangle=N^{-1/2}\sum_y\omega_N^{xy}\vert y\rangle$ | **Preview**, cyclic Fourier transform | Next lecture: period finding | $N=4,x=1$: phases $1,i,-1,-i$ |
 
 ## 5. Key Concepts Summary
 
@@ -778,7 +1231,7 @@ Simon's problem hides a fixed nonzero XOR mask $s$: matching function outputs co
 
 The professor then explains **why** Hadamards were effective: they switch between two orthonormal bases and produce the Fourier coefficients of a state's amplitudes. Signed parity patterns, called **characters**, respect XOR: addition of inputs turns into multiplication of signs. This makes hidden symmetries appear as missing or surviving Fourier coefficients.
 
-For later numerical problems, addition is modulo $N$ instead of bitwise XOR. The corresponding characters are complex waves $\omega_N^\lbrace rx\rbrace $ constructed from equally spaced roots of unity. Their cancellation law will underpin the general QFT and later period-finding algorithms.
+For later numerical problems, addition is modulo $N$ instead of bitwise XOR. The corresponding characters are complex waves $\omega_N^{rx}$ constructed from equally spaced roots of unity. Their cancellation law will underpin the general QFT and later period-finding algorithms.
 
 ## 6. Glossary
 
@@ -786,7 +1239,7 @@ For later numerical problems, addition is modulo $N$ instead of bitwise XOR. The
 |---|---|---|
 | Amplitude | Complex weight of a basis state | Squared magnitude gives measurement probability |
 | Basis | Independent reference directions | Coordinates—and thus meaningful measured patterns—depend on it |
-| Computational basis | States $|0\rangle,|1\rangle$ and their bit-string products | Standard input and measurement labels |
+| Computational basis | States $\vert 0\rangle,\vert 1\rangle$ and their bit-string products | Standard input and measurement labels |
 | Hadamard gate | Converts 0/1 states into +/− combinations | Creates and reveals parity interference |
 | Tensor product | Combining separate quantum registers | Builds multi-qubit states and gates |
 | XOR | Bitwise addition modulo 2 | Defines Simon's hidden shift |
@@ -817,29 +1270,29 @@ For later numerical problems, addition is modulo $N$ instead of bitwise XOR. The
 
 The separate practice workbook contains conceptual, numerical, application and multiple-choice questions, with all worked answers in its own **Answer Key** section. It covers parity, Hadamards, oracle promises, Simon interference, Gaussian elimination, change of basis, Fourier coefficients, modular arithmetic and complex phases.
 
-[Open the practice questions and detailed solutions](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c-practice/).
+[Open the practice questions and detailed solutions](practice/practice_questions.md).
 
 ## 8. Final Revision Notes — Exam Quick Review
 
 1. **Learn the sequence:** Hadamard signs → oracle phase/symmetry → interference → measurement → classical equations → Fourier interpretation.
 2. **Binary dot product:** $a\cdot x=\bigoplus_i a_ix_i$. Always write “mod 2” when solving it.
-3. **Hadamard formula:** $H^\lbrace \otimes n\rbrace |x\rangle=2^\lbrace -n/2\rbrace \sum_z(-1)^\lbrace x\cdot z\rbrace |z\rangle$. Signs depend on parity; all immediate measurement magnitudes are equal.
+3. **Hadamard formula:** $H^{\otimes n}|x\rangle=2^{-n/2}\sum_z(-1)^{x\cdot z}|z\rangle$. Signs depend on parity; all immediate measurement magnitudes are equal.
 4. **Simon's promise:** $f(x)=f(y)$ if and only if $y=x$ or $y=x\oplus s$, $s\ne0$.
 5. **Simon's stages:** $|0,0\rangle\to\sum_x|x,0\rangle\to\sum_x|x,f(x)\rangle\to(|x_0\rangle+|x_0\oplus s\rangle)/\sqrt2\to$ Hadamard $\to z$.
-6. **The result:** only $z$ with $s\cdot z=0$ survive. There are $2^\lbrace n-1\rbrace $ such strings, each with probability $2^\lbrace -(n-1)\rbrace $.
+6. **The result:** only $z$ with $s\cdot z=0$ survive. There are $2^{n-1}$ such strings, each with probability $2^{-(n-1)}$.
 7. **Classical finish:** collect rows $z$, solve $Ms=0\pmod2$; get rank $n-1$ and discard the all-zero candidate. More runs help avoid redundant rows.
 8. **Same state, new basis:** $\alpha|0\rangle+\beta|1\rangle=((\alpha+\beta)/\sqrt2)|+\rangle+((\alpha-\beta)/\sqrt2)|-\rangle$.
-9. **Fourier coefficient:** $\widehat g(\gamma)=2^\lbrace -n/2\rbrace \sum_x(-1)^\lbrace \gamma\cdot x\rbrace g_x$. The all-zero label sums all amplitudes with positive weights.
-10. **Characters:** $\chi_\gamma(x)=(-1)^\lbrace \gamma\cdot x\rbrace $ and $\chi_\gamma(x\oplus y)=\chi_\gamma(x)\chi_\gamma(y)$.
+9. **Fourier coefficient:** $\widehat g(\gamma)=2^{-n/2}\sum_x(-1)^{\gamma\cdot x}g_x$. The all-zero label sums all amplitudes with positive weights.
+10. **Characters:** $\chi_\gamma(x)=(-1)^{\gamma\cdot x}$ and $\chi_\gamma(x\oplus y)=\chi_\gamma(x)\chi_\gamma(y)$.
 11. **Modular group:** $\mathbb Z_N$ uses ordinary addition with wraparound, **not** bitwise XOR.
-12. **Roots:** $\omega_N=e^\lbrace 2\pi i/N\rbrace $, $\chi_r(x)=\omega_N^\lbrace rx\rbrace $, and the sum of nontrivial root powers is zero.
+12. **Roots:** $\omega_N=e^{2\pi i/N}$, $\chi_r(x)=\omega_N^{rx}$, and the sum of nontrivial root powers is zero.
 13. **Next lecture:** full QFT, numerical periods, factoring. This session gives their prerequisite intuition and mathematics.
 
 ## 9. Interactive Learning — Offline Gallery
 
 | Animation | What you can change and learn |
 |---|---|
-| [01 — Hadamard amplitudes](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/animations/animation_01.html) | Starting bit string and number of qubits; verify $(-1)^\lbrace x\cdot z\rbrace $ and normalization |
+| [01 — Hadamard amplitudes](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/animations/animation_01.html) | Starting bit string and number of qubits; verify $(-1)^{x\cdot z}$ and normalization |
 | [02 — Deutsch–Jozsa and BV](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/animations/animation_02.html) | Function family and hidden string; see amplitude cancellation or selection |
 | [03 — Simon's paired inputs](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/animations/animation_03.html) | Secret mask and input; watch XOR pairings |
 | [04 — Simon's interference](/quantum-mechanics/module-06-gates-circuits-algorithms/core-algorithms-part-c/animations/animation_04.html) | Secret, measured pair and Fourier label; see addition or cancellation of amplitudes |

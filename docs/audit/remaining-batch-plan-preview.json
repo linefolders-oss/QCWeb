@@ -1,0 +1,24 @@
+{
+  "resolutions_merged_file": "C:\\Users\\nrajanna\\AppData\\Local\\Temp\\tmpp4qklg4d.json",
+  "total_operations": 64,
+  "initial_adopt_source_count": 15,
+  "initial_adopt_lesson_ids": [
+    "basic-mathematics/essence-linear-algebra/02-linear-combinations-span-and-basis-vectors",
+    "basic-mathematics/essence-linear-algebra/03-linear-transformations-and-matrices",
+    "basic-mathematics/essence-linear-algebra/04-matrix-multiplication-as-composition",
+    "basic-mathematics/essence-linear-algebra/06-the-determinant",
+    "basic-mathematics/essence-linear-algebra/07-inverse-matrices-column-space-and-null-space",
+    "basic-mathematics/essence-linear-algebra/08-nonsquare-matrices-as-transformations-between-dimensions",
+    "basic-mathematics/essence-linear-algebra/09-dot-products-and-duality",
+    "basic-mathematics/essence-linear-algebra/10-cross-products",
+    "basic-mathematics/essence-linear-algebra/11-cross-products-in-the-light-of-linear-transformations",
+    "basic-mathematics/essence-linear-algebra/12-cramers-rule-explained-geometrically",
+    "basic-mathematics/essence-linear-algebra/13-change-of-basis",
+    "basic-mathematics/essence-linear-algebra/14-eigenvectors-and-eigenvalues",
+    "basic-mathematics/essence-linear-algebra/15-a-quick-trick-for-computing-eigenvalues",
+    "basic-mathematics/essence-linear-algebra/16-abstract-vector-spaces",
+    "quantum-mechanics/module-07-gates-circuits-algorithms/core-algorithms-wrap-up-part-a-quick-revision"
+  ],
+  "non_adopt_executable_ops": [],
+  "conflicts": []
+}

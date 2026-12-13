@@ -4488,10 +4488,3 @@ The professor encourages students to try the exercises before the next lecture. 
 5. The images are $(3,0)$, $(0,2)$ and $(3,-2)$. The first is an eigenvector with eigenvalue $+1$, the second has eigenvalue $-1$, and the third changes line.
 
 *Sources. The supplied corrected transcript sets the sequence. The original TXT provides a cross-check on the spoken discussion, and the PDF provides slide references, formulas and the worked partial-measurement example. The diagrams, animations and practice questions were redrawn or written for these notes.*
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

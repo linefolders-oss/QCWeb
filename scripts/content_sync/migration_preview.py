@@ -238,6 +238,9 @@ def _convert_source_at_path(
         return body, missing_assets
 
     if profile == "module_01_placeholder":
+        # Backfilled notes are already MDX-safe page bodies; only empty notes fall back to a stub.
+        if text.strip():
+            return text.replace("\r\n", "\n").strip() + "\n", []
         title = slug.split("/")[-1]
         return f"# {title}\n\n> Placeholder topic page (module 01).\n", []
 

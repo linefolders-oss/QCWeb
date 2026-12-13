@@ -1,0 +1,37 @@
+{
+  "lesson_id": "basic-mathematics/essence-linear-algebra/01-vectors",
+  "title": null,
+  "destination_mdx": "basic-mathematics/essence-linear-algebra/01-vectors.mdx",
+  "lesson_url_path": "/basic-mathematics/essence-linear-algebra/01-vectors/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "formatting_only",
+    "linefolders_lesson_embed_markup",
+    "website_specific_components_or_imports"
+  ],
+  "recommended_decision": "adopt_linefolders_as_is",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Body parity after conversion; site keeps imports/embed wrappers.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\BasicMaths\\Essence of linear algebra\\01-Vectors\\notes\\lecture-notes.md",
+  "source_sha256": "55c132720c28956835da4e9c02b33e3194ab05ec633cdacff5c621be4287bdba",
+  "destination_sha256": "0b43c2417d960ce867a8fcc1c9fc4e61ce6664485d2e62a3ce1f847d83df6060",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\basic-mathematics__essence-linear-algebra__01-vectors\\proposed-merge.md",
+  "proposed_content_sha256": "9bb168122e55027d85462979355df85911afdd1dee3979d9734f2f62702ea591",
+  "obsidian_historical_path": null,
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.9902,
+  "word_counts": {
+    "converted_linefolders": 4524,
+    "published_mdx_body": 4561,
+    "obsidian_historical": 0
+  },
+  "sections_added_from_website": [],
+  "sections_linefolders_only": [],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "prepared_difference": 3,
+    "identical": 10
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\basic-mathematics__essence-linear-algebra__01-vectors"
+}

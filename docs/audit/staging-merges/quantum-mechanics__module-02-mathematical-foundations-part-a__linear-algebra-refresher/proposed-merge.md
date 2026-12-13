@@ -2608,8 +2608,9 @@ For an angle $\theta$ in a right-angled triangle, $\cos\theta = \dfrac{\text{sid
 To solve $\alpha + \beta = x$ and $\alpha - \beta = y$: **add** the equations to get $2\alpha = x + y$, and **subtract** them to get $2\beta = x - y$. This is used in sections 7.5 and 8.5.
 
 
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
+<!-- RECONCILIATION STAGING
+Decision: merge_useful_content_from_multiple_sources
+Most complete (heuristic): linefolders
+Categories: additional_educational_explanation_in_linefolders, additional_educational_explanation_on_website
+Merge website-only sections from published-mdx.md body; preserve LessonEmbed paths.
 -->

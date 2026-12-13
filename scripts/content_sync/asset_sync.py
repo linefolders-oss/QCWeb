@@ -49,12 +49,15 @@ def select_lesson_entries(
     *,
     module: int | None = None,
     chapter: int | None = None,
+    lesson: str | None = None,
     all_entries: bool = False,
     include_new: bool = False,
     discovery_manifest=None,
 ) -> list[ContentMapEntry]:
     if all_entries:
         entries = content_map.trackable_lesson_entries()
+    elif lesson:
+        entries = [e for e in content_map.trackable_lesson_entries() if e.slug == lesson]
     elif module is not None:
         entries = content_map.filter_module(module)
     elif chapter is not None:
@@ -79,6 +82,7 @@ def build_asset_manifest(
     project_root: Path | None = None,
     module: int | None = None,
     chapter: int | None = None,
+    lesson: str | None = None,
     all_entries: bool = False,
     include_new: bool = False,
 ) -> AssetManifest:
@@ -96,11 +100,13 @@ def build_asset_manifest(
         content_map,
         module=module,
         chapter=chapter,
+        lesson=lesson,
         all_entries=all_entries,
     )
 
-    if not all_entries and module is None and chapter is None:
-        manifest.global_conflicts.append("Specify --module, --chapter, or --all")
+    scoped = all_entries or module is not None or chapter is not None or bool(lesson)
+    if not scoped:
+        manifest.global_conflicts.append("Specify --module, --chapter, --lesson, or --all")
         return manifest
 
     # merge duplicate destinations

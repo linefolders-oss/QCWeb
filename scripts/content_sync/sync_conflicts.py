@@ -24,6 +24,7 @@ VALID_DECISIONS = frozenset(
         "website_managed",
         "approve_relocation",
         "defer",
+        "reconcile_prepared_asset",
     }
 )
 
@@ -38,6 +39,7 @@ class ConflictResolution:
     decision: str
     source_sha256: str | None = None
     destination_sha256: str | None = None
+    prepared_sha256: str | None = None
     asset_destination: str | None = None
     notes: str = ""
 
@@ -48,6 +50,7 @@ class ConflictResolution:
             decision=data["decision"],
             source_sha256=data.get("source_sha256"),
             destination_sha256=data.get("destination_sha256"),
+            prepared_sha256=data.get("prepared_sha256"),
             asset_destination=data.get("asset_destination"),
             notes=data.get("notes", ""),
         )
@@ -59,6 +62,7 @@ def resolution_entry_digest(res: ConflictResolution) -> str:
         "decision": res.decision,
         "source_sha256": res.source_sha256,
         "destination_sha256": res.destination_sha256,
+        "prepared_sha256": res.prepared_sha256,
         "asset_destination": res.asset_destination,
         "notes": res.notes,
     }

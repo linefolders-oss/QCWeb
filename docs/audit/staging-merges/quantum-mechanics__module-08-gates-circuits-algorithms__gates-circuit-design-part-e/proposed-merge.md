@@ -838,10 +838,3 @@ All tools work offline. In each, use Previous/Next to inspect intermediate stage
 | [Kicked Ising](../animations/kicked-ising.html) | Full circuit dynamics, local Bloch vectors, optional fault trajectory |
 
 **Source files:** `03 Gates & Circuit Design (Part E).txt` (complete lecture transcript), `03 Gates & Circuit Design (Part E).pdf` (12 pages, 14 numbered slides, progressive builds), and `Pasted text(7).txt` (study-package instructions). No external current claims or real-device experiments have been independently verified. The exact numeric examples and curves are independently calculated from the lecture's ideal circuit.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

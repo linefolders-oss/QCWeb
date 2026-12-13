@@ -1527,10 +1527,3 @@ These notes follow the lecture's teaching sequence and preserve the professor's 
 
 **Slides:** Relevant numbered lecture slides are identified throughout. The original PDF has 19 **physical pages** because most pages contain several incremental versions of slide images; its slide footer enumerates **31 lecture slides**. The slide numbering in these notes refers to the professor's slide-footer numbers, **not** the PDF page numbers.
 
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

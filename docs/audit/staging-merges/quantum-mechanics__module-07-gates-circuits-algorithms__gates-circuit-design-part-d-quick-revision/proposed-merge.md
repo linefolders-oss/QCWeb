@@ -42,10 +42,3 @@
 **Exam-style prompt:** Explain *why* the compiler adds SWAPs, and how SABRE can avoid some of them. You can answer by describing the five-qubit example: q4 and q0 must interact first, then q1 and q4. Moving q4 **left** helps both interactions; moving q0 **right** helps only the first. A look-ahead heuristic chooses the better move.
 
 For exercises and full worked answers, see `../notes/lecture-notes.md`, Sections 22–23.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

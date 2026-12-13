@@ -2128,8 +2128,9 @@ $$
 Geometrically, you complete a **parallelogram**, and the sum is the diagonal. Complex numbers add the same way, as you will see.
 
 
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
+<!-- RECONCILIATION STAGING
+Decision: merge_useful_content_from_multiple_sources
+Most complete (heuristic): linefolders
+Categories: additional_educational_explanation_in_linefolders, additional_educational_explanation_on_website
+Merge website-only sections from published-mdx.md body; preserve LessonEmbed paths.
 -->

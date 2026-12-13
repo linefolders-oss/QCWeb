@@ -23,10 +23,3 @@ Input $x_0$ LSB; output $\gamma_0$ MSB. For wire $x_j$ first apply $H$, then con
 $U|u\rangle=e^{2\pi i\phi}|u\rangle$, with $0\le\phi<1$. Eigenvalue has magnitude 1. Controlled-$U^m$ changes $|+\rangle|u\rangle$ to $(|0\rangle+e^{2\pi im\phi}|1\rangle)|u\rangle/\sqrt2$. $0.101_2=5/8$; multiply by 2 and discard integer turns to get $1/4$. H–CU–H yields $P(0)=\cos^2(\pi\phi)$ and $P(1)=\sin^2(\pi\phi)$. Exact bit for $\phi=0$ or 1/2. Ambiguous for general phases (e.g. 1/4 and 3/4).
 
 **Next lecture preview:** $t$ control qubits + controlled powers produce $\sum_k e^{2\pi ik\phi}|k\rangle/\sqrt{2^t}$. For exact $\phi=m/2^t$, inverse QFT yields $m$. This is not a full factoring algorithm yet.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

@@ -2163,10 +2163,3 @@ The central connections are:
 4.  Complex amplitudes carry magnitude and phase.
 5.  Absolute squares of amplitudes give measurement probabilities.
 6.  Controlled gates such as CNOT can create entanglement.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

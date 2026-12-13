@@ -1067,10 +1067,3 @@ Each file is standalone HTML, CSS and JavaScript; open it directly in a modern b
 ---
 
 **Study scope and corrections:** These notes use the supplied transcript as the primary lecture source. Original explanations and exercises are added for understanding; the professor's uncompleted QFT circuit is *not* presented as if fully taught. Transcript slips corrected here include the $f_3$ sign/orthogonality example, a spoken list of even positions that mistakenly included an odd number, missing normalization factors, and the difference between $F_N$ and $F_N^\dagger$. No slide content is attributed to a PDF because no PDF accompanied this lecture.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

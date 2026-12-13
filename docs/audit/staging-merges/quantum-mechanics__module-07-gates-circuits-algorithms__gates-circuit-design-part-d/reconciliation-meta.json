@@ -1,0 +1,39 @@
+{
+  "lesson_id": "quantum-mechanics/module-07-gates-circuits-algorithms/gates-circuit-design-part-d",
+  "title": null,
+  "destination_mdx": "quantum-mechanics/module-07-gates-circuits-algorithms/gates-circuit-design-part-d.mdx",
+  "lesson_url_path": "/quantum-mechanics/module-07-gates-circuits-algorithms/gates-circuit-design-part-d/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "formatting_only",
+    "linefolders_lesson_embed_markup",
+    "missing_images_in_linefolders",
+    "missing_images_on_website",
+    "website_specific_components_or_imports"
+  ],
+  "recommended_decision": "adopt_linefolders_as_is",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Body parity after conversion; site keeps imports/embed wrappers.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\01 Gates Circuit Design Part D\\notes\\lecture-notes.md",
+  "source_sha256": "a9b3e57cca8ad0d8a2724cad40ce1aa87d45990e7302785ead2890ec775b7240",
+  "destination_sha256": "3f3dc8881174d8fdf89d118c4afd1c0ce7b1172f4c74470e4b86a4bb87f41ab4",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\quantum-mechanics__module-07-gates-circuits-algorithms__gates-circuit-design-part-d\\proposed-merge.md",
+  "proposed_content_sha256": "9a668a33f519acb7026398b1fea449fd7aeeda3fdbf238446d30a69301868b91",
+  "obsidian_historical_path": null,
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.994,
+  "word_counts": {
+    "converted_linefolders": 8912,
+    "published_mdx_body": 8877,
+    "obsidian_historical": 0
+  },
+  "sections_added_from_website": [],
+  "sections_linefolders_only": [],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "prepared_difference": 10,
+    "identical": 3
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\quantum-mechanics__module-07-gates-circuits-algorithms__gates-circuit-design-part-d"
+}

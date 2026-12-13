@@ -7,6 +7,12 @@ from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 
+from content_sync.asset_planning import (
+    asset_blocking_conflicts,
+    assets_aligned_for_skip,
+    assets_need_file_apply,
+    assets_need_fingerprint_init,
+)
 from content_sync.asset_discovery import sha256_file
 from content_sync.asset_sync import build_asset_manifest
 from content_sync.asset_validation import validate_generated_mdx, manifest_publication_ready
@@ -253,8 +259,10 @@ def build_sync_plan(
     # Asset validation for scope
     asset_report = run_asset_preview(
         source_root=config.source.root,
+        project_root=root,
         module=module,
         chapter=chapter,
+        lesson=lesson,
         all_entries=all_entries,
         include_new=new_only,
         stage_in_memory=False,
@@ -375,16 +383,37 @@ def build_sync_plan(
             continue
 
         if classification in (CLASS_EMPTY_SOURCE, CLASS_PARTIAL_SOURCE):
-            plan.operations.append(
-                SyncOperation(
-                    SyncOpType.PROTECTED,
-                    lesson_id=entry.slug,
-                    reason="preserve published content (incomplete source)",
-                    source_sha256=source_hash,
-                    published_sha256=published_hash,
-                )
+            adopt_res = resolutions.get(entry.slug)
+            # Incomplete sources adopt only via a resolution bound to both live hashes.
+            strictly_bound = bool(
+                adopt_res
+                and adopt_res.source_sha256
+                and adopt_res.destination_sha256
+                and source_hash
+                and published_hash
+                and prepared_hash
             )
-            continue
+            if not (
+                strictly_bound
+                and resolution_allows_initial_adopt(
+                    resolutions,
+                    rec,
+                    entry.slug,
+                    source_sha256=source_hash,
+                    destination_sha256=published_hash,
+                )
+            ):
+                plan.operations.append(
+                    SyncOperation(
+                        SyncOpType.PROTECTED,
+                        lesson_id=entry.slug,
+                        reason="preserve published content (incomplete source)",
+                        source_sha256=source_hash,
+                        published_sha256=published_hash,
+                    )
+                )
+                continue
+            classification = CLASS_DIVERGENT_PROTECTED
 
         if not src or not src.is_file():
             plan.operations.append(
@@ -466,6 +495,30 @@ def build_sync_plan(
             source_sha256=source_hash,
             destination_sha256=published_hash,
         )
+        manifest = plan.asset_manifest
+        asset_conflicts = asset_blocking_conflicts(
+            manifest,
+            entry.slug,
+            rec=rec,
+            source_markdown_unchanged=not src_changed,
+        )
+        if asset_conflicts and not src_changed:
+            plan.operations.append(
+                SyncOperation(
+                    SyncOpType.CONFLICT,
+                    lesson_id=entry.slug,
+                    reason=";".join(asset_conflicts),
+                    blocking=True,
+                    source_sha256=source_hash,
+                    published_sha256=published_hash,
+                )
+            )
+            continue
+
+        assets_apply = assets_need_file_apply(manifest, entry.slug)
+        assets_init = assets_need_fingerprint_init(manifest, entry.slug, rec)
+        assets_ok = assets_aligned_for_skip(manifest, entry.slug, rec)
+
         if (
             not pending_initial_adopt
             and not src_changed
@@ -476,6 +529,8 @@ def build_sync_plan(
                 published_hash=published_hash,
                 prepared_hash=prepared_hash,
             )
+            and assets_ok
+            and not assets_init
         ):
             plan.operations.append(
                 SyncOperation(
@@ -505,6 +560,16 @@ def build_sync_plan(
         source_managed = effective_class in SOURCE_MANAGED_CLASSIFICATIONS or effective_class == CLASS_SOURCE_MANAGED
 
         if initial_adopt or source_managed:
+            if initial_adopt:
+                update_reason = "initial_adopt_source"
+            elif src_changed:
+                update_reason = "source changed"
+            elif assets_apply:
+                update_reason = "assets changed"
+            elif assets_init:
+                update_reason = "asset_fingerprint_init"
+            else:
+                update_reason = "state_alignment"
             plan.operations.append(
                 SyncOperation(
                     SyncOpType.UPDATE,
@@ -513,13 +578,7 @@ def build_sync_plan(
                     source_sha256=source_hash,
                     prepared_sha256=prepared_hash,
                     published_sha256=published_hash,
-                    reason=(
-                        "initial_adopt_source"
-                        if initial_adopt
-                        else "source changed"
-                        if src_changed
-                        else "state_alignment"
-                    ),
+                    reason=update_reason,
                 )
             )
             continue
@@ -532,5 +591,31 @@ def build_sync_plan(
                 blocking=True,
             )
         )
+
+    from content_sync.shared_asset_reconciliation import collect_unresolved_shared_asset_issues
+
+    active_lesson_ids = {
+        o.lesson_id
+        for o in plan.operations
+        if o.op_type in (SyncOpType.CREATE, SyncOpType.UPDATE)
+    }
+    shared_issues: list = []
+    if active_lesson_ids:
+        shared_issues = collect_unresolved_shared_asset_issues(
+            plan.asset_manifest,
+            resolutions,
+            scope_lesson_ids=active_lesson_ids,
+        )
+    for issue in shared_issues:
+        plan.operations.append(
+            SyncOperation(
+                SyncOpType.REQUIRES_REVIEW,
+                lesson_id=issue.owner_lesson_id,
+                reason=f"{issue.blocking_reason}:{issue.destination}",
+                blocking=True,
+            )
+        )
+    if shared_issues:
+        plan.validation_publication_ready = False
 
     return plan

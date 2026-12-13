@@ -23,7 +23,7 @@ IFRAME_BLOCK_RE = re.compile(
 )
 
 
-def normalize_single_line_display_math(text: str) -> str:
+def normalize_single_line_display_math(text: str, *, promote_inline: bool = True) -> str:
     def repl(m: re.Match[str]) -> str:
         inner = m.group(1).strip()
         if "\n" in inner or len(inner) > 220:
@@ -31,7 +31,7 @@ def normalize_single_line_display_math(text: str) -> str:
         return f"$${inner}$$"
 
     text = re.sub(r"(?<!\$)\$\$([^\n$]+?)\$\$(?!\$)", repl, text)
-    return promote_inline_math_with_braces(text)
+    return promote_inline_math_with_braces(text) if promote_inline else text
 
 
 def fix_boxed_identifier_colon(text: str) -> str:
@@ -131,9 +131,12 @@ def promote_inline_math_with_braces(text: str) -> str:
 
 
 def apply_essence_math_pipeline(text: str) -> str:
+    from content_sync.unicode_math_normalization import normalize_unicode_math_in_markdown
+
     text = shorten_hat_macros(text)
     text = fix_boxed_identifier_colon(text)
     text = fix_det_bracket_syntax(text)
+    text = normalize_unicode_math_in_markdown(text)
     text = normalize_single_line_display_math(text)
     text = tighten_display_math_fences(text)
     text = collapse_single_line_display_blocks(text)

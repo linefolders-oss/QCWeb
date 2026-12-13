@@ -64,7 +64,7 @@ class AssetManifestEntry:
     prepared_sha256: str | None = None
     destination_sha256: str | None = None
     destination_exists: bool = False
-    dependencies: list[str] = field(default_factory=list)
+    dependencies: list[dict[str, str]] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     conflicts: list[str] = field(default_factory=list)
     validation_status: str = "pending"

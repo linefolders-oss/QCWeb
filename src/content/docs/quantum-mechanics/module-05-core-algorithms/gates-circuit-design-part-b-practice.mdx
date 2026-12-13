@@ -4,10 +4,9 @@ description: "Gates & Circuit Design Part B — practice questions"
 sidebar:
   order: 5
 ---
-
 # Practice Workbook — Entanglement as a Resource
 
-**Companion to:** [Full beginner-friendly lecture notes](../notes.md)  
+**Companion to:** [Full beginner-friendly lecture notes](../Lecture_Notes.md)  
 **How to study:** First try **Part A–D**, then scroll to **Part E: Detailed Answers**. All **eight problems from the professor's slide 29** appear in **Part A**. All new exercises are labeled *Extra*.
 
 ---
@@ -19,7 +18,19 @@ sidebar:
 **P2 — Copying a known basis.** Can a single unitary copy both `|+⟩` and `|−⟩`, given a blank `|0⟩`? Write a circuit, show the intermediate states for both inputs, and explain why no-cloning does not prohibit it.
 
 **P3 — Teleportation Bell-basis expansion.** Prove that
-$$|\psi\rangle_0|\Phi^+\rangle_{12}=\frac12\left[ |\Phi^+\rangle_{01}|\psi\rangle_2 +|\Phi^-\rangle_{01}Z|\psi\rangle_2 +|\Psi^+\rangle_{01}X|\psi\rangle_2 +|\Psi^-\rangle_{01}XZ|\psi\rangle_2\right]$$
+
+
+$$
+
+|\psi\rangle_0|\Phi^+\rangle_{12}=\frac12\left[
+|\Phi^+\rangle_{01}|\psi\rangle_2
++|\Phi^-\rangle_{01}Z|\psi\rangle_2
++|\Psi^+\rangle_{01}X|\psi\rangle_2
++|\Psi^-\rangle_{01}XZ|\psi\rangle_2\right]
+
+$$
+
+
 by expanding all four terms and canceling matching terms. Assume `|ψ⟩=α|0⟩+β|1⟩`.
 
 **P4 — A non-Bell input to the decoder.** Apply Alice's CNOT-then-H decoding to `|+⟩|+⟩`. What state do you get before measurement, and what are the possible measurement outcomes and probabilities?
@@ -31,7 +42,15 @@ by expanding all four terms and canceling matching terms. Assume `|ψ⟩=α|0⟩
 **P7 — Change CHSH strategy.** Alice uses the lecture's angles `A₀=0`, `A₁=π/4`, but Bob now **copies Alice's angles**: `B₀=0`, `B₁=π/4`. Calculate the average CHSH winning probability under uniform inputs.
 
 **P8 — Prove the correlation formula.** For `|Φ+⟩` and real-plane projective measurements at angles `φA`, `φB`, derive
-$$P(\text{same answer})=\cos^2(\varphi_A-\varphi_B).$$
+
+
+$$
+
+P(\text{same answer})=\cos^2(\varphi_A-\varphi_B).
+
+$$
+
+
 Use the states `|v₀(φ)⟩=cosφ|0⟩+sinφ|1⟩` and `|v₁(φ)⟩=−sinφ|0⟩+cosφ|1⟩`.
 
 ---
@@ -171,11 +190,39 @@ D. 100%.
 ### P1 — CNOT acting on `|−⟩|0⟩`
 
 First, the definition: `|−⟩=(|0⟩−|1⟩)/√2`. Combine with blank `|0⟩`:
-$$|−\rangle|0\rangle=\frac{|00\rangle-|10\rangle}{\sqrt2}.$$
+
+
+$$
+
+|-\rangle|0\rangle=\frac{|00\rangle-|10\rangle}{\sqrt2}.
+
+$$
+
+
 CNOT leaves `00` alone but changes `10→11`:
-$$\mathrm{CNOT}|−0\rangle=\frac{|00\rangle-|11\rangle}{\sqrt2}=|\Phi^-\rangle.$$
+
+
+$$
+
+\mathrm{CNOT}|-0\rangle=\frac{|00\rangle-|11\rangle}{\sqrt2}=|\Phi^-\rangle.
+
+$$
+
+
 A true duplicated product would be:
-$$\begin{aligned} |−\rangle|−\rangle &=\frac12(|0\rangle-|1\rangle)(|0\rangle-|1\rangle)\\ &=\frac12(|00\rangle-|01\rangle-|10\rangle+|11\rangle). \end{aligned}$$
+
+
+$$
+
+\begin{aligned}
+|-\rangle|-\rangle
+&=\frac12(|0\rangle-|1\rangle)(|0\rangle-|1\rangle)\\
+&=\frac12(|00\rangle-|01\rangle-|10\rangle+|11\rangle).
+\end{aligned}
+
+$$
+
+
 The actual state has **only two terms** and is entangled; the desired state has **four terms** and is a product state. Therefore **not a copy**.
 
 ### P2 — Copying plus/minus states using a single unitary
@@ -183,15 +230,39 @@ The actual state has **only two terms** and is entangled; the desired state has 
 Because `⟨+|−⟩=(1−1)/2=0`, these two states are orthogonal. Use **H on the input; CNOT into blank; H on both outputs**.
 
 For plus:
-$$|+\rangle|0\rangle\xrightarrow{H\otimes I}|00\rangle \xrightarrow{\mathrm{CNOT}}|00\rangle \xrightarrow{H\otimes H}|++\rangle.$$
+
+
+$$
+
+|+\rangle|0\rangle\xrightarrow{H\otimes I}|00\rangle
+\xrightarrow{\mathrm{CNOT}}|00\rangle
+\xrightarrow{H\otimes H}|++\rangle.
+
+$$
+
+
 For minus:
-$$|−\rangle|0\rangle\xrightarrow{H\otimes I}|10\rangle \xrightarrow{\mathrm{CNOT}}|11\rangle \xrightarrow{H\otimes H}|--\rangle.$$
+
+
+$$
+
+|-\rangle|0\rangle\xrightarrow{H\otimes I}|10\rangle
+\xrightarrow{\mathrm{CNOT}}|11\rangle
+\xrightarrow{H\otimes H}|--\rangle.
+
+$$
+
+
 This is not a universal unknown-state cloner. It is a copier built for **one specified orthogonal basis**.
 
 ### P3 — Prove the Bell-basis teleportation identity
 
 The four bracketed terms expand as follows (wire order `q₀q₁q₂`):
-$$\begin{aligned}
+
+
+$$
+
+\begin{aligned}
 |\Phi^+\rangle|\psi\rangle
 &=\frac1{\sqrt2}(\alpha|000\rangle+\beta|001\rangle+\alpha|110\rangle+\beta|111\rangle),\\
 |\Phi^-\rangle Z|\psi\rangle
@@ -200,27 +271,82 @@ $$\begin{aligned}
 &=\frac1{\sqrt2}(\beta|010\rangle+\alpha|011\rangle+\beta|100\rangle+\alpha|101\rangle),\\
 |\Psi^-\rangle XZ|\psi\rangle
 &=\frac1{\sqrt2}(-\beta|010\rangle+\alpha|011\rangle+\beta|100\rangle-\alpha|101\rangle).
-\end{aligned}$$
+\end{aligned}
+
+$$
+
+
 Add term by term. For example, coefficient of `|001⟩` is `β−β=0`; coefficient of `|110⟩` is `α−α=0`; similarly `|010⟩` and `|101⟩` disappear. Coefficients of `|000⟩`, `|011⟩`, `|100⟩`, `|111⟩` become `2α`, `2α`, `2β`, `2β`, respectively. Multiply the total by `1/2`:
-$$\frac{2\alpha|000\rangle+2\alpha|011\rangle+2\beta|100\rangle+2\beta|111\rangle}{2\sqrt2} =\frac{\alpha|000\rangle+\alpha|011\rangle+\beta|100\rangle+\beta|111\rangle}{\sqrt2}.$$
+
+
+$$
+
+\frac{2\alpha|000\rangle+2\alpha|011\rangle+2\beta|100\rangle+2\beta|111\rangle}{2\sqrt2}
+=\frac{\alpha|000\rangle+\alpha|011\rangle+\beta|100\rangle+\beta|111\rangle}{\sqrt2}.
+
+$$
+
+
 Factor the top/input qubit and the Bell half-pair back out:
-$$=(\alpha|0\rangle+\beta|1\rangle)\frac{|00\rangle+|11\rangle}{\sqrt2} =|\psi\rangle|\Phi^+\rangle.$$
+
+
+$$
+
+=(\alpha|0\rangle+\beta|1\rangle)\frac{|00\rangle+|11\rangle}{\sqrt2}
+=|\psi\rangle|\Phi^+\rangle.
+
+$$
+
+
 Every term cancels or combines correctly, so the identity is proved.
 
 ### P4 — Decoder acting on `|+⟩|+⟩`
 
 First expand the two product states:
-$$|++\rangle=\frac12(|00\rangle+|01\rangle+|10\rangle+|11\rangle).$$
+
+
+$$
+
+|++\rangle=\frac12(|00\rangle+|01\rangle+|10\rangle+|11\rangle).
+
+$$
+
+
 Apply CNOT (swap `10` and `11`; their coefficients are the same). Therefore **the superposition remains unchanged**:
-$$\mathrm{CNOT}|++\rangle=|++\rangle.$$
+
+
+$$
+
+\mathrm{CNOT}|++\rangle=|++\rangle.
+
+$$
+
+
 Apply H **only to the first** qubit. Since `H|+⟩=|0⟩`:
-$$(H\otimes I)|++\rangle=|0\rangle|+\rangle =\frac{|00\rangle+|01\rangle}{\sqrt2}.$$
+
+
+$$
+
+(H\otimes I)|++\rangle=|0\rangle|+\rangle
+=\frac{|00\rangle+|01\rangle}{\sqrt2}.
+
+$$
+
+
 Measuring both wires gives `00` and `01`, each with probability `1/2`. It does **not** return one deterministic two-bit string because the input was **not one of the four Bell states**.
 
 ### P5 — Teleportation with `|Ψ+⟩` instead of `|Φ+⟩`
 
 Observe:
-$$|\Psi^+\rangle_{12}=(I_1\otimes X_2)|\Phi^+\rangle_{12}.$$
+
+
+$$
+
+|\Psi^+\rangle_{12}=(I_1\otimes X_2)|\Phi^+\rangle_{12}.
+
+$$
+
+
 That means Bob's Bell half has an extra X compared with the standard resource. Because Alice's operations act only on qubits 0 and 1, the extra X remains on Bob's qubit. So take each standard Bob state and apply X **on the left**:
 
 | Alice reads | Standard Bob state with `Φ+` | New Bob state with `Ψ+` | Bob correction |
@@ -235,9 +361,29 @@ For `10`, check `ZX(XZ|ψ⟩)=Z(X²)Z|ψ⟩=|ψ⟩`. Every correction restores `
 ### P6 — Superdense message 11
 
 Message `11` means apply X to Alice's half, **then** Z to that half:
-$$|\Phi^+\rangle=\frac{|00\rangle+|11\rangle}{\sqrt2} \xrightarrow{X\otimes I}\frac{|10\rangle+|01\rangle}{\sqrt2} \xrightarrow{Z\otimes I}\frac{-|10\rangle+|01\rangle}{\sqrt2}=|\Psi^-\rangle.$$
+
+
+$$
+
+|\Phi^+\rangle=\frac{|00\rangle+|11\rangle}{\sqrt2}
+\xrightarrow{X\otimes I}\frac{|10\rangle+|01\rangle}{\sqrt2}
+\xrightarrow{Z\otimes I}\frac{-|10\rangle+|01\rangle}{\sqrt2}=|\Psi^-\rangle.
+
+$$
+
+
 When Bob has both qubits:
-$$|\Psi^-\rangle\xrightarrow{\mathrm{CNOT}} \frac{|01\rangle-|11\rangle}{\sqrt2}=|−\rangle|1\rangle \xrightarrow{H\text{ on first}}|11\rangle.$$
+
+
+$$
+
+|\Psi^-\rangle\xrightarrow{\mathrm{CNOT}}
+\frac{|01\rangle-|11\rangle}{\sqrt2}=|-\rangle|1\rangle
+\xrightarrow{H\text{ on first}}|11\rangle.
+
+$$
+
+
 Measuring top and bottom gives **`11`**, which is message `11` regardless of the decoding-order convention in this particular symmetric case.
 
 ### P7 — Bob uses the same two angles as Alice
@@ -252,21 +398,77 @@ Now `A₀=0`, `A₁=π/4`, `B₀=0`, `B₁=π/4`:
 | `11` | 0 | **Different** | `sin²(0)=0` |
 
 All questions are equiprobable. Average:
-$$P_{\rm win}=(1+1/2+1/2+0)/4=2/4=\boxed{50\%}.$$
+
+
+$$
+
+P_{\rm win}=(1+1/2+1/2+0)/4=2/4=\boxed{50\%}.
+
+$$
+
+
 This illustrates that *having entanglement is not enough*: **choosing the right measurement angles matters**.
 
 ### P8 — Derive `P(same)=cos²(φA−φB)`
 
 Let `|Φ+⟩=(|00⟩+|11⟩)/√2`. Write
-$$|v_0(\varphi)\rangle=\cos\varphi|0\rangle+\sin\varphi|1\rangle, \quad |v_1(\varphi)\rangle=-\sin\varphi|0\rangle+\cos\varphi|1\rangle.$$
+
+
+$$
+
+|v_0(\varphi)\rangle=\cos\varphi|0\rangle+\sin\varphi|1\rangle,
+\quad |v_1(\varphi)\rangle=-\sin\varphi|0\rangle+\cos\varphi|1\rangle.
+
+$$
+
+
 The probability amplitude that **both answer 0** is
-$$\begin{aligned} \langle v_0(\varphi_A)v_0(\varphi_B)|\Phi^+\rangle &=\frac{\cos\varphi_A\cos\varphi_B+\sin\varphi_A\sin\varphi_B}{\sqrt2}\\ &=\frac{\cos(\varphi_A-\varphi_B)}{\sqrt2}. \end{aligned}$$
+
+
+$$
+
+\begin{aligned}
+\langle v_0(\varphi_A)v_0(\varphi_B)|\Phi^+\rangle
+&=\frac{\cos\varphi_A\cos\varphi_B+\sin\varphi_A\sin\varphi_B}{\sqrt2}\\
+&=\frac{\cos(\varphi_A-\varphi_B)}{\sqrt2}.
+\end{aligned}
+
+$$
+
+
 Square it:
-$$P(00)=\frac12\cos^2(\varphi_A-\varphi_B).$$
+
+
+$$
+
+P(00)=\frac12\cos^2(\varphi_A-\varphi_B).
+
+$$
+
+
 For **both answer 1**, the amplitude is
-$$\frac{(-\sin\varphi_A)(-\sin\varphi_B)+\cos\varphi_A\cos\varphi_B}{\sqrt2} =\frac{\cos(\varphi_A-\varphi_B)}{\sqrt2}.$$
+
+
+$$
+
+\frac{(-\sin\varphi_A)(-\sin\varphi_B)+\cos\varphi_A\cos\varphi_B}{\sqrt2}
+=\frac{\cos(\varphi_A-\varphi_B)}{\sqrt2}.
+
+$$
+
+
 So `P(11) = ½cos²(φA−φB)`. “Same answer” means **00 OR 11**, so
-$$P(\text{same})=P(00)+P(11) =\left(\tfrac12+\tfrac12\right)\cos^2(\varphi_A-\varphi_B) =\boxed{\cos^2(\varphi_A-\varphi_B)}.$$
+
+
+$$
+
+P(\text{same})=P(00)+P(11)
+=\left(\tfrac12+\tfrac12\right)\cos^2(\varphi_A-\varphi_B)
+=\boxed{\cos^2(\varphi_A-\varphi_B)}.
+
+$$
+
+
 The complementary event is “different answer,” whose probability is `sin²(φA−φB)`.
 
 ---
@@ -351,4 +553,4 @@ The two-bit **wire** ordering and the two-bit **message** ordering are not the s
 
 ---
 
-**Practice method:** After finishing each section, go back to the relevant [offline animation](../notes.md#9-interactive-learning--offline-animations) and choose an input you have **not** tried. Predict the result on paper first; then use Play/Step to check it. When you can reproduce the calculation **without** the diagram, you know the idea rather than just recognizing it.
+**Practice method:** After finishing each section, go back to the relevant [offline animation](../Lecture_Notes.md#9-interactive-learning--offline-animations) and choose an input you have **not** tried. Predict the result on paper first; then use Play/Step to check it. When you can reproduce the calculation **without** the diagram, you know the idea rather than just recognizing it.

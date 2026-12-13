@@ -38,8 +38,9 @@
 | **Toffoli gate** | Three-bit controlled-controlled-NOT. The usual reversible stand-in for NAND. |
 
 
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
+<!-- RECONCILIATION STAGING
+Decision: merge_useful_content_from_multiple_sources
+Most complete (heuristic): website
+Categories: other_meaningful_differences
+Merge website-only sections from published-mdx.md body; preserve LessonEmbed paths.
 -->

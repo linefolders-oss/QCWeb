@@ -4,8 +4,8 @@ description: "Born rule, measurement bases, tensor notation, four-qubit CNOT, De
 sidebar:
   order: 3
 ---
-
 import LessonEmbed from '../../../../components/LessonEmbed.astro';
+
 
 # QC Foundations Part C
 
@@ -91,7 +91,9 @@ Roughly: prepare both inputs at once on one wire (superposition), let the oracle
 
 Pictures help intuition, but circuits are built from **matrices** and **vectors** you can multiply. This lecture completes the dictionary started in earlier foundations: arrows become kets, shadows on a measurement axis become squared inner products, and gates become unitary matrices built from outer products.
 
-### AnalogyPictures are like maps; Dirac notation is like GPS coordinates. You can navigate with either, but coordinates let you **compose** trips (multiply gates) without redrawing the map every time.
+### Analogy
+
+Pictures are like maps; Dirac notation is like GPS coordinates. You can navigate with either, but coordinates let you **compose** trips (multiply gates) without redrawing the map every time.
 
 ## 3. Kets are column vectors
 
@@ -99,17 +101,28 @@ Pictures help intuition, but circuits are built from **matrices** and **vectors*
 
 A qubit is not a definite $0$ or $1$ before measurement. It is described by **two complex amplitudes** in a fixed basis. The ket $\lvert\psi\rangle$ is a compact name for that column.
 
-### Plain-language idea**Ket** = "column holding amplitudes". The symbol inside the bracket is just a label ($\psi$, $0$, $+$, etc.).
+### Plain-language idea
+
+**Ket** = "column holding amplitudes". The symbol inside the bracket is just a label ($\psi$, $0$, $+$, etc.).
 
 ### Computational basis
-$$\lvert0\rangle=\begin{pmatrix}1\\0\end{pmatrix},\qquad \lvert1\rangle=\begin{pmatrix}0\\1\end{pmatrix},\qquad \lvert\psi\rangle=\alpha\lvert0\rangle+\beta\lvert1\rangle =\begin{pmatrix}\alpha\\\beta\end{pmatrix}.$$
+
+$$
+\lvert0\rangle=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\lvert1\rangle=\begin{pmatrix}0\\1\end{pmatrix},\qquad
+\lvert\psi\rangle=\alpha\lvert0\rangle+\beta\lvert1\rangle
+=\begin{pmatrix}\alpha\\\beta\end{pmatrix}.
+$$
+
 | Symbol | Role |
 | --- | --- |
 | $\alpha$ | Amplitude on $\lvert0\rangle$ |
 | $\beta$ | Amplitude on $\lvert1\rangle$ |
 | $\lvert\alpha\rvert^2+\lvert\beta\rvert^2=1$ | State has total probability 1 |
 
-### AnalogyThink of two sliders (amplitudes) controlling how much of $\lvert0\rangle$ and $\lvert1\rangle$ are present. Classical bits would force one slider fully up and the other down; quantum allows both partially on, with the constraint that their **squared magnitudes** sum to 1.
+### Analogy
+
+Think of two sliders (amplitudes) controlling how much of $\lvert0\rangle$ and $\lvert1\rangle$ are present. Classical bits would force one slider fully up and the other down; quantum allows both partially on, with the constraint that their **squared magnitudes** sum to 1.
 
 ### Other common kets (symbol table)
 
@@ -127,7 +140,11 @@ The superscript $T$ means **transpose**: $(1,i)^T$ is a column with entries $1$ 
 ### Worked example — multiply by $i$
 
 Start with $\lvert1\rangle=(0,1)^T$. Multiply the whole ket by $i$:
-$$i\lvert1\rangle=i\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}0\\i\end{pmatrix}.$$
+
+$$
+i\lvert1\rangle=i\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}0\\i\end{pmatrix}.
+$$
+
 Check normalization: $\lvert0\rvert^2+\lvert i\rvert^2=0+1=1$.
 
 ### Step-by-step — build $\lvert+\rangle$
@@ -141,13 +158,27 @@ Check normalization: $\lvert0\rvert^2+\lvert i\rvert^2=0+1=1$.
 Everything above is **bookkeeping for one qubit**. In a circuit, the same column is what software and simulators update when you apply a gate or read out a result.
 
 **Gates — matrix times column.** A one-qubit gate is a $2\times2$ matrix $U$. Acting on a state $\lvert\psi\rangle=\binom{\alpha}{\beta}$ means ordinary multiplication on the right:
-$$\lvert\psi'\rangle = U\lvert\psi\rangle,$$
+
+$$
+\lvert\psi'\rangle = U\lvert\psi\rangle,
+$$
+
 so the **output is a new column** of amplitudes. Example: NOT gate $X$ swaps $\lvert0\rangle$ and $\lvert1\rangle$,
-$$X\lvert0\rangle= \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix} =\begin{pmatrix}0\\1\end{pmatrix}=\lvert1\rangle.$$
+
+$$
+X\lvert0\rangle=
+\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}
+=\begin{pmatrix}0\\1\end{pmatrix}=\lvert1\rangle.
+$$
+
 The earlier drill $i\lvert1\rangle$ is the same pattern with a **scalar** instead of a full matrix: every entry of the column is multiplied by $i$.
 
 **Measurement — Born rule, not another gate matrix.** A gate **replaces** amplitudes by a linear map. Measurement **asks for probabilities** in a chosen basis: for basis kets $\lvert x\rangle$, compute $a_x=\langle x\vert\psi\rangle$, then
-$$\Pr(x)=\big\lvert a_x\big\rvert^2.$$
+
+$$
+\Pr(x)=\big\lvert a_x\big\rvert^2.
+$$
+
 You do not “multiply the column” by a measurement matrix in the same reversible way; you use inner products and squares.
 
 **Common confusion.**
@@ -164,12 +195,22 @@ You do not “multiply the column” by a measurement matrix in the same reversi
 
 Inner products need a **row** paired with the column. The bra $\langle\psi\rvert$ is that row, built with conjugation so lengths and probabilities stay real and nonnegative.
 
-### Plain-language idea**Bra** = "row partner to a ket". You create it by (1) transpose the column to a row, (2) conjugate each entry. Together: **conjugate transpose**, written $\dagger$.
+### Plain-language idea
+
+**Bra** = "row partner to a ket". You create it by (1) transpose the column to a row, (2) conjugate each entry. Together: **conjugate transpose**, written $\dagger$.
 
 ### Formula
-$$\langle\psi\rvert=\lvert\psi\rangle^\dagger=(\alpha^*,\beta^*).$$
+
+$$
+\langle\psi\rvert=\lvert\psi\rangle^\dagger=(\alpha^*,\beta^*).
+$$
+
 For $\lvert{+i}\rangle=\frac1{\sqrt2}\binom1i$,
-$$\langle{+i}\rvert=\frac1{\sqrt2}(1,-i).$$
+
+$$
+\langle{+i}\rvert=\frac1{\sqrt2}(1,-i).
+$$
+
 Note the $i$ in the ket became $-i$ in the bra.
 
 ### Symbol table
@@ -189,7 +230,9 @@ Let $\lvert\psi\rangle=\binom{2}{1-i}$.
 2. Conjugate entries: $(2,\ 1+i)$.
 3. So $\langle\psi\rvert=(2,\ 1+i)$.
 
-### AnalogyIf the ket is a question vector, the bra is the matching "answer sheet" row that scores how much of each basis direction is present — with complex conjugation so the score behaves like a length squared.
+### Analogy
+
+If the ket is a question vector, the bra is the matching "answer sheet" row that scores how much of each basis direction is present — with complex conjugation so the score behaves like a length squared.
 
 ![Animation showing a plus-i ket turning into a row and then changing i to minus i.](/quantum-mechanics/module-04-qc-foundations-continued/assets/02_ket_to_bra.gif)
 
@@ -201,7 +244,12 @@ Let $\lvert\psi\rangle=\binom{2}{1-i}$.
 
 The expression $\langle\varphi\vert\psi\rangle$ is a single number measuring **overlap**. Squared magnitude becomes probability. Zero overlap means orthogonal directions.
 
-### Formula$$\langle\varphi\vert\psi\rangle=\varphi_0^*\psi_0+\varphi_1^*\psi_1.$$
+### Formula
+
+$$
+\langle\varphi\vert\psi\rangle=\varphi_0^*\psi_0+\varphi_1^*\psi_1.
+$$
+
 ### Worked example — $\langle0\vert1\rangle$
 
 1. $\langle0\vert=(1,0)$, $\lvert1\rangle=\binom01$.
@@ -218,12 +266,8 @@ The expression $\langle\varphi\vert\psi\rangle$ is a single number measuring **o
 
 1. $\lvert{+i}\rangle=\frac1{\sqrt2}\binom1i$.
 2. $\langle+\vert=\frac1{\sqrt2}(1,1)$.
-3. Inner product: 
-$$\frac12(1\cdot1+1\cdot i)=\frac{1+i}2$$
-.
-4. Squared magnitude: 
-$$\big\lvert\frac{1+i}2\big\rvert^2=\frac{1^2+1^2}{4}=\frac12$$
-.
+3. Inner product: $\frac12(1\cdot1+1\cdot i)=\frac{1+i}2$.
+4. Squared magnitude: $\big\lvert\frac{1+i}2\big\rvert^2=\frac{1^2+1^2}{4}=\frac12$.
 
 So measuring $\lvert{+i}\rangle$ in the $+/-$ basis gives $+$ with probability $1/2$.
 
@@ -246,7 +290,11 @@ In classical computing, a bit is always definitely $0$ or definitely $1$ before 
 A qubit can be in a **superposition** before measurement. That means its description involves more than one classical outcome at once.
 
 A simple superposition is
-$$\lvert\psi\rangle=\frac1{\sqrt2}\lvert0\rangle+\frac1{\sqrt2}\lvert1\rangle.$$
+
+$$
+\lvert\psi\rangle=\frac1{\sqrt2}\lvert0\rangle+\frac1{\sqrt2}\lvert1\rangle.
+$$
+
 The numbers that multiply $\lvert0\rangle$ and $\lvert1\rangle$ are called **probability amplitudes**. Here they are both $1/\sqrt2$.
 
 When you measure, you still get only one classical outcome: $0$ or $1$.
@@ -276,7 +324,11 @@ The rule has three ideas:
 #### Amplitudes as projections
 
 For an outcome label $x$, define the **probability amplitude**
-$$a_x=\langle x\vert\psi\rangle.$$
+
+$$
+a_x=\langle x\vert\psi\rangle.
+$$
+
 - $\lvert\psi\rangle$ is the state before measurement.
 - $\langle x\vert$ is the bra for outcome $x$.
 - $a_x$ is a complex number (unless the state is chosen real).
@@ -294,7 +346,11 @@ $$a_x=\langle x\vert\psi\rangle.$$
 The hat marks a **direction with fixed length**, not an arbitrary vector like $\vec a$.
 
 The $x$-component of $\vec a=(3,4)$ is the dot product with $\hat x$:
-$$\hat x\cdot\vec a=(1,0)\cdot(3,4)=1\cdot3+0\cdot4=3.$$
+
+$$
+\hat x\cdot\vec a=(1,0)\cdot(3,4)=1\cdot3+0\cdot4=3.
+$$
+
 That number $3$ is the **projection coefficient** along the $x$ direction—the same idea as “how much of $\vec a$ lies on the $x$-axis.”
 
 **Quantum version.** The inner product $\langle x\vert\psi\rangle$ plays the same role: $a_x$ is the **projection** of $\lvert\psi\rangle$ onto $\lvert x\rangle$. The bra $\langle x\vert$ picks out the component along $\lvert x\rangle$, just as $\hat x$ picks out the component along the classical $x$-axis.
@@ -303,28 +359,55 @@ That number $3$ is the **projection coefficient** along the $x$ direction—the 
 
 The diagram uses **real** amplitudes so the picture looks like ordinary lengths on the $\lvert0\rangle$ and $\lvert1\rangle$ axes. In general, $a_x=\langle x\vert\psi\rangle$ can still be complex.
 
-**How the bra selects one entry.** The bra $\langle0\vert$ is the row vector 
-$$\begin{pmatrix}1&0\end{pmatrix}$$
-. When you multiply it by the qubit’s column vector, the $1$ keeps the first entry and the $0$ removes the second entry.
+**How the bra selects one entry.** The bra $\langle0\vert$ is the row vector $\begin{pmatrix}1&0\end{pmatrix}$. When you multiply it by the qubit’s column vector, the $1$ keeps the first entry and the $0$ removes the second entry.
 
 Take the state from the diagram:
-$$\lvert\psi\rangle=0.6\lvert0\rangle+0.8\lvert1\rangle =\begin{pmatrix}0.6\\0.8\end{pmatrix}.$$
+
+$$
+\lvert\psi\rangle=0.6\lvert0\rangle+0.8\lvert1\rangle
+=\begin{pmatrix}0.6\\0.8\end{pmatrix}.
+$$
+
 The first entry is the coefficient of $\lvert0\rangle$. The second is the coefficient of $\lvert1\rangle$.
 
 Now multiply:
-$$\langle0\vert\psi\rangle =\begin{pmatrix}1&0\end{pmatrix} \begin{pmatrix}0.6\\0.8\end{pmatrix} =(1)(0.6)+(0)(0.8) =\boxed{0.6}.$$
+
+$$
+\langle0\vert\psi\rangle
+=\begin{pmatrix}1&0\end{pmatrix}
+\begin{pmatrix}0.6\\0.8\end{pmatrix}
+=(1)(0.6)+(0)(0.8)
+=\boxed{0.6}.
+$$
+
 So $\langle0\vert\psi\rangle$ is exactly the amplitude $a_0$ on $\lvert0\rangle$—the quantum analogue of projecting onto the $\lvert0\rangle$ direction.
 
 In the computational basis,
-$$a_0=\langle0\vert\psi\rangle,\qquad a_1=\langle1\vert\psi\rangle.$$
+
+$$
+a_0=\langle0\vert\psi\rangle,\qquad a_1=\langle1\vert\psi\rangle.
+$$
+
 You can expand the state on its measurement directions:
-$$\lvert\psi\rangle=a_0\lvert0\rangle+a_1\lvert1\rangle.$$
+
+$$
+\lvert\psi\rangle=a_0\lvert0\rangle+a_1\lvert1\rangle.
+$$
+
 #### Probabilities from amplitudes
 
 The **measurement probability** for outcome $x$ is
-$$P(x)=\big\lvert a_x\big\rvert^2.$$
+
+$$
+P(x)=\big\lvert a_x\big\rvert^2.
+$$
+
 Equivalently,
-$$P(x)=\big\lvert\langle x\vert\psi\rangle\big\rvert^2.$$
+
+$$
+P(x)=\big\lvert\langle x\vert\psi\rangle\big\rvert^2.
+$$
+
 If $a_x$ is complex, take the absolute value before squaring.
 
 When you measure a qubit in the $\lvert0\rangle,\lvert1\rangle$ basis, the result is either $0$ or $1$. To find the probability of either outcome: pick out its amplitude, take its magnitude, then square it.
@@ -334,31 +417,63 @@ When you measure a qubit in the $\lvert0\rangle,\lvert1\rangle$ basis, the resul
 Here, $x$ is the outcome you are asking about. For the probability of getting $0$, use $x=0$.
 
 Take the state from the projection diagram:
-$$\lvert\psi\rangle=0.6\lvert0\rangle+0.8\lvert1\rangle.$$
+
+$$
+\lvert\psi\rangle=0.6\lvert0\rangle+0.8\lvert1\rangle.
+$$
+
 ##### Step 2 — find the amplitude of that outcome
 
 The bra $\langle0\vert$ picks out the number multiplying $\lvert0\rangle$:
-$$a_0=\langle0\vert\psi\rangle=0.6.$$
+
+$$
+a_0=\langle0\vert\psi\rangle=0.6.
+$$
+
 So $a_0$ and $\langle0\vert\psi\rangle$ are two names for the same amplitude.
 
 ##### Step 3 — turn the amplitude into a probability
 
 Take the magnitude of $0.6$, then square it:
-$$P(0)=\big\lvert a_0\big\rvert^2=\lvert0.6\rvert^2=0.6\times0.6=0.36=36\%.$$
+
+$$
+P(0)=\big\lvert a_0\big\rvert^2=\lvert0.6\rvert^2=0.6\times0.6=0.36=36\%.
+$$
+
 Do the same for outcome $1$:
-$$P(1)=\big\lvert a_1\big\rvert^2=\lvert0.8\rvert^2=0.8\times0.8=0.64=64\%.$$
+
+$$
+P(1)=\big\lvert a_1\big\rvert^2=\lvert0.8\rvert^2=0.8\times0.8=0.64=64\%.
+$$
+
 If you prepare and measure this same state many times, you expect about $36\%$ zeros and $64\%$ ones. The probabilities add to $100\%$:
-$$P(0)+P(1)=0.36+0.64=1.$$
+
+$$
+P(0)+P(1)=0.36+0.64=1.
+$$
+
 ##### What if the amplitude is complex?
 
 Suppose the coefficient of $\lvert1\rangle$ is $0.8i$ instead of $0.8$:
-$$\lvert\psi\rangle=0.6\lvert0\rangle+0.8i\lvert1\rangle.$$
+
+$$
+\lvert\psi\rangle=0.6\lvert0\rangle+0.8i\lvert1\rangle.
+$$
+
 A complex number’s **magnitude** is its distance from zero in the complex plane. The number $0.8i$ sits $0.8$ units up the imaginary axis, so
-$$a_1=0.8i,\qquad \lvert a_1\rvert=0.8,\qquad P(1)=0.8^2=0.64.$$
+
+$$
+a_1=0.8i,\qquad \lvert a_1\rvert=0.8,\qquad P(1)=0.8^2=0.64.
+$$
+
 The probability for outcome $1$ is unchanged, because only the magnitude enters the Born rule.
 
 In general, for $a_x=u+iv$,
-$$\lvert a_x\rvert=\sqrt{u^2+v^2},\qquad P(x)=\lvert a_x\rvert^2=u^2+v^2.$$
+
+$$
+\lvert a_x\rvert=\sqrt{u^2+v^2},\qquad P(x)=\lvert a_x\rvert^2=u^2+v^2.
+$$
+
 That is what the bars in $P(x)=\big\lvert\langle x\vert\psi\rangle\big\rvert^2$ instruct you to compute before squaring.
 
 #### State collapse
@@ -372,11 +487,27 @@ If you read $0$, the post-measurement state is $\lvert0\rangle$ (up to an unobse
 ### Worked example — measure in the $Z$ basis
 
 We use one state throughout: closer to $\lvert0\rangle$ than to $\lvert1\rangle$ on the Bloch sphere.
-$$\lvert\psi\rangle=\frac{\sqrt3}{2}\lvert0\rangle+\frac12\lvert1\rangle.$$
+
+$$
+\lvert\psi\rangle=\frac{\sqrt3}{2}\lvert0\rangle+\frac12\lvert1\rangle.
+$$
+
 #### Write the state as a column vector
-$$\lvert0\rangle=\begin{pmatrix}1\\0\end{pmatrix},\qquad \lvert1\rangle=\begin{pmatrix}0\\1\end{pmatrix}.$$
+
+$$
+\lvert0\rangle=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+\lvert1\rangle=\begin{pmatrix}0\\1\end{pmatrix}.
+$$
+
 Substitute and add:
-$$\lvert\psi\rangle= \frac{\sqrt3}{2}\begin{pmatrix}1\\0\end{pmatrix} +\frac12\begin{pmatrix}0\\1\end{pmatrix} =\begin{pmatrix}\sqrt3/2\\[4pt]1/2\end{pmatrix}.$$
+
+$$
+\lvert\psi\rangle=
+\frac{\sqrt3}{2}\begin{pmatrix}1\\0\end{pmatrix}
++\frac12\begin{pmatrix}0\\1\end{pmatrix}
+=\begin{pmatrix}\sqrt3/2\\[4pt]1/2\end{pmatrix}.
+$$
+
 When the state is already written in the $Z$ basis, the column entries **are** the amplitudes:
 
 - **Top entry** $\sqrt3/2$ → amplitude for outcome $0$.
@@ -386,9 +517,7 @@ The same numbers appear as $a_0$ and $a_1$ below.
 
 #### Visual summary (Bloch sphere and Born rule)
 
-![State 
-$$\lvert\psi\rangle=\frac{\sqrt3}{2}\lvert0\rangle+\frac12\lvert1\rangle$$
-: column vector, amplitudes, probabilities $3/4$ and $1/4$, and Bloch position with $\theta=2\pi/3$, $\phi=0$.](/quantum-mechanics/module-04-qc-foundations-continued/assets/06_z_basis_state_bloch.jpg)
+![State $\lvert\psi\rangle=\frac{\sqrt3}{2}\lvert0\rangle+\frac12\lvert1\rangle$: column vector, amplitudes, probabilities $3/4$ and $1/4$, and Bloch position with $\theta=2\pi/3$, $\phi=0$.](/quantum-mechanics/module-04-qc-foundations-continued/assets/06_z_basis_state_bloch.jpg)
 
 How the pieces connect:
 
@@ -400,8 +529,15 @@ How the pieces connect:
 #### Step 1: Calculate the amplitudes
 
 Using inner products (bra on the left, ket on the right):
-$$a_0=\langle0\vert\psi\rangle=\frac{\sqrt3}{2}.$$
-$$a_1=\langle1\vert\psi\rangle=\frac12.$$
+
+$$
+a_0=\langle0\vert\psi\rangle=\frac{\sqrt3}{2}.
+$$
+
+$$
+a_1=\langle1\vert\psi\rangle=\frac12.
+$$
+
 These are **amplitudes**. They are not probabilities.
 
 For outcome $0$, the amplitude is $\sqrt3/2$, which is about $0.866$. It is **not** $3/2$ and it is **not** $3/4$.
@@ -409,14 +545,29 @@ For outcome $0$, the amplitude is $\sqrt3/2$, which is about $0.866$. It is **no
 #### Step 2: Calculate the probabilities
 
 Apply the Born rule to each amplitude separately.
-$$P(0)=\big\lvert a_0\big\rvert^2 =\left\lvert\frac{\sqrt3}{2}\right\rvert^2 =\frac34.$$
-$$P(1)=\big\lvert a_1\big\rvert^2 =\left\lvert\frac12\right\rvert^2 =\frac14.$$
+
+$$
+P(0)=\big\lvert a_0\big\rvert^2
+=\left\lvert\frac{\sqrt3}{2}\right\rvert^2
+=\frac34.
+$$
+
+$$
+P(1)=\big\lvert a_1\big\rvert^2
+=\left\lvert\frac12\right\rvert^2
+=\frac14.
+$$
+
 In percentages: $75\%$ for outcome $0$, $25\%$ for outcome $1$.
 
 #### Step 3: Verify normalization
 
 Possible outcomes must add to total probability $1$:
-$$P(0)+P(1)=\frac34+\frac14=1.$$
+
+$$
+P(0)+P(1)=\frac34+\frac14=1.
+$$
+
 | Outcome | Amplitude $a_x$ | Probability $P(x)=\lvert a_x\rvert^2$ |
 | --- | ---: | ---: |
 | $0$ | $\sqrt3/2$ | $3/4$ |
@@ -426,9 +577,7 @@ $$P(0)+P(1)=\frac34+\frac14=1.$$
 
 ### Many measurements vs one shot
 
-Prepare many qubits, each in 
-$$\lvert\psi\rangle=\frac{\sqrt3}{2}\lvert0\rangle+\frac12\lvert1\rangle$$
-. Measure each once in the $Z$ basis.
+Prepare many qubits, each in $\lvert\psi\rangle=\frac{\sqrt3}{2}\lvert0\rangle+\frac12\lvert1\rangle$. Measure each once in the $Z$ basis.
 
 - Expect about $75\%$ of readouts to be $0$.
 - Expect about $25\%$ of readouts to be $1$.
@@ -440,26 +589,43 @@ Those are **statistical** predictions. Any single qubit still returns only $0$ o
 ### Second example — $\lvert{+i}\rangle$
 
 This state has equal $Z$-basis probabilities but a complex amplitude on $\lvert1\rangle$.
-$$\lvert{+i}\rangle=\frac1{\sqrt2}\lvert0\rangle+\frac{i}{\sqrt2}\lvert1\rangle.$$
+
+$$
+\lvert{+i}\rangle=\frac1{\sqrt2}\lvert0\rangle+\frac{i}{\sqrt2}\lvert1\rangle.
+$$
+
 Amplitudes:
-$$a_0=\frac1{\sqrt2},\qquad a_1=\frac{i}{\sqrt2}.$$
+
+$$
+a_0=\frac1{\sqrt2},\qquad a_1=\frac{i}{\sqrt2}.
+$$
+
 Probabilities:
-$$P(0)=\left\lvert\frac1{\sqrt2}\right\rvert^2=\frac12,$$
-$$P(1)=\left\lvert\frac{i}{\sqrt2}\right\rvert^2=\frac12,$$
+
+$$
+P(0)=\left\lvert\frac1{\sqrt2}\right\rvert^2=\frac12,
+$$
+
+$$
+P(1)=\left\lvert\frac{i}{\sqrt2}\right\rvert^2=\frac12,
+$$
+
 because $\lvert i\rvert=1$.
 
 ---
 
 ### Measuring twice in the same basis
 
-Suppose 
-$$\lvert\psi\rangle=\frac{\sqrt3}{2}\lvert0\rangle+\frac12\lvert1\rangle$$
- and the first $Z$ measurement gives $0$.
+Suppose $\lvert\psi\rangle=\frac{\sqrt3}{2}\lvert0\rangle+\frac12\lvert1\rangle$ and the first $Z$ measurement gives $0$.
 
 The state collapses to $\lvert0\rangle$.
 
 A second immediate $Z$ measurement gives
-$$P(0)=\big\lvert\langle0\vert0\rangle\big\rvert^2=1.$$
+
+$$
+P(0)=\big\lvert\langle0\vert0\rangle\big\rvert^2=1.
+$$
+
 The repeat readout is $0$ with certainty. The same logic applies if the first outcome was $1$.
 
 ---
@@ -495,7 +661,11 @@ The Born rule is the same in every basis: choose a bra, compute an amplitude, sq
 ### What are we doing?
 
 Imagine preparing many qubits in the lecture state, **one at a time**:
-$$\lvert\psi\rangle=\frac{\sqrt3}{2}\lvert0\rangle+\frac12\lvert1\rangle.$$
+
+$$
+\lvert\psi\rangle=\frac{\sqrt3}{2}\lvert0\rangle+\frac12\lvert1\rangle.
+$$
+
 Measure one batch in **$Z$** and another batch in **$X$**. Each qubit gives **one** outcome. Over many runs you compare the histograms:
 
 | Measurement you choose | What you do with the amplitudes | Expected results |
@@ -536,7 +706,13 @@ Here, the bra tells you which direction to project onto. The Born rule turns tha
 ### What the $X$ basis is asking
 
 The two $X$-basis kets are
-$$\lvert+\rangle=\frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2}, \qquad \lvert-\rangle=\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}.$$
+
+$$
+\lvert+\rangle=\frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2},
+\qquad
+\lvert-\rangle=\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}.
+$$
+
 Both contain equal weight on $\lvert0\rangle$ and $\lvert1\rangle$. The **sign** between them is what differs.
 
 - $\lvert+\rangle$ **adds** the two amplitudes.
@@ -547,7 +723,13 @@ Both contain equal weight on $\lvert0\rangle$ and $\lvert1\rangle$. The **sign**
 ### Lecture state — $Z$ numbers first
 
 Our running example is
-$$\lvert\psi\rangle= \underbrace{\frac{\sqrt3}{2}}_{\approx 0.866}\lvert0\rangle +\underbrace{\frac12}_{0.500}\lvert1\rangle.$$
+
+$$
+\lvert\psi\rangle=
+\underbrace{\frac{\sqrt3}{2}}_{\approx 0.866}\lvert0\rangle
++\underbrace{\frac12}_{0.500}\lvert1\rangle.
+$$
+
 In the **$Z$ basis**, $\langle0\vert$ picks out $\sqrt3/2$ and $\langle1\vert$ picks out $1/2$.
 
 Squaring gives $P(0)=3/4$ and $P(1)=1/4$.
@@ -557,12 +739,41 @@ Squaring gives $P(0)=3/4$ and $P(1)=1/4$.
 ### Lecture state — $X$ amplitudes
 
 In the **$X$ basis**, $\langle+\vert$ is the row $(1/\sqrt2,\,1/\sqrt2)$: both entries positive.
-$$\langle+\vert\psi\rangle = \begin{pmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}\end{pmatrix} \begin{pmatrix}\frac{\sqrt3}{2}\\[4pt]\frac12\end{pmatrix} =\frac{\frac{\sqrt3}{2}+\frac12}{\sqrt2} =\frac{\sqrt3+1}{2\sqrt2}\approx 0.966.$$
+
+$$
+\langle+\vert\psi\rangle
+=
+\begin{pmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}\end{pmatrix}
+\begin{pmatrix}\frac{\sqrt3}{2}\\[4pt]\frac12\end{pmatrix}
+=\frac{\frac{\sqrt3}{2}+\frac12}{\sqrt2}
+=\frac{\sqrt3+1}{2\sqrt2}\approx 0.966.
+$$
+
 For $\langle-\vert$, the second entry is negative:
-$$\langle-\vert\psi\rangle = \begin{pmatrix}\frac1{\sqrt2}&-\frac1{\sqrt2}\end{pmatrix} \begin{pmatrix}\frac{\sqrt3}{2}\\[4pt]\frac12\end{pmatrix} =\frac{\frac{\sqrt3}{2}-\frac12}{\sqrt2} =\frac{\sqrt3-1}{2\sqrt2}\approx 0.259.$$
+
+$$
+\langle-\vert\psi\rangle
+=
+\begin{pmatrix}\frac1{\sqrt2}&-\frac1{\sqrt2}\end{pmatrix}
+\begin{pmatrix}\frac{\sqrt3}{2}\\[4pt]\frac12\end{pmatrix}
+=\frac{\frac{\sqrt3}{2}-\frac12}{\sqrt2}
+=\frac{\sqrt3-1}{2\sqrt2}\approx 0.259.
+$$
+
 #### Square the $X$ amplitudes
-$$P(+) = \lvert a_+\rvert^2 =\left(\frac{\sqrt3+1}{2\sqrt2}\right)^2 =\frac{2+\sqrt3}{4}\approx 93.3\%.$$
-$$P(-) = \lvert a_-\rvert^2 =\left(\frac{\sqrt3-1}{2\sqrt2}\right)^2 =\frac{2-\sqrt3}{4}\approx 6.7\%.$$
+
+$$
+P(+) = \lvert a_+\rvert^2
+=\left(\frac{\sqrt3+1}{2\sqrt2}\right)^2
+=\frac{2+\sqrt3}{4}\approx 93.3\%.
+$$
+
+$$
+P(-) = \lvert a_-\rvert^2
+=\left(\frac{\sqrt3-1}{2\sqrt2}\right)^2
+=\frac{2-\sqrt3}{4}\approx 6.7\%.
+$$
+
 | $X$-basis outcome | What happens to the amplitudes | Probability |
 | --- | --- | ---: |
 | $+$ | $0.866$ and $0.500$ **add** before dividing by $\sqrt2$ | $\approx 93.3\%$ |
@@ -621,7 +832,13 @@ Complex amplitudes can carry **overall** factors that never change readout stati
 ### Global phase — full proof
 
 For any outcome ket $\lvert x\rangle$,
-$$\big\lvert\langle x\vert(e^{i\gamma}\lvert\psi\rangle)\big\rvert^2 =\lvert e^{i\gamma}\rvert^2\cdot\big\lvert\langle x\vert\psi\rangle\big\rvert^2 =1\cdot\big\lvert\langle x\vert\psi\rangle\big\rvert^2.$$
+
+$$
+\big\lvert\langle x\vert(e^{i\gamma}\lvert\psi\rangle)\big\rvert^2
+=\lvert e^{i\gamma}\rvert^2\cdot\big\lvert\langle x\vert\psi\rangle\big\rvert^2
+=1\cdot\big\lvert\langle x\vert\psi\rangle\big\rvert^2.
+$$
+
 Because $\lvert e^{i\gamma}\rvert=1$.
 
 ### Relative phase example
@@ -630,7 +847,9 @@ $\lvert+\rangle=(\lvert0\rangle+\lvert1\rangle)/\sqrt2$ and $\lvert-\rangle=(\lv
 
 Similarly $-\lvert+\rangle$ is the same physical state as $\lvert+\rangle$ (global sign $-1=e^{i\pi}$).
 
-### AnalogyGlobal phase is like turning the entire room's lights from red to orange filter — shadows on the wall do not move. Relative phase is like changing **one** lamp's timing so two waves meet in or out of step — interference moves.
+### Analogy
+
+Global phase is like turning the entire room's lights from red to orange filter — shadows on the wall do not move. Relative phase is like changing **one** lamp's timing so two waves meet in or out of step — interference moves.
 
 ![Animation comparing plus, globally negated plus, and minus. Only the relative sign change switches the certain X-basis outcome.](/quantum-mechanics/module-04-qc-foundations-continued/assets/04_global_relative.gif)
 
@@ -648,7 +867,11 @@ Two complex amplitudes have four real numbers, but normalization and global phas
 2. Normalization: $r_0^2+r_1^2=1$.
 3. Multiply the whole state by $e^{-i\gamma_0}$ so $\alpha$ is real nonnegative when $r_0>0$. The leftover phase on $\beta$ is $\phi=\gamma_1-\gamma_0$ **relative** phase.
 4. Set $r_0=\cos(\theta/2)$, $r_1=\sin(\theta/2)$ for polar angle $\theta\in[0,\pi]$.
-$$\lvert\psi\rangle=\cos(\theta/2)\lvert0\rangle+e^{i\phi}\sin(\theta/2)\lvert1\rangle.$$
+
+$$
+\lvert\psi\rangle=\cos(\theta/2)\lvert0\rangle+e^{i\phi}\sin(\theta/2)\lvert1\rangle.
+$$
+
 ### Why $\theta/2$
 
 Moving from north pole $\lvert0\rangle$ to south $\lvert1\rangle$ is $180^\circ$ on the sphere, but the sine/cosine arguments run $0$ to $\pi/2$ — hence half-angle.
@@ -708,9 +931,21 @@ Gates are matrices. The outer product $\lvert u\rangle\langle v\rvert$ is the si
 | $\lvert u\rangle\langle v\rvert$ | $(2\times1)(1\times2)$ | $2\times2$ matrix |
 
 ### Worked construction — $\lvert1\rangle\langle0\rvert$
-$$\lvert1\rangle\langle0\rvert =\begin{pmatrix}0\\1\end{pmatrix}\begin{pmatrix}1&0\end{pmatrix} =\begin{pmatrix}0\cdot1&0\cdot0\\1\cdot1&1\cdot0\end{pmatrix} =\begin{pmatrix}0&0\\1&0\end{pmatrix}.$$
+
+$$
+\lvert1\rangle\langle0\rvert
+=\begin{pmatrix}0\\1\end{pmatrix}\begin{pmatrix}1&0\end{pmatrix}
+=\begin{pmatrix}0\cdot1&0\cdot0\\1\cdot1&1\cdot0\end{pmatrix}
+=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+$$
+
 ### Action rule
-$$(\lvert u\rangle\langle v\rvert)\lvert w\rangle =\lvert u\rangle\,\langle v\vert w\rangle.$$
+
+$$
+(\lvert u\rangle\langle v\rvert)\lvert w\rangle
+=\lvert u\rangle\,\langle v\vert w\rangle.
+$$
+
 On $\lvert\psi\rangle=\alpha\lvert0\rangle+\beta\lvert1\rangle$, $\lvert1\rangle\langle0\rvert$ gives $\alpha\lvert1\rangle$ — an $X$-like move of amplitude.
 
 ![A row times a column gives a scalar. Reversing the order gives a two-by-two matrix.](/quantum-mechanics/module-04-qc-foundations-continued/assets/06_product_shapes.png)
@@ -730,11 +965,19 @@ $P_0\lvert\psi\rangle=\alpha\lvert0\rangle$, $P_1\lvert\psi\rangle=\beta\lvert1\
 Applying twice does not change again: $P_x^2=P_x$.
 
 ### Resolution of the identity
-$$P_0+P_1=I=\lvert+\rangle\langle+\rvert+\lvert-\rangle\langle-\rvert.$$
+
+$$
+P_0+P_1=I=\lvert+\rangle\langle+\rvert+\lvert-\rangle\langle-\rvert.
+$$
+
 Geometrically: decompose a vector into two orthogonal directions and add the pieces.
 
 ### Probability from projector
-$$P(x)=\langle\psi\rvert P_x\lvert\psi\rangle=\lVert P_x\lvert\psi\rangle\rVert^2.$$
+
+$$
+P(x)=\langle\psi\rvert P_x\lvert\psi\rangle=\lVert P_x\lvert\psi\rangle\rVert^2.
+$$
+
 After outcome $x$, renormalize $P_x\lvert\psi\rangle/\lVert P_x\lvert\psi\rangle\rVert$.
 
 ---
@@ -750,7 +993,13 @@ If $U\lvert j\rangle=\lvert v_j\rangle$, then $U=\sum_j\lvert v_j\rangle\langle 
 | $X$ | swap | $\lvert1\rangle\langle0\rvert+\lvert0\rangle\langle1\rvert$ |
 | $Z$ | $\lvert0\rangle$ fixed, $\lvert1\rangle\mapsto-\lvert1\rangle$ | $\lvert0\rangle\langle0\rvert-\lvert1\rangle\langle1\rvert$ |
 | $H$ | $\lvert0\rangle\to\lvert+\rangle$, $\lvert1\rangle\to\lvert-\rangle$ | $\lvert+\rangle\langle0\rvert+\lvert-\rangle\langle1\rvert$ |
-$$X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.$$
+
+$$
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+$$
+
 ---
 
 ## 14. Checking $X$, $Z$ and $H$ with Dirac algebra
@@ -784,7 +1033,11 @@ $U$ is **unitary** when $U^\dagger U=UU^\dagger=I$. Inverse is $U^\dagger$.
 ### Inner products preserved
 
 For states $\lvert\varphi\rangle,\lvert\psi\rangle$,
-$$\langle U\varphi\vert U\psi\rangle=\langle\varphi\vert U^\dagger U\psi\rangle=\langle\varphi\vert\psi\rangle.$$
+
+$$
+\langle U\varphi\vert U\psi\rangle=\langle\varphi\vert U^\dagger U\psi\rangle=\langle\varphi\vert\psi\rangle.
+$$
+
 ### $H$ quick check
 
 Columns $\lvert+\rangle,\lvert-\rangle$ are orthonormal ⇒ $H^\dagger H=I$. Also $H^\dagger=H$, so $H^2=I$.
@@ -795,7 +1048,9 @@ Columns $\lvert+\rangle,\lvert-\rangle$ are orthonormal ⇒ $H^\dagger H=I$. Als
 
 ## 16. Eigenvectors and eigenvalues of gates
 
-### Definition$U\lvert v\rangle=\lambda\lvert v\rangle$, $\lambda$ scalar **eigenvalue**.
+### Definition
+
+$U\lvert v\rangle=\lambda\lvert v\rangle$, $\lambda$ scalar **eigenvalue**.
 
 | Gate | $+1$ eigenket | $-1$ eigenket |
 | --- | --- | --- |
@@ -815,7 +1070,16 @@ On Bloch sphere, eigenkets sit on the rotation axis endpoints.
 ### Strategy
 
 Conjugate $Z$ by $H$: change basis from $Z$ eigenkets to $X$ eigenkets.
-$$\begin{aligned} HZH &=H(\lvert0\rangle\langle0\rvert-\lvert1\rangle\langle1\rvert)H\\ &=\lvert+\rangle\langle+\rvert-\lvert-\rangle\langle-\rvert\\ &=X. \end{aligned}$$
+
+$$
+\begin{aligned}
+HZH
+&=H(\lvert0\rangle\langle0\rvert-\lvert1\rangle\langle1\rvert)H\\
+&=\lvert+\rangle\langle+\rvert-\lvert-\rangle\langle-\rvert\\
+&=X.
+\end{aligned}
+$$
+
 ### Why $\langle0\rvert H=\langle+\rvert$
 
 $\langle0\rvert H=(H\lvert0\rangle)^\dagger=\langle+\rvert$ using $H^\dagger=H$.
@@ -853,18 +1117,40 @@ $\lvert00\rangle$ means $\lvert0\rangle\otimes\lvert0\rangle$ — left digit = t
 ### Recipe for columns
 
 For $u=(a,b)^T$, $v=(c,d)^T$,
-$$u\otimes v=\begin{pmatrix}ac\\ad\\bc\\bd\end{pmatrix}.$$
+
+$$
+u\otimes v=\begin{pmatrix}ac\\ad\\bc\\bd\end{pmatrix}.
+$$
+
 Each entry of $u$ scales the **entire** column $v$; stack blocks top to bottom.
 
 ### Derive $\lvert0\rangle\otimes\lvert0\rangle=\lvert00\rangle$ — every multiplication
 
 $\lvert0\rangle=\binom10$, $\lvert0\rangle=\binom10$.
-$$\begin{pmatrix}1\\0\end{pmatrix}\otimes\begin{pmatrix}1\\0\end{pmatrix} =\begin{pmatrix} 1\cdot1\\1\cdot0\\0\cdot1\\0\cdot0 \end{pmatrix} =\begin{pmatrix}1\\0\\0\\0\end{pmatrix}=\lvert00\rangle.$$
+
+$$
+\begin{pmatrix}1\\0\end{pmatrix}\otimes\begin{pmatrix}1\\0\end{pmatrix}
+=\begin{pmatrix}
+1\cdot1\\1\cdot0\\0\cdot1\\0\cdot0
+\end{pmatrix}
+=\begin{pmatrix}1\\0\\0\\0\end{pmatrix}=\lvert00\rangle.
+$$
+
 ### Derive $\lvert0\rangle\otimes\lvert1\rangle=\lvert01\rangle$
 
 $\lvert1\rangle=\binom01$.
-$$\begin{pmatrix}1\\0\end{pmatrix}\otimes\begin{pmatrix}0\\1\end{pmatrix} =\begin{pmatrix} 1\cdot0\\1\cdot1\\0\cdot0\\0\cdot1 \end{pmatrix} =\begin{pmatrix}0\\1\\0\\0\end{pmatrix}=\lvert01\rangle.$$
-### Symbol table| Object | Size | Example |
+
+$$
+\begin{pmatrix}1\\0\end{pmatrix}\otimes\begin{pmatrix}0\\1\end{pmatrix}
+=\begin{pmatrix}
+1\cdot0\\1\cdot1\\0\cdot0\\0\cdot1
+\end{pmatrix}
+=\begin{pmatrix}0\\1\\0\\0\end{pmatrix}=\lvert01\rangle.
+$$
+
+### Symbol table
+
+| Object | Size | Example |
 | --- | ---: | --- |
 | One-qubit column | 2 | $(\alpha,\beta)^T$ |
 | Two-qubit column | 4 | $(a_{00},a_{01},a_{10},a_{11})^T$ |
@@ -887,7 +1173,9 @@ Some joint states **cannot** factor into one ket per wire — entanglement.
   minHeight={560}
 />
 
-### AnalogyTensor product = **pair every setting** on device A with every setting on device B, not "list A's settings then B's settings" (that would be stacking, dimension $2+2=4$ wrongly for independent systems).
+### Analogy
+
+Tensor product = **pair every setting** on device A with every setting on device B, not "list A's settings then B's settings" (that would be stacking, dimension $2+2=4$ wrongly for independent systems).
 
 ---
 
@@ -898,20 +1186,27 @@ Some joint states **cannot** factor into one ket per wire — entanglement.
 In $A\otimes B$, $A$ acts on the **top** (left ket digit), $B$ on the **bottom** (right digit). Identity $I$ means "no gate on this wire."
 
 ### On product kets
-$$(A\otimes B)(\lvert a\rangle\otimes\lvert b\rangle) =(A\lvert a\rangle)\otimes(B\lvert b\rangle).$$
+
+$$
+(A\otimes B)(\lvert a\rangle\otimes\lvert b\rangle)
+=(A\lvert a\rangle)\otimes(B\lvert b\rangle).
+$$
+
 ### Block matrix form
-$$A\otimes B=\begin{pmatrix}a_{00}B&a_{01}B\\a_{10}B&a_{11}B\end{pmatrix}.$$
+
+$$
+A\otimes B=\begin{pmatrix}a_{00}B&a_{01}B\\a_{10}B&a_{11}B\end{pmatrix}.
+$$
+
 Example: $X\otimes I$ swaps top bit only:
-$$X\otimes I=\begin{pmatrix}0&I\\I&0\end{pmatrix}$$
- with $2\times2$ blocks.
+
+$X\otimes I=\begin{pmatrix}0&I\\I&0\end{pmatrix}$ with $2\times2$ blocks.
 
 ### Superposition example — $(H\otimes I)\lvert00\rangle$
 
 1. $\lvert00\rangle=\lvert0\rangle\otimes\lvert0\rangle$.
 2. $H\lvert0\rangle=(\lvert0\rangle+\lvert1\rangle)/\sqrt2$.
-3. Product: 
-$$\frac1{\sqrt2}(\lvert0\rangle+\lvert1\rangle)\otimes\lvert0\rangle=\frac{\lvert00\rangle+\lvert10\rangle}{\sqrt2}$$
-.
+3. Product: $\frac1{\sqrt2}(\lvert0\rangle+\lvert1\rangle)\otimes\lvert0\rangle=\frac{\lvert00\rangle+\lvert10\rangle}{\sqrt2}$.
 
 ![The position of X determines which wire flips. X tensor I sends 01 to 11, while I tensor X sends 01 to 00.](/quantum-mechanics/module-04-qc-foundations-continued/assets/08_tensor_wires.png)
 
@@ -924,14 +1219,29 @@ $$\frac1{\sqrt2}(\lvert0\rangle+\lvert1\rangle)\otimes\lvert0\rangle=\frac{\lver
 ### Classical rule
 
 CNOT: control $x$, target $y$, output $(x,\ y\oplus x)$ with top wire controlling bottom in the default diagram.
-$$\operatorname{CNOT}\lvert xy\rangle=\lvert x,\ y\oplus x\rangle.$$
+
+$$
+\operatorname{CNOT}\lvert xy\rangle=\lvert x,\ y\oplus x\rangle.
+$$
+
 ### Projector sum
-$$\operatorname{CNOT}_{\text{top}\to\text{bottom}} =P_0\otimes I+P_1\otimes X$$
+
+$$
+\operatorname{CNOT}_{\text{top}\to\text{bottom}}
+=P_0\otimes I+P_1\otimes X
+$$
+
 - If control $0$: $P_0$ survives, target untouched.
 - If control $1$: $P_1$ survives, apply $X$ on target.
 
 ### Matrix (basis order $\lvert00\rangle,\lvert01\rangle,\lvert10\rangle,\lvert11\rangle$)
-$$\begin{pmatrix} 1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0 \end{pmatrix}.$$
+
+$$
+\begin{pmatrix}
+1&0&0&0\\0&1&0&0\\0&0&0&1\\0&0&1&0
+\end{pmatrix}.
+$$
+
 ### Walkthrough $\lvert10\rangle\to\lvert11\rangle$
 
 Only $P_1\otimes X$ acts: $\lvert1\rangle$ on control, $X$ flips target $0\to1$.
@@ -958,7 +1268,13 @@ One factor per wire in top-to-bottom order. On control wires use $P_0$ or $P_1$;
 ### Four-wire example ($q_3,q_2,q_1,q_0$ top to bottom)
 
 Control $q_0$ (bottom), target $q_3$ (top):
-$$\operatorname{CNOT}(q_0,q_3) =I\otimes I\otimes I\otimes P_0 +X\otimes I\otimes I\otimes P_1.$$
+
+$$
+\operatorname{CNOT}(q_0,q_3)
+=I\otimes I\otimes I\otimes P_0
++X\otimes I\otimes I\otimes P_1.
+$$
+
 Effect: when rightmost bit is $1$, flip leftmost bit — e.g. $\lvert0001\rangle\leftrightarrow\lvert1001\rangle$.
 
 ![Four-wire CNOT with control q0 on the bottom wire, target q3 on the top wire and identities on q2 and q1.](/quantum-mechanics/module-04-qc-foundations-continued/assets/09_four_wire_cnot.png)
@@ -970,8 +1286,8 @@ Effect: when rightmost bit is $1$, flip leftmost bit — e.g. $\lvert0001\rangle
 ## 23. Deriving the Bell state
 
 ### Circuit
-$$\lvert00\rangle\xrightarrow{H\otimes I}\frac{\lvert00\rangle+\lvert10\rangle}{\sqrt2}\xrightarrow{\mathrm{CNOT}}\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}=\lvert\Phi^+\rangle$$
-.
+
+$\lvert00\rangle\xrightarrow{H\otimes I}\frac{\lvert00\rangle+\lvert10\rangle}{\sqrt2}\xrightarrow{\mathrm{CNOT}}\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt2}=\lvert\Phi^+\rangle$.
 
 ### Line-by-line CNOT on superposition
 
@@ -1003,7 +1319,11 @@ Output $\frac1{\sqrt2}(\lvert00\rangle+\lvert11\rangle)$.
 - **Entangled:** pure joint state that is **not** a product.
 
 ### Amplitude table
-$$M=\begin{pmatrix}c_{00}&c_{01}\\c_{10}&c_{11}\end{pmatrix}.$$
+
+$$
+M=\begin{pmatrix}c_{00}&c_{01}\\c_{10}&c_{11}\end{pmatrix}.
+$$
+
 Product $(a,b)^T\otimes(c,d)^T$ has rows $a(c,d)$ and $b(c,d)$ → determinant $ac\cdot bd-ad\cdot bc=0$.
 
 ### $\lvert\Phi^+\rangle$
@@ -1034,7 +1354,12 @@ Each party sees random bits alone; correlations appear only comparing records.
 
 ## 26. Quantum oracles $U_f$
 
-### Definition$$U_f\lvert x\rangle\lvert y\rangle=\lvert x\rangle\lvert y\oplus f(x)\rangle.$$
+### Definition
+
+$$
+U_f\lvert x\rangle\lvert y\rangle=\lvert x\rangle\lvert y\oplus f(x)\rangle.
+$$
+
 ### Reversibility
 
 Apply $U_f$ twice → XOR with $f(x)$ twice → original $y$. So $U_f^2=I$.
@@ -1070,7 +1395,12 @@ $X\lvert-\rangle=-\lvert-\rangle$, while $X\lvert+\rangle=\lvert+\rangle$.
 ### Statement
 
 With helper in $\lvert-\rangle$,
-$$U_f\big(\lvert x\rangle\lvert-\rangle\big) =(-1)^{f(x)}\lvert x\rangle\lvert-\rangle.$$
+
+$$
+U_f\big(\lvert x\rangle\lvert-\rangle\big)
+=(-1)^{f(x)}\lvert x\rangle\lvert-\rangle.
+$$
+
 ### Proof sketch (fixed $x$)
 
 - If $f(x)=0$, helper unchanged → factor $+1$.
@@ -1079,7 +1409,12 @@ $$U_f\big(\lvert x\rangle\lvert-\rangle\big) =(-1)^{f(x)}\lvert x\rangle\lvert-\
 Helper ket factors out unchanged.
 
 ### Superposition on input
-$$U_f\big(\lvert+\rangle\lvert-\rangle\big) =\frac{(-1)^{f(0)}\lvert0\rangle+(-1)^{f(1)}\lvert1\rangle}{\sqrt2}\otimes\lvert-\rangle.$$
+
+$$
+U_f\big(\lvert+\rangle\lvert-\rangle\big)
+=\frac{(-1)^{f(0)}\lvert0\rangle+(-1)^{f(1)}\lvert1\rangle}{\sqrt2}\otimes\lvert-\rangle.
+$$
+
 Copy function: signs $(+1,-1)$ → input becomes $\lvert-\rangle$ while helper still $\lvert-\rangle$.
 
 ![Animation of phase kickback for f of x equals x. The helper receives X on the input-one branch, which gives that branch a minus sign.](/quantum-mechanics/module-04-qc-foundations-continued/assets/13_phase_kickback.gif)
@@ -1115,13 +1450,18 @@ $s_k=(-1)^{f(k)}$.
 Let $\lvert\psi_3\rangle=(s_0\lvert0\rangle+s_1\lvert1\rangle)\lvert-\rangle/\sqrt2$.
 
 Apply $H$ to top qubit using linearity:
-$$\frac{\lvert-\rangle}{\sqrt2}\Big[s_0 H\lvert0\rangle+s_1 H\lvert1\rangle\Big].$$
-Substitute 
-$$H\lvert0\rangle=\frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2}$$
-, 
-$$H\lvert1\rangle=\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}$$
-:
-$$\frac{\lvert-\rangle}{2}\Big[s_0(\lvert0\rangle+\lvert1\rangle)+s_1(\lvert0\rangle-\lvert1\rangle)\Big] =\frac{\lvert-\rangle}{2}\Big[(s_0+s_1)\lvert0\rangle+(s_0-s_1)\lvert1\rangle\Big].$$
+
+$$
+\frac{\lvert-\rangle}{\sqrt2}\Big[s_0 H\lvert0\rangle+s_1 H\lvert1\rangle\Big].
+$$
+
+Substitute $H\lvert0\rangle=\frac{\lvert0\rangle+\lvert1\rangle}{\sqrt2}$, $H\lvert1\rangle=\frac{\lvert0\rangle-\lvert1\rangle}{\sqrt2}$:
+
+$$
+\frac{\lvert-\rangle}{2}\Big[s_0(\lvert0\rangle+\lvert1\rangle)+s_1(\lvert0\rangle-\lvert1\rangle)\Big]
+=\frac{\lvert-\rangle}{2}\Big[(s_0+s_1)\lvert0\rangle+(s_0-s_1)\lvert1\rangle\Big].
+$$
+
 Helper unchanged as $\lvert-\rangle$ factor.
 
 ![Deutsch circuit animation comparing a constant oracle with a balanced oracle through preparation, kickback, and the final Hadamard.](/quantum-mechanics/module-04-qc-foundations-continued/assets/14_deutsch_algorithm.gif)
@@ -1167,7 +1507,11 @@ $f:\{0,1\}^n\to\{0,1\}$ is either **constant** or **balanced** (exactly half out
 5. Measure: all-zero string ⇔ constant.
 
 ### Amplitude on $\lvert0\rangle^{\otimes n}$
-$$\operatorname{amp}(0^n)=\frac{1}{2^n}\sum_{x}(-1)^{f(x)}.$$
+
+$$
+\operatorname{amp}(0^n)=\frac{1}{2^n}\sum_{x}(-1)^{f(x)}.
+$$
+
 - Constant $f$: all signs equal → magnitude $1$.
 - Balanced: half $+1$, half $-1$ → exact cancellation → amplitude $0$.
 
@@ -1247,4 +1591,26 @@ Control $q_2$: $P_0\otimes I\otimes I+P_1\otimes I\otimes X$ swaps $100\leftrigh
 Control $q_0$: $I\otimes I\otimes P_0+X\otimes I\otimes P_1$ swaps $001\leftrightarrow101$, $011\leftrightarrow111$.
 
 Build $8\times8$ by swapping column pairs in identity ordering $000,\ldots,111$:
-$$C_{2\to0}=\begin{pmatrix} 1&0&0&0&0&0&0&0\\ 0&1&0&0&0&0&0&0\\ 0&0&1&0&0&0&0&0\\ 0&0&0&1&0&0&0&0\\ 0&0&0&0&0&1&0&0\\ 0&0&0&0&1&0&0&0\\ 0&0&0&0&0&0&0&1\\ 0&0&0&0&0&0&1&0 \end{pmatrix},\quad C_{0\to2}=\begin{pmatrix} 1&0&0&0&0&0&0&0\\ 0&0&0&0&0&1&0&0\\ 0&0&1&0&0&0&0&0\\ 0&0&0&0&0&0&0&1\\ 0&0&0&0&1&0&0&0\\ 0&1&0&0&0&0&0&0\\ 0&0&0&0&0&0&1&0\\ 0&0&0&1&0&0&0&0 \end{pmatrix}.$$
+
+$$
+C_{2\to0}=\begin{pmatrix}
+1&0&0&0&0&0&0&0\\
+0&1&0&0&0&0&0&0\\
+0&0&1&0&0&0&0&0\\
+0&0&0&1&0&0&0&0\\
+0&0&0&0&0&1&0&0\\
+0&0&0&0&1&0&0&0\\
+0&0&0&0&0&0&0&1\\
+0&0&0&0&0&0&1&0
+\end{pmatrix},\quad
+C_{0\to2}=\begin{pmatrix}
+1&0&0&0&0&0&0&0\\
+0&0&0&0&0&1&0&0\\
+0&0&1&0&0&0&0&0\\
+0&0&0&0&0&0&0&1\\
+0&0&0&0&1&0&0&0\\
+0&1&0&0&0&0&0&0\\
+0&0&0&0&0&0&1&0\\
+0&0&0&1&0&0&0&0
+\end{pmatrix}.
+$$

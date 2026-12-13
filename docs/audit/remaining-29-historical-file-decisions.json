@@ -1,0 +1,843 @@
+{
+  "generated_at": "2026-12-13T10:16:26.916928+00:00",
+  "file_count": 29,
+  "historical_files": [
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/04-QC-Foundations-Continued/01 Mathematical Foundations Part C/Study_Notes.html",
+      "sha256": "da092244db5c791a482d01d38ec3d86388a7576a7d1f4ba2a4a956700414acba",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\04 QC Foundations Continued\\01 Mathematical Foundations Part C\\Study_Notes.html",
+        "ClassNotes\\04 QC Foundations Continued\\02 QC Foundations Part C\\Study_Notes.html",
+        "ClassNotes\\04 QC Foundations Continued\\03 Gates Circuits\\Study_Notes.html"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "Basename match exists but normalized HTML differs — check JS/CSS/content"
+      ],
+      "revalidated_at": "2026-12-13T10:16:24.460529+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__04-QC-Foundations-Continued__01 Mathematical Foundations Part C__Study_Notes.html",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\04 QC Foundations Continued\\01 Mathematical Foundations Part C\\Study_Notes.html",
+          "ClassNotes\\04 QC Foundations Continued\\02 QC Foundations Part C\\Study_Notes.html",
+          "ClassNotes\\04 QC Foundations Continued\\03 Gates Circuits\\Study_Notes.html"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/04-QC-Foundations-Continued/02 QC Foundations Part C/Study_Notes.html",
+      "sha256": "e7a15e7305862e6fb6a5ac454a1dff0e9fb0ba23806ec697b6d18914378eea3d",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\04 QC Foundations Continued\\01 Mathematical Foundations Part C\\Study_Notes.html",
+        "ClassNotes\\04 QC Foundations Continued\\02 QC Foundations Part C\\Study_Notes.html",
+        "ClassNotes\\04 QC Foundations Continued\\03 Gates Circuits\\Study_Notes.html"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "Basename match exists but normalized HTML differs — check JS/CSS/content"
+      ],
+      "revalidated_at": "2026-12-13T10:16:24.701686+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__04-QC-Foundations-Continued__02 QC Foundations Part C__Study_Notes.html",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\04 QC Foundations Continued\\01 Mathematical Foundations Part C\\Study_Notes.html",
+          "ClassNotes\\04 QC Foundations Continued\\02 QC Foundations Part C\\Study_Notes.html",
+          "ClassNotes\\04 QC Foundations Continued\\03 Gates Circuits\\Study_Notes.html"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/04-QC-Foundations-Continued/03 Gates Circuits/Study_Notes.html",
+      "sha256": "b56daf6005d3c27ca85300fb3ca83b87f517a1e69c809d2cc7c8a45833983970",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\04 QC Foundations Continued\\01 Mathematical Foundations Part C\\Study_Notes.html",
+        "ClassNotes\\04 QC Foundations Continued\\02 QC Foundations Part C\\Study_Notes.html",
+        "ClassNotes\\04 QC Foundations Continued\\03 Gates Circuits\\Study_Notes.html"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "Basename match exists but normalized HTML differs — check JS/CSS/content"
+      ],
+      "revalidated_at": "2026-12-13T10:16:24.897787+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__04-QC-Foundations-Continued__03 Gates Circuits__Study_Notes.html",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\04 QC Foundations Continued\\01 Mathematical Foundations Part C\\Study_Notes.html",
+          "ClassNotes\\04 QC Foundations Continued\\02 QC Foundations Part C\\Study_Notes.html",
+          "ClassNotes\\04 QC Foundations Continued\\03 Gates Circuits\\Study_Notes.html"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/05-Core-Algorithms/03 Gates & Circuit Design Part B/practice/practice_questions.md",
+      "sha256": "3118c3fe793de063e7a742f94ebb143f4145575978467ab1aed29e2e8642d2e5",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms (Part C)\\practice\\practice_questions.md",
+        "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part C)\\practice\\practice_questions.md",
+        "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\01 Gates & Circuit Design (Part C)\\practice\\practice_questions.md"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "LF basename match with content drift"
+      ],
+      "revalidated_at": "2026-12-13T10:16:24.938340+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__05-Core-Algorithms__03 Gates & Circuit Design Part B__practice__practice_questions.md",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms (Part C)\\practice\\practice_questions.md",
+          "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part C)\\practice\\practice_questions.md",
+          "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\01 Gates & Circuit Design (Part C)\\practice\\practice_questions.md"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/06-Gates-Circuits-Algorithms/02 Core Algorithms (Part C)/practice/practice_questions.md",
+      "sha256": "b1030415e911a9e892c258ac9aaf3b600cf17077f433b2b19174c9be0baa6d35",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms (Part C)\\practice\\practice_questions.md",
+        "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part C)\\practice\\practice_questions.md",
+        "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\01 Gates & Circuit Design (Part C)\\practice\\practice_questions.md"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "LF basename match with content drift"
+      ],
+      "revalidated_at": "2026-12-13T10:16:24.991090+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__06-Gates-Circuits-Algorithms__02 Core Algorithms (Part C)__practice__practice_questions.md",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms (Part C)\\practice\\practice_questions.md",
+          "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part C)\\practice\\practice_questions.md",
+          "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\01 Gates & Circuit Design (Part C)\\practice\\practice_questions.md"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/06-Gates-Circuits-Algorithms/03 Core Algorithms (Part C)/practice/practice_questions.md",
+      "sha256": "48d23d7b075427ae143f3855370f6e586bee11be8a9b217ec582baa3021e1fda",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms (Part C)\\practice\\practice_questions.md",
+        "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part C)\\practice\\practice_questions.md",
+        "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\01 Gates & Circuit Design (Part C)\\practice\\practice_questions.md"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "LF basename match with content drift"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.048075+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__06-Gates-Circuits-Algorithms__03 Core Algorithms (Part C)__practice__practice_questions.md",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms (Part C)\\practice\\practice_questions.md",
+          "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part C)\\practice\\practice_questions.md",
+          "ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\01 Gates & Circuit Design (Part C)\\practice\\practice_questions.md"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/07-Gates-Circuits-Algorithms/01 Gates Circuit Design Part D/index.html",
+      "sha256": "80d42390e72c101ba5bc659dbc425956c00305c8e70d3da157bf75765afc631b",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\01 Gates Circuit Design Part D\\index.html",
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\index.html",
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\index.html"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "Basename match exists but normalized HTML differs — check JS/CSS/content"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.085016+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__07-Gates-Circuits-Algorithms__01 Gates Circuit Design Part D__index.html",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\01 Gates Circuit Design Part D\\index.html",
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\index.html",
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\index.html"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/07-Gates-Circuits-Algorithms/01 Gates Circuit Design Part D/practice/Quick_Revision.md",
+      "sha256": "2eb144ed71f2b0a815700b0c83f35b173efdf8474a2a52c7aa620da625199970",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\01 Gates Circuit Design Part D\\practice\\Quick_Revision.md"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "LF basename match with content drift"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.128493+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__07-Gates-Circuits-Algorithms__01 Gates Circuit Design Part D__practice__Quick_Revision.md",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\01 Gates Circuit Design Part D\\practice\\Quick_Revision.md"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/07-Gates-Circuits-Algorithms/02 Core Algorithms (Part E)/index.html",
+      "sha256": "81a4d5f84b4ff759f15562f8616a0179dde631132ebed281227a54b4a82a7a7d",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\01 Gates Circuit Design Part D\\index.html",
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\index.html",
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\index.html"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "Basename match exists but normalized HTML differs — check JS/CSS/content"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.165093+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__07-Gates-Circuits-Algorithms__02 Core Algorithms (Part E)__index.html",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\01 Gates Circuit Design Part D\\index.html",
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\index.html",
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\index.html"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/07-Gates-Circuits-Algorithms/02 Core Algorithms (Part E)/practice/quick-revision.md",
+      "sha256": "1861bf290d6041c4a8fadd915daac4bc8383d7854a58a868b075906879e736c8",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\practice\\quick-revision.md",
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\practice\\quick-revision.md"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "LF basename match with content drift"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.196384+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__07-Gates-Circuits-Algorithms__02 Core Algorithms (Part E)__practice__quick-revision.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-07-gates-circuits-algorithms/core-algorithms-part-e-quick-revision",
+        "quantum-mechanics/module-07-gates-circuits-algorithms/gates-circuit-design-part-d-quick-revision"
+      ],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\practice\\quick-revision.md",
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\practice\\quick-revision.md"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/07-Gates-Circuits-Algorithms/02 Core Algorithms (Part E)/practice/solutions.md",
+      "sha256": "2f3cc463b0d30807332e28a9922d1a0f26c4a20e5681fc91a7d601c340b06055",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\practice\\solutions.md",
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\practice\\solutions.md"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "LF basename match with content drift"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.234175+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__07-Gates-Circuits-Algorithms__02 Core Algorithms (Part E)__practice__solutions.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-07-gates-circuits-algorithms/core-algorithms-part-e-solutions",
+        "quantum-mechanics/module-07-gates-circuits-algorithms/core-algorithms-wrap-up-part-a-solutions"
+      ],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\practice\\solutions.md",
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\practice\\solutions.md"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/07-Gates-Circuits-Algorithms/03 Core Algorithms Wrap-up Part A/index.html",
+      "sha256": "3a961d625e7eb0d4da8c86f5e0cda38068da7d2b1c21a03e0e19c66a80efe96a",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\01 Gates Circuit Design Part D\\index.html",
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\index.html",
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\index.html"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "Basename match exists but normalized HTML differs — check JS/CSS/content"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.268128+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__07-Gates-Circuits-Algorithms__03 Core Algorithms Wrap-up Part A__index.html",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\01 Gates Circuit Design Part D\\index.html",
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\index.html",
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\index.html"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/02-Quantum-Mechanics-Class-Notes/07-Gates-Circuits-Algorithms/03 Core Algorithms Wrap-up Part A/practice/solutions.md",
+      "sha256": "84297867e3a367ce9beeb9a1a35ce40bff5b18fcbef0fefa224f807ac70c82d6",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\practice\\solutions.md",
+        "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\practice\\solutions.md"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "LF basename match with content drift"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.312219+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__02-Quantum-Mechanics-Class-Notes__07-Gates-Circuits-Algorithms__03 Core Algorithms Wrap-up Part A__practice__solutions.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-07-gates-circuits-algorithms/core-algorithms-part-e-solutions",
+        "quantum-mechanics/module-07-gates-circuits-algorithms/core-algorithms-wrap-up-part-a-solutions"
+      ],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\03 Core Algorithms Wrap-up Part A\\practice\\solutions.md",
+          "ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\02 Core Algorithms (Part E)\\practice\\solutions.md"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/00-learning-roadmap.md",
+      "sha256": "d684d2c4a0bb2f4636cd26a67e52c63a048b0c7093ec2a10176b302877ea4b2e",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "MyNotes\\MarkdownNotes\\00-learning-roadmap.md"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "LF basename match with content drift"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.352066+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__00-learning-roadmap.md",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes\\MarkdownNotes\\00-learning-roadmap.md"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/00-why-quantum-computing/notes.md",
+      "sha256": "27f152bb0b1d22628c37872d76868aea2295afc37053b3a3a639c83f837b9034",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.395084+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__00-why-quantum-computing__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/00-why-quantum-computing.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/01-mathematical-foundations/01-scalars-and-vectors/notes.md",
+      "sha256": "1886439d7e78835155659f918b7db9bd37685eb604e35aefb904a39d51fde9af",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.437147+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__01-mathematical-foundations__01-scalars-and-vectors__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/01-mathematical-foundations/01-scalars-and-vectors.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/01-mathematical-foundations/02-vector-notation-and-bra-ket/notes.md",
+      "sha256": "db48b5b868d65fa8679f23d969d98879d891a9a889846f861563cf4de9b9f437",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.481777+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__01-mathematical-foundations__02-vector-notation-and-bra-ket__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/01-mathematical-foundations/02-vector-notation-and-bra-ket.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/01-mathematical-foundations/03-matrix-multiplication/notes.md",
+      "sha256": "6706df8ec2a28c62403cae8b41bb8ff8241645a752f6aa27e262d7e584ea9075",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.517481+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__01-mathematical-foundations__03-matrix-multiplication__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/01-mathematical-foundations/03-matrix-multiplication.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/01-mathematical-foundations/04-complex-numbers-and-unitary-matrices/notes.md",
+      "sha256": "0af7cfeb7fe2381dab6ef9636da5bb28e3b623ac08a62a5b403c98a8f6e95236",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.553915+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__01-mathematical-foundations__04-complex-numbers-and-unitary-matrices__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/01-mathematical-foundations/04-complex-numbers-and-unitary-matrices.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/01-mathematical-foundations/05-tensor-products/notes.md",
+      "sha256": "365d3196939b635dfeb39bf09824cd09954af1022c66a770798557620ad426bb",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.591501+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__01-mathematical-foundations__05-tensor-products__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/01-mathematical-foundations/05-tensor-products.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/02-quantum-computing-foundations/01-classical-bits-and-reversibility/notes.md",
+      "sha256": "84bd056cda0efc443eb7dc2f261851146f2b5b5c66d653bb010d7706af0d27a9",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.624587+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__02-quantum-computing-foundations__01-classical-bits-and-reversibility__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/02-quantum-computing-foundations/01-classical-bits-and-reversibility.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/02-quantum-computing-foundations/02-representing-multiple-qubits/notes.md",
+      "sha256": "06c9a6876837a26f61b42d9b7ca7bcb72b50d447d0fe8921117069a296213271",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.666545+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__02-quantum-computing-foundations__02-representing-multiple-qubits__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/02-quantum-computing-foundations/02-representing-multiple-qubits.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/02-quantum-computing-foundations/03-cnot-gate/notes.md",
+      "sha256": "d363a84b5b65a67613600668a9e2703e9a41c4818e1600278863a2a4c0c3a958",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.707356+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__02-quantum-computing-foundations__03-cnot-gate__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/02-quantum-computing-foundations/03-cnot-gate.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/02-quantum-computing-foundations/04-the-qubit/notes.md",
+      "sha256": "8e55d148b52211d7f71df1a7c7f84e980cbbc4bcdcca3d041a7fe87c8dc2d082",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.745931+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__02-quantum-computing-foundations__04-the-qubit__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/02-quantum-computing-foundations/04-the-qubit.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/02-quantum-computing-foundations/05-pauli-x-gate/notes.md",
+      "sha256": "f9a1f435db8982d9ac874b10044af50cf0284df443419e3535b2de2fa25d5d71",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.787321+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__02-quantum-computing-foundations__05-pauli-x-gate__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/02-quantum-computing-foundations/05-pauli-x-gate.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/02-quantum-computing-foundations/06-hadamard-gate/notes.md",
+      "sha256": "b6969a879e6fc2ad0f5970da4879b5b1ec636a467536c056f8d15c8c8f2ccc58",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.816134+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__02-quantum-computing-foundations__06-hadamard-gate__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/02-quantum-computing-foundations/06-hadamard-gate.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/02-quantum-computing-foundations/07-combining-x-and-h/notes.md",
+      "sha256": "3eb64d17412160b88f66ec197a4f820f7213fb63a31561b0474cb8c170211dbc",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_migration_into_linefolders",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "supplementary / old notes path"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.844127+00:00",
+      "proposed_permanent_destination": "MyNotes or ClassNotes under Linefolders (see candidates)",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__02-quantum-computing-foundations__07-combining-x-and-h__notes.md",
+      "overlap_lesson_ids": [
+        "quantum-mechanics/module-03-qc-foundations/bloch-sphere-updated-notes"
+      ],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes/MarkdownNotes/02-quantum-computing-foundations/07-combining-x-and-h.md"
+        ],
+        "evidence": "Every non-empty line present verbatim in the flattened Linefolders note (only relative link targets differ: <topic>/notes.md -> <topic>.md). Referenced images present in MyNotes/MarkdownNotes/assets/images.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/03-Quantum-Mechanics-Old-Notes/MarkdownNotes/assets/image-mapping.md",
+      "sha256": "0c416d408ccdb0d7d407ac9740434aa543a545731e02d38d4538e13fa323685b",
+      "preservation_manifest_class": "unique_educational_material",
+      "reconciliation_class": "requires_reconciliation",
+      "linefolders_candidates": [
+        "MyNotes\\MarkdownNotes\\assets\\image-mapping.md"
+      ],
+      "website_candidates": [],
+      "evidence": [
+        "LF basename match with content drift"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.876883+00:00",
+      "proposed_permanent_destination": "reconcile into Linefolders lesson folder or public/ mirror",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__03-Quantum-Mechanics-Old-Notes__MarkdownNotes__assets__image-mapping.md",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": true,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "archive_only",
+        "preserved_at": [
+          "MyNotes\\MarkdownNotes\\assets\\image-mapping.md"
+        ],
+        "evidence": "Re-verified 2026-12-13: all visible text (HTML) / non-empty lines (Markdown) present in the Linefolders counterpart; remaining differences are file-path references only (notes.md -> lecture-notes.md/Lecture_Notes.md, <topic>/notes.md -> <topic>.md) and embed script patches. Obsidian copy retained in verified backup.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    },
+    {
+      "obsidian_path": "MyLearningNotes/04-Shared-Resources/embed/README.txt",
+      "sha256": "20ca35a880d31d887f9ad6218046271062c6a85eed53e49f9d428300fff9e999",
+      "preservation_manifest_class": "requires_human_review",
+      "reconciliation_class": "requires_manual_review",
+      "linefolders_candidates": [],
+      "website_candidates": [],
+      "evidence": [
+        "README or index-style file; not primary lesson notes",
+        "Non-Markdown README.txt — verify manually"
+      ],
+      "revalidated_at": "2026-12-13T10:16:25.927293+00:00",
+      "proposed_permanent_destination": "manual review before any migration",
+      "staging_copy": "docs\\audit\\staging-historical\\MyLearningNotes__04-Shared-Resources__embed__README.txt",
+      "overlap_lesson_ids": [],
+      "already_preserved_in_linefolders": false,
+      "already_preserved_on_website": false,
+      "final_preservation_decision": {
+        "decision": "preserved_in_linefolders",
+        "preserved_at": [
+          "embed/README.md#legacy-obsidian-host-historical"
+        ],
+        "evidence": "Obsidian-plugin setup note appended verbatim as a historical section of the Linefolders embed README; staging copy kept under docs/audit/staging-historical.",
+        "decided_at": "2026-12-13T12:43:26.649350+00:00"
+      }
+    }
+  ],
+  "final_decision_summary": {
+    "archive_only": 28,
+    "preserved_in_linefolders": 1
+  }
+}

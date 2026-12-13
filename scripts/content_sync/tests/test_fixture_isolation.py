@@ -52,9 +52,10 @@ class TestProductionStateIsolation(unittest.TestCase):
             os.environ.pop(_ENV_STATE, None)
 
     def test_end_to_end_subprocess_uses_isolated_registry_env(self) -> None:
-        """Run module-10 fixture with env overrides; production files must stay identical."""
-        before_reg = _sha256_file(_REGISTRY)
-        before_state = _sha256_file(_STATE)
+        """Run module-10 fixture; production registry/state must stay identical."""
+        from content_sync.tests.production_inventory import capture_production_inventory, diff_inventories
+
+        before = capture_production_inventory()
         env = os.environ.copy()
         env[_ENV_REGISTRY] = str(Path(env.get("TEMP", "/tmp")) / "qm-isolated-registry.json")
         env[_ENV_STATE] = str(Path(env.get("TEMP", "/tmp")) / "qm-isolated-state.json")
@@ -75,5 +76,5 @@ class TestProductionStateIsolation(unittest.TestCase):
         )
         if proc.returncode != 0:
             self.fail(f"fixture subprocess failed:\n{proc.stdout}\n{proc.stderr}")
-        self.assertEqual(_sha256_file(_REGISTRY), before_reg)
-        self.assertEqual(_sha256_file(_STATE), before_state)
+        issues = diff_inventories(before, capture_production_inventory())
+        self.assertEqual(issues, [], "\n".join(issues))

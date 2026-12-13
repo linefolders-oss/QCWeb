@@ -4,8 +4,11 @@ description: "Coupling maps, SWAP routing, and transpiler concepts."
 sidebar:
   order: 2
 ---
-
 import LessonEmbed from '../../../../components/LessonEmbed.astro';
+
+
+
+
 
 # Gates & Circuit Design — Part D: Compilation, Placement and Routing
 
@@ -16,7 +19,7 @@ import LessonEmbed from '../../../../components/LessonEmbed.astro';
 
 > **The whole lecture in one sentence:** We can design a mathematically correct quantum circuit, yet a real chip may not be able to run it directly; a **compiler** rewrites its gates and arranges its qubit interactions to fit the chip's hardware while trying to avoid extra gates and errors.
 
-**How to use this study guide:** Read in order. Use each **Interactive** demonstration on this page (demos work offline). Use **Next**, **Previous**, **Play**, or the selection controls to see each change. **Try the animation** links in the text point to the same demos. Numbers and examples in the tables are the professor's classroom/demo results, not universal hardware guarantees.
+**How to use this study guide:** Read in order. Use each **Interactive** demonstration on this page (demos work offline). Use **Next**, **Previous**, **Play**, or the selection controls to see each change. Numbers and examples in the tables are the professor's classroom/demo results, not universal hardware guarantees.
 
 ---
 
@@ -64,7 +67,15 @@ A **Toffoli/CCX** has **two controls** and **one target**. The target flips only
 Why did the professor say, *“The answer depends on the machine”*? Because gate counts before hardware mapping do **not** yet include the cost of moving logical qubit states around a chip or converting to the native gate set.
 
 **Example:** Our adder initially needs 35 CNOTs. After inserting 6 SWAPs, if each SWAP costs 3 additional CNOTs, the routing-only total would be:
-$$35 + 6\times 3 = 35+18=53\text{ CNOTs}.$$
+
+
+$$
+
+35 + 6\times 3 = 35+18=53\text{ CNOTs}.
+
+$$
+
+
 This increase is called a **routing tax**. We will derive why a SWAP costs three CNOTs and where the six SWAPs come from later.
 
 ---
@@ -164,8 +175,22 @@ This is why an abstract program can be machine-independent while the resulting h
 In conventional CMOS logic, a two-input **NAND** can be built using **4 transistors** in a standard static CMOS gate. A two-input **AND** can be built using a NAND followed by a NOT (inverter), giving a simple implementation using **6 transistors**.
 
 We can show the conversion:
-$$\mathrm{NAND}(a,b)=\neg(a\land b)$$
-$$a\land b=\neg\bigl(\mathrm{NAND}(a,b)\bigr).$$
+
+
+$$
+
+\mathrm{NAND}(a,b)=\neg(a\land b)
+
+$$
+
+
+$$
+
+a\land b=\neg\bigl(\mathrm{NAND}(a,b)\bigr).
+
+$$
+
+
 If `a=1` and `b=1`, NAND first gives 0, and NOT flips it to 1. If either input is 0, NAND returns 1, which NOT turns into 0. Thus the compound circuit behaves exactly like AND.
 
 | Technology | Classroom native building block | Teaching point |
@@ -176,7 +201,16 @@ If `a=1` and `b=1`, NAND first gives 0, and NOT flips it to 1. If either input i
 | Some memristor/processing-in-memory schemes | IMPLY or NOR | Logic primitives depend on physical medium |
 
 **Majority gate:** `MAJ(a,b,c)` returns 1 when at least **two of the three** inputs are 1. Hence:
-$$\mathrm{AND}(a,b)=\mathrm{MAJ}(a,b,0),\qquad \mathrm{OR}(a,b)=\mathrm{MAJ}(a,b,1).$$
+
+
+$$
+
+\mathrm{AND}(a,b)=\mathrm{MAJ}(a,b,0),\qquad
+\mathrm{OR}(a,b)=\mathrm{MAJ}(a,b,1).
+
+$$
+
+
 For `a=1,b=0`: `MAJ(1,0,0)=0` and `MAJ(1,0,1)=1` — matching AND and OR.
 
 **Connection to quantum:** Our compiler is doing the same conceptual job as the classical technology mapper: **take a desired logical operation and rewrite it in the language offered by the technology**. The underlying quantum operations are, however, reversible unitary transformations, not merely Boolean truth tables.
@@ -199,27 +233,88 @@ A two-qubit computational basis is `|00⟩`, `|01⟩`, `|10⟩`, `|11⟩`. The *
 | `|11⟩` | `|10⟩` | `−|11⟩` |
 
 CNOT flips a **bit**. CZ introduces a **relative phase**. The important identity is:
-$$\boxed{CX_{c,t}=(I\otimes H_t)\,CZ_{c,t}\,(I\otimes H_t)}$$
+
+
+$$
+
+\boxed{CX_{c,t}=(I\otimes H_t)\,CZ_{c,t}\,(I\otimes H_t)}
+
+$$
+
+
 The rightmost operation acts first. In circuit-time order: **H on target → CZ on control and target → H on target**.
 
 ### 6.2 Prove the identity with a concrete example `|10⟩`
 
 Start with control `1`, target `0`. Use:
-$$H|0\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2},\qquad H|1\rangle=\frac{|0\rangle-|1\rangle}{\sqrt2}.$$
+
+
+$$
+
+H|0\rangle=\frac{|0\rangle+|1\rangle}{\sqrt2},\qquad
+H|1\rangle=\frac{|0\rangle-|1\rangle}{\sqrt2}.
+
+$$
+
+
 **Step 1: H on the target.**
-$$|10\rangle\ \longrightarrow\ |1\rangle\otimes\frac{|0\rangle+|1\rangle}{\sqrt2} =\frac{|10\rangle+|11\rangle}{\sqrt2}.$$
+
+
+$$
+
+|10\rangle\ \longrightarrow\
+|1\rangle\otimes\frac{|0\rangle+|1\rangle}{\sqrt2}
+=\frac{|10\rangle+|11\rangle}{\sqrt2}.
+
+$$
+
+
 **Step 2: CZ.** Only `|11⟩` gains a minus sign:
-$$\frac{|10\rangle+|11\rangle}{\sqrt2} \ \longrightarrow\ \frac{|10\rangle-|11\rangle}{\sqrt2}.$$
+
+
+$$
+
+\frac{|10\rangle+|11\rangle}{\sqrt2}
+\ \longrightarrow\
+\frac{|10\rangle-|11\rangle}{\sqrt2}.
+
+$$
+
+
 **Step 3: Another H on the target.** Because `H((|0⟩−|1⟩)/√2)=|1⟩`, we get:
-$$|1\rangle\otimes |1\rangle=\boxed{|11\rangle}.$$
+
+
+$$
+
+|1\rangle\otimes |1\rangle=\boxed{|11\rangle}.
+
+$$
+
+
 That is exactly what **CNOT** does to `|10⟩`. Repeat this proof on the other three basis states to establish the two gates are equivalent on **every** two-qubit state by linearity.
 
 ### 6.3 Translating H further into single-qubit native gates
 
 The lecture uses a decomposition of H (up to an irrelevant **global phase**):
-$$\boxed{H\ \doteq\ R_z(\pi/2)\;SX\;R_z(\pi/2)}.$$
+
+
+$$
+
+\boxed{H\ \doteq\ R_z(\pi/2)\;SX\;R_z(\pi/2)}.
+
+$$
+
+
 Here `≐` means *equal up to a global phase*. `SX` is the same as `√X`. Since the H-CZ-H construction requires **two H gates**, and each H is represented by **2 Rz + 1 SX**, we obtain:
-$$\boxed{1\,CZ+2\,SX+4\,R_z}$$
+
+
+$$
+
+\boxed{1\,CZ+2\,SX+4\,R_z}
+
+$$
+
+
 for this specific CNOT decomposition. The numerical coefficient **4** comes from two H gates × two `Rz` each. The coefficient **2** comes from two H gates × one `SX` each.
 
 **What is a global phase?** Multiplying every amplitude in a pure state by the same complex number `e^{iφ}` does not change measurement probabilities. Thus a gate decomposition can differ by a common phase and still implement the same observable action.
@@ -320,7 +415,15 @@ The professor connects this to the broader idea of **in-memory/processing-in-mem
 ## 9. The GHZ-4 problem: a beautiful circuit meets a linear chip
 
 **Slides 9–11; PDF pages 5–7.** A four-qubit GHZ state is:
-$$\boxed{|GHZ_4\rangle=\frac{|0000\rangle+|1111\rangle}{\sqrt2}}.$$
+
+
+$$
+
+\boxed{|GHZ_4\rangle=\frac{|0000\rangle+|1111\rangle}{\sqrt2}}.
+
+$$
+
+
 It means measurement in the Z basis gives `0000` with probability 1/2 or `1111` with probability 1/2. Before measurement, this is an entangled superposition, not merely a classical coin flip.
 
 ### 9.1 Build GHZ-4 with H and three CNOTs
@@ -357,7 +460,15 @@ Consider two basis bits `(a,b)`. Execute:
 3. `CX(a,b)` → `(b, (b⊕a)⊕b)` = `(b,a)` because `b⊕b=0`.
 
 The final result is exactly the input pair **exchanged**. Thus:
-$$\boxed{SWAP(a,b)=CX(a,b)\;CX(b,a)\;CX(a,b)}.$$
+
+
+$$
+
+\boxed{SWAP(a,b)=CX(a,b)\;CX(b,a)\;CX(a,b)}.
+
+$$
+
+
 The expression shows gate sequence left-to-right; if you write matrices in an algebraic product, remember rightmost acts first. The same identity holds for **arbitrary quantum states** by linearity, not just the computational basis.
 
 **Numerical example:** Start `|01⟩`:
@@ -457,9 +568,26 @@ No state needs to move at all. This is a strong hint for the compiler: **qubits 
 ## 11. Why the compiler uses heuristics: too many possibilities
 
 **Slide 14; PDF pages 8–9.** With four logical qubits and four physical positions, there are:
-$$4! = 4\times3\times2\times1=24$$
+
+
+$$
+
+4! = 4\times3\times2\times1=24
+
+$$
+
+
 possible initial one-to-one placements. With 20 qubits:
-$$20! =20\times19\times18\times\cdots\times1 =2,432,902,008,176,640,000\approx2.4\times10^{18}.$$
+
+
+$$
+
+20! =20\times19\times18\times\cdots\times1
+=2,432,902,008,176,640,000\approx2.4\times10^{18}.
+
+$$
+
+
 This counts **only the initial seatings**. The compiler must also consider possible **sequences of SWAPs** and the order of legal gates. Finding a minimum-SWAP solution in the general case is computationally hard (**NP-hard**).
 
 A **heuristic** is a rule that finds a good solution without proving it is always the absolute best. A navigation app might choose a good route through a huge road network without exhaustively testing every possible route. Likewise, a quantum transpiler tries to place and route quickly and well.
@@ -496,7 +624,15 @@ The next two operations are:
 2. `CX(q1,q4)` — then act on q1 and q4.
 
 **Graph distance** on the line = number of edges between the two occupied physical positions. If the distance is **1**, the qubits are neighbours. At the start:
-$$d(q4,q0)=|4-0|=4,\qquad d(q1,q4)=|1-4|=3.$$
+
+
+$$
+
+d(q4,q0)=|4-0|=4,\qquad d(q1,q4)=|1-4|=3.
+
+$$
+
+
 For gate 1, moving `q0` toward `q4` **or** moving `q4` toward `q0` decreases the distance from 4 to 3. A **greedy** router looks only at the current gate and may arbitrarily choose to move q0 right.
 
 ### 12.1 Greedy choice: move q0 right
@@ -533,7 +669,15 @@ The core classroom procedure is:
 ### 13.1 The simple classroom scoring formula
 
 The lecture uses:
-$$\boxed{\mathrm{Score}} = D_{\rm front} + \frac12 D_{\rm future}}$$
+
+
+$$
+
+\boxed{\text{Score} = D_{\rm front} + \frac12 D_{\rm future}}
+
+$$
+
+
 where:
 
 - `D_front` = sum of graph distances for the currently ready two-qubit gates **after** the candidate SWAP.
@@ -644,7 +788,15 @@ These are **specific transpilation-demo outcomes** and can change with backend, 
 ### 15.1 The adder's routing tax
 
 Recall the same adder starts with **35 CNOTs** in the example. Converting a SWAP to three CNOTs gives:
-$$\boxed{N_{CX}=35+3N_{SWAP}}$$
+
+
+$$
+
+\boxed{N_{CX}=35+3N_{SWAP}}
+
+$$
+
+
 This simple equation counts the original CNOTs plus the three-CNOT decompositions of routing SWAPs **before any additional cancellations**.
 
 | Chip/coupling map | Initial layout | SWAPs | CNOT-equivalent count |
@@ -658,9 +810,25 @@ This simple equation counts the original CNOTs plus the three-CNOT decomposition
 | Heavy-hex (19) | SABRE | 6 | **53** |
 
 **Work one row:** Heavy-hex trivial placement, 26 SWAPs:
-$$35+3(26)=35+78=\boxed{113}.$$
+
+
+$$
+
+35+3(26)=35+78=\boxed{113}.
+
+$$
+
+
 **Work another row:** With SABRE placement, 6 SWAPs:
-$$35+3(6)=35+18=\boxed{53}.$$
+
+
+$$
+
+35+3(6)=35+18=\boxed{53}.
+
+$$
+
+
 The professor highlights that 53 is about **51.4% more** than 35: `((53−35)/35)×100 ≈ 51.4%`. And 113 is **over three times** 35: `113/35 ≈ 3.23`.
 
 Each additional entangling gate and extra circuit time introduces further chances for noise and errors. This links directly to the course's **phase-error and bit-flip/noise** discussions: a high-level circuit can be logically correct yet unreliable on a noisy implementation.
@@ -690,7 +858,15 @@ Each additional entangling gate and extra circuit time introduces further chance
 ## 16. The complete compiler/transpiler pipeline
 
 **Slide 23; PDF pages 15–16.** The professor gives these Qiskit stage names:
-$$\boxed{\mathrm{init}}\to\text{layout}\to\text{routing}\to\text{translation}\to\text{optimisation}\to\text{scheduling}}$$
+
+
+$$
+
+\boxed{\text{init}\to\text{layout}\to\text{routing}\to\text{translation}\to\text{optimisation}\to\text{scheduling}}
+
+$$
+
+
 | Stage | Beginner explanation | What may change? |
 |---|---|---|
 | **Init** | Break unsupported large gates into simpler ones | Toffoli becomes smaller gates |
@@ -983,7 +1159,7 @@ All linked HTML files include their own styling and JavaScript, open directly fr
 
 ### Sources and scope
 
-- The professor's primary narrative is the spoken *Gates Circuit Design Part D* lecture (consolidated in these notes).
-- Diagrams, numbers and tables were cross-checked against the original slide deck, particularly slides 3, 6–7, 9–13, 15–25.
+- The professor's primary narrative is the supplied lecture transcript, *01 Gates Circuit Design Part D.txt*.
+- The diagrams, numbers and tables were cross-checked against the supplied slide deck, *01 Gates Circuit Design Part D.pdf*, particularly slides 3, 6–7, 9–13, 15–25.
 - The supporting reference for SABRE named in the slides is G. Li, Y. Ding and Y. Xie, **“Tackling the qubit mapping problem for NISQ-era quantum devices”** (ASPLOS 2019). The lecture also names work by Cowtan et al. (TQC 2019) and Siraichi et al. (CGO 2018).
 - Formula derivations, additional clarifications, worked examples and the offline interactives were prepared to support beginning learners. Reported transpilation counts are *lecture outputs*, not independent benchmarks or promises about current machines.

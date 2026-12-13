@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -41,9 +42,16 @@ def copy_and_patch_html(src: Path, dest: Path) -> None:
     text = src.read_text(encoding="utf-8")
     text = prepare_html_content(text)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(text, encoding="utf-8")
+    # LF on disk so hashes match prepared_html_bytes (avoids Windows CRLF expansion).
+    dest.write_text(text, encoding="utf-8", newline="\n")
 
 
 def prepared_html_bytes(src: Path) -> bytes:
     text = prepare_html_content(src.read_text(encoding="utf-8"))
     return text.encode("utf-8")
+
+
+def semantic_prepared_html_sha256(path: Path) -> str:
+    """Hash of embed-prepared HTML; idempotent on already-published files."""
+    text = prepare_html_content(path.read_text(encoding="utf-8"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()

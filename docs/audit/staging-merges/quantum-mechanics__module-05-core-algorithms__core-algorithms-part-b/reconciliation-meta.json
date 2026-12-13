@@ -1,0 +1,38 @@
+{
+  "lesson_id": "quantum-mechanics/module-05-core-algorithms/core-algorithms-part-b",
+  "title": null,
+  "destination_mdx": "quantum-mechanics/module-05-core-algorithms/core-algorithms-part-b.mdx",
+  "lesson_url_path": "/quantum-mechanics/module-05-core-algorithms/core-algorithms-part-b/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "formatting_only",
+    "linefolders_lesson_embed_markup",
+    "missing_images_in_linefolders",
+    "missing_images_on_website",
+    "website_specific_components_or_imports"
+  ],
+  "recommended_decision": "adopt_linefolders_as_is",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Body parity after conversion; site keeps imports/embed wrappers.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\ClassNotes\\05 Core Algorithms\\02 Core Algorithms Part B\\notes\\lecture-notes.md",
+  "source_sha256": "ca3f09e20559570bee17bc481c2dfc615f11ef3bd93178347aded45f99cb6753",
+  "destination_sha256": "64596771599a3adc493701e5389a47661944e8a6ef79100ccba5fdf0b118e52a",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\quantum-mechanics__module-05-core-algorithms__core-algorithms-part-b\\proposed-merge.md",
+  "proposed_content_sha256": "6aceef39b74b1a2b9b18817ed8d021c1144bf26c0a356a708315543cd34c4c05",
+  "obsidian_historical_path": null,
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.9889,
+  "word_counts": {
+    "converted_linefolders": 8843,
+    "published_mdx_body": 8607,
+    "obsidian_historical": 0
+  },
+  "sections_added_from_website": [],
+  "sections_linefolders_only": [],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "identical": 16
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\quantum-mechanics__module-05-core-algorithms__core-algorithms-part-b"
+}

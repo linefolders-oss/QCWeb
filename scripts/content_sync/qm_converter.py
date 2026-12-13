@@ -6,6 +6,7 @@ import json
 import re
 from pathlib import Path
 
+from content_sync.matrix_row_separators import fix_matrix_doubled_row_separators_in_display_math
 from content_sync.markdown_converter import (
     apply_essence_math_pipeline,
     estimate_min_height,
@@ -37,37 +38,24 @@ ANIM_LINK_IN_BLOCKQUOTE_RE = re.compile(
 )
 
 
-def escape_curly_braces_in_inline_math(text: str) -> str:
-    def repl(m: re.Match[str]) -> str:
-        body = m.group(1)
-        if "{" not in body and "}" not in body:
-            return m.group(0)
-        body = body.replace("{", r"\lbrace ").replace("}", r"\rbrace ")
-        return f"${body}$"
-
-    parts = re.split(r"(\$\$[\s\S]*?\$\$)", text)
-    out: list[str] = []
-    for i, seg in enumerate(parts):
-        if i % 2 == 1:
-            out.append(seg)
-        else:
-            out.append(re.sub(r"\$([^$\n]+)\$", repl, seg))
-    return "".join(out)
+def convert_latex_display_delimiters(text: str) -> str:
+    """Map \\[ / \\] to $$ fences without breaking LaTeX line breaks (\\\\[4pt])."""
+    text = re.sub(r"(?<!\\)\\\[", "\n$$\n", text)
+    text = re.sub(r"(?<!\\)\\\]", "\n$$\n", text)
+    return text
 
 
 def apply_qm_math_pipeline(text: str) -> str:
-    text = text.replace("\\[", "\n$$\n").replace("\\]", "\n$$\n")
+    from content_sync.unicode_math_normalization import normalize_unicode_math_in_markdown
+
+    text = convert_latex_display_delimiters(text)
     text = text.replace("\\(", "$").replace("\\)", "$")
     text = shorten_hat_macros(text)
     text = fix_boxed_identifier_colon(text)
     text = fix_det_bracket_syntax(text)
-    text = re.sub(
-        r"\\boxed\{\\text\{([^}]+)\}",
-        lambda m: f"\\boxed{{\\mathrm{{{m.group(1).strip()}}}}}",
-        text,
-    )
-    text = normalize_single_line_display_math(text)
-    text = escape_curly_braces_in_inline_math(text)
+    text = normalize_unicode_math_in_markdown(text)
+    text = normalize_single_line_display_math(text, promote_inline=False)
+    text, _ = fix_matrix_doubled_row_separators_in_display_math(text)
     return text
 
 
@@ -88,7 +76,7 @@ def escape_lt_before_digits_in_prose(text: str) -> str:
 def sanitize_for_mdx(text: str) -> str:
     text = re.sub(r"<!-- markdownlint-disable MD033 -->\s*\n?", "", text)
     text = re.sub(r"<!-- markdownlint-enable MD033 -->\s*\n?", "", text)
-    text = re.sub(r"\s*<!-- markdownlint-disable-line MD024 -->\s*", "", text)
+    text = re.sub(r"[ \t]*<!-- markdownlint-disable-line MD024 -->[ \t]*", "", text)
     text = re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
     text = re.sub(r'<div class="(?:demo-frame|example-box)">\s*\n?', "\n", text)
     text = re.sub(r"\n</div>\s*\n", "\n\n", text)
@@ -103,6 +91,9 @@ def sanitize_for_mdx(text: str) -> str:
                 seg = re.sub(r"(?<![&])<M(?!\w)", "&lt;M", seg)
                 seg = re.sub(r">(\d)", r"&gt;\1", seg)
                 parts[i] = seg
+            # GFM splits cells on any '|', including inside $…$; \vert renders identically.
+            for i in range(1, len(parts), 2):
+                parts[i] = re.sub(r"(?<!\\)\|", r"\\vert ", parts[i])
             line = "".join(parts)
         fixed_lines.append(line)
     text = "\n".join(fixed_lines) + ("\n" if text.endswith("\n") else "")
@@ -130,7 +121,7 @@ def _assets_href_prefix(public_url_root: str) -> str:
 
 
 def rewrite_images(text: str, public_img_prefix: str, public_url_root: str = "") -> str:
-    text = text.replace("]](../images/", f"]({public_img_prefix}/")
+    text = text.replace("](../images/", f"]({public_img_prefix}/")
     text = text.replace("](../../images/", f"]({public_img_prefix}/")
     text = text.replace("](images/", f"]({public_img_prefix}/")
     if public_url_root:

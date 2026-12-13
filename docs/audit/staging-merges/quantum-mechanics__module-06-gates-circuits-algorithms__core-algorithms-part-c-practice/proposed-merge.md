@@ -177,10 +177,3 @@
 ---
 
 **How to use this workbook:** Attempt the questions without looking at the solutions, then check **where each sign and normalization factor came from**, not only the final number. For visual follow-up, open the offline animations linked in the main `Lecture_Notes.md`.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

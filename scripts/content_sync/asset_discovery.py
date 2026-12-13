@@ -17,7 +17,7 @@ from content_sync.asset_manifest import (
     SharedAssetStatus,
 )
 from content_sync.mapping import ContentMapEntry
-from content_sync.assets import prepared_html_bytes
+from content_sync.assets import prepared_html_bytes, semantic_prepared_html_sha256
 
 SUPPORTED_ASSET_EXTENSIONS = frozenset(
     {
@@ -121,6 +121,11 @@ def map_source_asset_to_destination(
     if subdir == "assets" and dest_base.endswith("/assets"):
         return f"{dest_base}/{remainder}"
     if subdir == "assets" and dest_base.split("/")[-1] == "assets":
+        return f"{dest_base}/{remainder}"
+    # Supplementary / legacy: assets/images/<file> → <dest_base>/<file> when dest is …/images
+    if subdir == "assets" and dest_base.endswith("/images"):
+        if remainder.startswith("images/"):
+            return f"{dest_base}/{remainder[len('images/'):]}"
         return f"{dest_base}/{remainder}"
     return f"{dest_base}/{rel}"
 
@@ -239,13 +244,18 @@ def build_manifest_entry(
     size = source_file.stat().st_size
     source_hash = sha256_file(source_file)
     if atype == AssetType.HTML:
-        prepared_hash = sha256_bytes(prepared_html_bytes(source_file))
+        prepared_hash = semantic_prepared_html_sha256(source_file)
     else:
         prepared_hash = source_hash
 
     prod_path = project_root / "public" / dest_rel
     dest_exists = prod_path.is_file()
-    dest_hash = sha256_file(prod_path) if dest_exists else None
+    if dest_exists and atype == AssetType.HTML:
+        dest_hash = semantic_prepared_html_sha256(prod_path)
+    elif dest_exists:
+        dest_hash = sha256_file(prod_path)
+    else:
+        dest_hash = None
 
     status = AssetComparisonStatus.NEW_ASSET
     if not source_file.is_file():
@@ -261,6 +271,23 @@ def build_manifest_entry(
             status = AssetComparisonStatus.WEBSITE_MODIFIED
         else:
             status = AssetComparisonStatus.PREPARED_DIFFERENCE
+
+    dep_rows: list[dict[str, str]] = []
+    if atype == AssetType.HTML and source_file.is_file():
+        deps, _ = collect_local_dependencies(source_file)
+        lesson_resolved = lesson_dir.resolve()
+        for dep in deps:
+            try:
+                dep.relative_to(lesson_resolved)
+            except ValueError:
+                continue
+            dep_rows.append(
+                {
+                    "path": _rel(config.source.root, dep),
+                    "sha256": sha256_file(dep),
+                }
+            )
+        dep_rows.sort(key=lambda d: d["path"])
 
     return AssetManifestEntry(
         source=source_rel,
@@ -278,6 +305,7 @@ def build_manifest_entry(
         prepared_sha256=prepared_hash,
         destination_sha256=dest_hash,
         destination_exists=dest_exists,
+        dependencies=dep_rows,
     )
 
 

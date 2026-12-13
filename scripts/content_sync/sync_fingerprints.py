@@ -9,6 +9,7 @@ _PACKAGE = Path(__file__).resolve().parent
 _CONVERTER_MODULES = (
     "markdown_converter.py",
     "qm_converter.py",
+    "unicode_math_normalization.py",
     "assets.py",
     "migration_preview.py",
 )

@@ -1607,8 +1607,9 @@ C_{0\to2}=\begin{pmatrix}
 $$
 
 
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
+<!-- RECONCILIATION STAGING
+Decision: merge_useful_content_from_multiple_sources
+Most complete (heuristic): obsidian_historical
+Categories: additional_educational_explanation_in_linefolders, additional_educational_explanation_on_website, formatting_only, linefolders_lesson_embed_markup, mathematical_notation_conversion, missing_images_in_linefolders, missing_images_on_website, website_specific_components_or_imports
+Merge website-only sections from published-mdx.md body; preserve LessonEmbed paths.
 -->

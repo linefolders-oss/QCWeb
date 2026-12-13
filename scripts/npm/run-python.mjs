@@ -12,7 +12,12 @@ const candidates = process.platform === 'win32' ? ['py', 'python', 'python3'] : 
 export function resolvePython() {
 	for (const cmd of candidates) {
 		const args = cmd === 'py' ? ['-3', '--version'] : ['--version'];
-		const r = spawnSync(cmd, args, { encoding: 'utf8', windowsHide: true });
+		const pyEnv = {
+		...process.env,
+		PYTHONUTF8: '1',
+		PYTHONIOENCODING: 'utf-8',
+	};
+	const r = spawnSync(cmd, args, { encoding: 'utf8', windowsHide: true, env: pyEnv });
 		if (r.status === 0) return cmd === 'py' ? { cmd: 'py', prefix: ['-3'] } : { cmd, prefix: [] };
 	}
 	return null;
@@ -28,10 +33,18 @@ export function runPythonScript(scriptRelPath, args = [], options = {}) {
 	}
 	const scriptPath = join(_scriptsDir, scriptRelPath);
 	const spawnArgs = [...py.prefix, scriptPath, ...args];
+	const env = {
+		...process.env,
+		PYTHONUTF8: '1',
+		PYTHONIOENCODING: 'utf-8',
+		...(options.env ?? {}),
+	};
+	const { env: _omit, ...rest } = options;
 	const r = spawnSync(py.cmd, spawnArgs, {
 		stdio: 'inherit',
 		windowsHide: true,
-		...options,
+		env,
+		...rest,
 	});
 	return r.status ?? 1;
 }

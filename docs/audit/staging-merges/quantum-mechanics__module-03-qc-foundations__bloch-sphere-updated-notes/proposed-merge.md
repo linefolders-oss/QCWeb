@@ -1173,10 +1173,3 @@ x^2+y^2+z^2
 $$
 
 This proves directly that the physical state maps to the unit sphere, while global phase has disappeared.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

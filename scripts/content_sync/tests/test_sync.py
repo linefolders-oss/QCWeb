@@ -17,6 +17,7 @@ if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
 from content_sync.config import ENV_SOURCE_ROOT, get_source_config
+from content_sync.paths import ENV_REGISTRY_PATH, ENV_SYNC_STATE_PATH
 from content_sync.discovery import run_discovery
 from content_sync.qm_converter import public_url_for_embed_path
 from content_sync.sync_baseline import build_baseline_state
@@ -163,6 +164,9 @@ class TestIncrementalSync(unittest.TestCase):
 
             os.environ[ENV_SOURCE_ROOT] = str(src)
             state_path = root / "sync_state.json"
+            reg_path = root / "registered.json"
+            os.environ[ENV_REGISTRY_PATH] = str(reg_path)
+            os.environ[ENV_SYNC_STATE_PATH] = str(state_path)
             try:
                 cfg = get_source_config()
                 disc = run_discovery(cfg)
@@ -197,48 +201,43 @@ class TestIncrementalSync(unittest.TestCase):
                     o.op_type == SyncOpType.CREATE for o in plan.operations
                 ))
 
-                # Production apply on real project blocked
-                with self.assertRaises(SyncApplyError):
-                    apply_sync_plan(plan, project_root=_ROOT, apply=True)
+                # Never apply to the real website root from automated tests.
+                self.assertNotEqual(site.resolve(), _ROOT.resolve())
 
-                os.environ["QM_SYNC_ALLOW_PRODUCTION_APPLY"] = "1"
-                try:
-                    # still no real production apply in tests — use isolated site
-                    if plan.blocking_count == 0:
-                        reg_path = root / "registered.json"
-                        result = apply_sync_plan(
-                            plan,
-                            project_root=site,
-                            apply=True,
-                            state_path=state_path,
-                            registry_path=reg_path,
-                        )
-                        if result.executed:
-                            self.assertGreaterEqual(len(load_registry(reg_path)["entries"]), 1)
-                        mdx_path = docs / new_entries[0].destination_mdx
-                        if mdx_path.is_file():
-                            self.assertIn("Example", mdx_path.read_text(encoding="utf-8"))
-                        plan2 = build_sync_plan(
-                            cfg,
-                            project_root=site,
-                            state=load_sync_state(state_path),
-                            module=10,
-                            new_only=True,
-                        )
-                        t0 = time.perf_counter()
-                        apply_sync_plan(
-                            plan2,
-                            project_root=site,
-                            apply=True,
-                            state_path=state_path,
-                            registry_path=reg_path,
-                        )
-                        elapsed = time.perf_counter() - t0
-                        self.assertLess(elapsed, 30.0)
-                finally:
-                    os.environ.pop("QM_SYNC_ALLOW_PRODUCTION_APPLY", None)
+                if plan.blocking_count == 0:
+                    result = apply_sync_plan(
+                        plan,
+                        project_root=site,
+                        apply=True,
+                        state_path=state_path,
+                        registry_path=reg_path,
+                    )
+                    if result.executed:
+                        self.assertGreaterEqual(len(load_registry(reg_path)["entries"]), 1)
+                    mdx_path = docs / new_entries[0].destination_mdx
+                    if mdx_path.is_file():
+                        self.assertIn("Example", mdx_path.read_text(encoding="utf-8"))
+                    plan2 = build_sync_plan(
+                        cfg,
+                        project_root=site,
+                        state=load_sync_state(state_path),
+                        module=10,
+                        new_only=True,
+                    )
+                    t0 = time.perf_counter()
+                    apply_sync_plan(
+                        plan2,
+                        project_root=site,
+                        apply=True,
+                        state_path=state_path,
+                        registry_path=reg_path,
+                    )
+                    elapsed = time.perf_counter() - t0
+                    self.assertLess(elapsed, 30.0)
             finally:
                 os.environ.pop(ENV_SOURCE_ROOT, None)
+                os.environ.pop(ENV_REGISTRY_PATH, None)
+                os.environ.pop(ENV_SYNC_STATE_PATH, None)
 
     def test_divergent_conflict_after_manual_edit(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

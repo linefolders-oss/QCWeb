@@ -1587,10 +1587,3 @@ This document is grounded in the complete **`01 Gates & Circuit Design (Part C).
 To avoid carrying forward transcription errors: (1) the exact-universality gate set includes arbitrary one-qubit gates **and** CNOT, not CNOT alone; (2) `H|1⟩=|−⟩`, not `|+⟩`; (3) unitarity requires `U†U=I`, not merely a determinant condition; (4) Toffoli's exact 15-gate decomposition is distinct from relative-phase Toffoli; and (5) the professor's “leaky bucket” description is motivational and is supplemented by the correct pure-versus-mixed-state distinction. Where missing material prevents an exact reconstruction (the prior adder source and capstone starter notebook), that limitation is clearly identified rather than silently guessed.
 
 **Further reading referenced in the slides:** *Nielsen & Chuang*, Sections 4.2 (ZYZ), 4.3 (controlled operations and Toffoli), 4.5 (universal gates), 10.5.4 (Gottesman–Knill), 10.6.2 (fault-tolerant T), and Appendix 3 (Solovay–Kitaev). The slides also reference Qiskit's `OneQubitEulerDecomposer`, `TwoQubitBasisDecomposer`, `transpile`, and `rccx` examples.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

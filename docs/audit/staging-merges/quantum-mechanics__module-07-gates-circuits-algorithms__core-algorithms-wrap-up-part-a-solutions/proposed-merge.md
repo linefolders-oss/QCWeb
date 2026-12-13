@@ -28,10 +28,3 @@ Return to [lecture notes](../notes/lecture-notes.md).
 24. $11\cdot3=33=2\cdot16+1$. Inverse of 5 is 11 since $55\equiv1\pmod{18}$. If $6x\equiv1$, multiply by 6 to get $36x\equiv6$, impossible since $36\equiv0$.
 25. C. Starting with 1, successive powers are 3,9,11,1. The first return is fourth power.
 26. Primality returns a yes/no result; factoring returns divisors. QPE estimates eigenphases of modular multiplication; these contain information about the order, which can be used with classical continued fractions and GCD calculations. Full factoring procedure is for the next lecture.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

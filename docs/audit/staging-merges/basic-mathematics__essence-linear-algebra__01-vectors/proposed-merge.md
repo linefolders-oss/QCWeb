@@ -822,10 +822,3 @@ The new vector is twice as long and points in the opposite direction.
 ---
 
 **Study suggestion:** Return to the three interactive demonstrations and try to predict the result *before* clicking Step. When you can explain why $[1,2]+[3,-1]=[4,1]$ both geometrically and numerically, you have understood the core of this lecture.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

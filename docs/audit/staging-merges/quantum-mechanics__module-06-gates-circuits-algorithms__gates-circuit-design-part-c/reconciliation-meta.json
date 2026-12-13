@@ -1,0 +1,37 @@
+{
+  "lesson_id": "quantum-mechanics/module-06-gates-circuits-algorithms/gates-circuit-design-part-c",
+  "title": null,
+  "destination_mdx": "quantum-mechanics/module-06-gates-circuits-algorithms/gates-circuit-design-part-c.mdx",
+  "lesson_url_path": "/quantum-mechanics/module-06-gates-circuits-algorithms/gates-circuit-design-part-c/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "formatting_only",
+    "linefolders_lesson_embed_markup",
+    "website_specific_components_or_imports"
+  ],
+  "recommended_decision": "adopt_linefolders_as_is",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Body parity after conversion; site keeps imports/embed wrappers.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\ClassNotes\\06 Gates, Circuit Design And Core Algorithms\\01 Gates & Circuit Design (Part C)\\Lecture_Notes.md",
+  "source_sha256": "0ab1015bf239e3360b5664d7736c2aa23b847e9ada4515869d81abe55aa21ebc",
+  "destination_sha256": "5e906d5bb36f60294825587eeb037e17d3d304d3a037842ccee0351842b9e452",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\quantum-mechanics__module-06-gates-circuits-algorithms__gates-circuit-design-part-c\\proposed-merge.md",
+  "proposed_content_sha256": "f998af77109d5ff0da7f6d8eb0bdfa03386ebc8946b9c7c874b99e5958bcb08a",
+  "obsidian_historical_path": null,
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.9951,
+  "word_counts": {
+    "converted_linefolders": 12564,
+    "published_mdx_body": 12365,
+    "obsidian_historical": 0
+  },
+  "sections_added_from_website": [],
+  "sections_linefolders_only": [],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "prepared_difference": 9,
+    "identical": 10
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\quantum-mechanics__module-06-gates-circuits-algorithms__gates-circuit-design-part-c"
+}

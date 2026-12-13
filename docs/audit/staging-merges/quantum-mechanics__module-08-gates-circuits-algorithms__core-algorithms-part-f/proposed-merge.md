@@ -973,10 +973,3 @@ All files are standalone HTML with embedded CSS and JavaScript. They do not need
 ### Source and correction notes
 
 The transcript is the source for the sequence, analogies and verbal emphasis, and the annotated PDF is the source for the slide formulas and diagrams. The supplied PDF consists of progressive reveal copies of slides 1–19, not 60 different topics. Repeated slide pages have been consolidated. Administrative discussion about screen sharing, breaks, assignments and meeting links was omitted because it is not subject content. Some automatic transcript phrases and live arithmetic slips were corrected explicitly in the worked examples: the order returns to 1 (not 0); $7^2\bmod15=4$; the coprime group mod 15 has 8 (not 12) elements; $3\cdot3\bmod10=9$; the four roots mod 15 are 1, 4, 11, 14; the RSA encryption modulus in the 21 example is 21, and the 48/50 gcd example factors 15. “Chinese Riemann theorem” in the transcript is Chinese remainder theorem. An arbitrary unitary's eigenvalues have magnitude 1, not necessarily finite roots of unity; the finite-root claim applies to permutation cycles. The date 1994 for Shor's algorithm follows the slides. Complexity and cryptography claims are treated as mathematical lecture context rather than verified current hardware or security news. Supporting derivations and small additional examples are identified in the notes; the supplied lecture ends before the full period-recovery procedure.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

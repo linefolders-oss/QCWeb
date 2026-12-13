@@ -81,6 +81,39 @@ class TestMigrationPhase3(unittest.TestCase):
         out = apply_essence_math_pipeline(src)
         self.assertIn("\\frac{1}{2}", out)
 
+    def test_qm_math_preserves_latex_line_break_spacing(self) -> None:
+        src = (
+            "$$\n\\begin{aligned}\n"
+            "a &= b \\\\[4pt]\n"
+            "c &= d\n"
+            "\\end{aligned}\n$$"
+        )
+        from content_sync.qm_converter import apply_qm_math_pipeline
+
+        out = apply_qm_math_pipeline(src)
+        self.assertIn("\\\\[4pt]", out)
+        self.assertNotIn("\n$$\n4pt]", out)
+
+    def test_qm_math_keeps_latex_braces_verbatim(self) -> None:
+        from content_sync.qm_converter import apply_qm_math_pipeline
+
+        src = "$$\n\\text{Number of states}=2^n\n\\begin{bmatrix}1\\end{bmatrix}\n$$ and $\\{0,1\\}^n$"
+        out = apply_qm_math_pipeline(src)
+        self.assertIn("\\text{Number of states}", out)
+        self.assertIn("\\begin{bmatrix}", out)
+        self.assertIn("$\\{0,1\\}^n$", out)
+        self.assertNotIn("{{", out)
+        self.assertNotIn("\\lbrace", out)
+
+    def test_display_math_matrix_collapses_doubled_row_separators(self) -> None:
+        from content_sync.matrix_row_separators import fix_matrix_doubled_row_separators_in_display_math
+
+        src = "$$\n|\\psi\\rangle=\\begin{bmatrix}\\alpha\\\\\\\\\\beta\\end{bmatrix}\n$$"
+        out, n = fix_matrix_doubled_row_separators_in_display_math(src)
+        self.assertGreater(n, 0)
+        self.assertIn("\\alpha\\\\beta", out)
+        self.assertNotIn("\\\\\\\\", out)
+
     def test_qm_bra_ket_inline(self) -> None:
         body, _ = convert_qm_lesson_body(
             "State $|\\psi\\rangle$ and $\\alpha$",
@@ -106,6 +139,7 @@ class TestMigrationPhase3(unittest.TestCase):
             public_url_root="/quantum-mechanics/module-02-mathematical-foundations-part-a/mathematical-foundations-part-a",
         )
         self.assertIn("/images/foo.png", body)
+        self.assertNotIn("(../images/", body)
 
     def test_write_guard_blocks_production(self) -> None:
         with self.assertRaises(MigrationWriteBlockedError):

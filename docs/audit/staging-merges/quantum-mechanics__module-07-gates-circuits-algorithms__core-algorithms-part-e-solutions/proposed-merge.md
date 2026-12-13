@@ -26,10 +26,3 @@ Return to [lecture notes](../notes/lecture-notes.md) after checking each answer.
 22. **B.** $\cos^2(\pi/4)=\cos^2(3\pi/4)=1/2$. The sign of the cosine is lost when squared. Other measurements are needed to resolve the ambiguity.
 23. $M=2^4=16$, $M\phi=11$. Inverse QFT gives $|11\rangle=|1011\rangle$; estimate $11/16$. Forward gives $|-11\bmod16\rangle=|5\rangle=|0101\rangle$.
 24. Sequence $1,7,4,13,1$; period 4. The lecture motivates using Fourier interference to learn periodicity and begins eigenphase estimation. Full phase-estimation circuit and modular-arithmetic reduction in Shor are later material; the supplementary example in §3.1 shows how a favorable period can give 3 and 5 by gcd.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

@@ -1,0 +1,42 @@
+{
+  "lesson_id": "quantum-mechanics/module-03-qc-foundations/qc-foundations-part-a",
+  "title": null,
+  "destination_mdx": "quantum-mechanics/module-03-qc-foundations/qc-foundations-part-a.mdx",
+  "lesson_url_path": "/quantum-mechanics/module-03-qc-foundations/qc-foundations-part-a/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "additional_educational_explanation_on_website",
+    "linefolders_lesson_embed_markup",
+    "website_specific_components_or_imports"
+  ],
+  "recommended_decision": "merge_useful_content_from_multiple_sources",
+  "most_complete_source_heuristic": "obsidian_historical",
+  "decision_rationale": "Website sections not in LF; merge into Linefolders then adopt.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\ClassNotes\\03 QC Foundations\\01 QC Foundations Part A Notes.md",
+  "source_sha256": "2438d3a0c60dbb7c3f625665ae8a0824b102bda23ed4afeda4a1a5bda8c7305c",
+  "destination_sha256": "55dd27c47cfdf9ba159b91ce1161d88e0cb0814993e1c01c78869778d0cf3160",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\quantum-mechanics__module-03-qc-foundations__qc-foundations-part-a\\proposed-merge.md",
+  "proposed_content_sha256": "436aea9937a0d27e941c624407a69c2152c1a807612acf0fc54d65a25b25f5ca",
+  "obsidian_historical_path": "C:\\Personal\\QuantumMechanics\\Obsidian\\MyLearningNotes\\02-Quantum-Mechanics-Class-Notes\\03-QC-Foundations\\03 Problem Solving on QC Foundations Corrected Transcription.md",
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.973,
+  "word_counts": {
+    "converted_linefolders": 3884,
+    "published_mdx_body": 3791,
+    "obsidian_historical": 8359
+  },
+  "sections_added_from_website": [
+    "website: 8. One qubit as a state in $\\mathbb{C}^2$",
+    "website: Native phasor sketch (Astro)"
+  ],
+  "sections_linefolders_only": [
+    "linefolders-only (review before drop): 8. One qubit as a state in $\\mathbb\\lbrace C\\rbrace ^2$"
+  ],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "identical": 9,
+    "new_asset": 1
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\quantum-mechanics__module-03-qc-foundations__qc-foundations-part-a"
+}

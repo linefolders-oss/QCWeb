@@ -414,10 +414,3 @@ Open the offline HTML files in `../animations/`, and use these guided tasks:
 5. In **Animation 09**, choose `p=0%`; all fidelity values should be 1, within floating point precision. Increase to `p=50%`, then change the seed. Why do individual trials vary?
 
 **Answers:** (1) From `|0⟩`, the first Z turn does nothing to the Bloch direction; the Y tilt sets `P(1)=sin²(60°/2)=sin²30°=1/4`, and the last Z turn does not change it. (2) Yes for control=0, because half turns cancel; control=1 performs the full rotation. (3) Single-qubit Clifford words map the six Pauli-axis states among themselves, whereas T adds non-Clifford directions. (4) `110→111` and `111→110`. (5) With no faults, the trial is identical to ideal. With random faults, the number and positions of X/Z gates vary from trial to trial.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

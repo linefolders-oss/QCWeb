@@ -4,9 +4,9 @@ description: "Polarizers, superposition, phase, and Bloch sphere intuition."
 sidebar:
   order: 2
 ---
-
 import LessonEmbed from '../../../../components/LessonEmbed.astro';
 import InteractivePhaseDemo from '../../../../components/InteractivePhaseDemo.astro';
+
 
 # QC Foundations Part A — Beginner Notes
 
@@ -16,7 +16,7 @@ import InteractivePhaseDemo from '../../../../components/InteractivePhaseDemo.as
 
 These notes turn the lecture into a **study guide** for someone **new to quantum computing** who may need a **math refresher** (linear algebra from the previous week is assumed at a gentle level).
 
-**Companion maths (do not skip):** [02 Linear Algebra Refresher for Quantum Computing Notes](/quantum-mechanics/module-02-mathematical-foundations-part-a/linear-algebra-refresher/) — vectors in $\mathbb{C}^2$, inner products, orthonormal bases, Hadamard basis, Parseval.
+**Companion maths (do not skip):** [02 Linear Algebra Refresher for Quantum Computing Notes](../02%20Mathematical%20Foundations%20Part%20A/02%20Linear%20Algebra%20Refresher%20for%20Quantum%20Computing%20Notes.md) — vectors in $\mathbb{C}^2$, inner products, orthonormal bases, Hadamard basis, Parseval.
 
 ---
 
@@ -75,9 +75,17 @@ If your last math class was long ago, focus on these ideas from the linear-algeb
 | **Orthonormal basis** | Perpendicular unit directions | Computational, Hadamard, circular bases in $\mathbb{C}^2$ |
 
 **Probability rule (Born rule, one qubit):** if
-$$\lvert\psi\rangle = \alpha\lvert 0\rangle + \beta\lvert 1\rangle,$$
+
+$$
+\lvert\psi\rangle = \alpha\lvert 0\rangle + \beta\lvert 1\rangle,
+$$
+
 then measuring in the computational basis gives outcome $\lvert 0\rangle$ with probability $\lvert\alpha\rvert^2$ and $\lvert 1\rangle$ with probability $\lvert\beta\rvert^2$, and
-$$\lvert\alpha\rvert^2 + \lvert\beta\rvert^2 = 1.$$
+
+$$
+\lvert\alpha\rvert^2 + \lvert\beta\rvert^2 = 1.
+$$
+
 Amplitudes $\alpha,\beta$ are complex; **probabilities** use $\lvert\cdot\rvert^2$.
 
 ---
@@ -87,13 +95,28 @@ Amplitudes $\alpha,\beta$ are complex; **probabilities** use $\lvert\cdot\rvert^
 **Ket** $\lvert\text{label}\rangle$: a **column vector** written compactly. The label ($\psi$, $\phi$, $0$, $+$, …) is just a **name**, not a magic extra object.
 
 **Computational basis (standard in QC)**
-$$\lvert 0\rangle = \begin{pmatrix}1\\0\end{pmatrix}, \qquad \lvert 1\rangle = \begin{pmatrix}0\\1\end{pmatrix}.$$
+
+$$
+\lvert 0\rangle = \begin{pmatrix}1\\0\end{pmatrix},
+\qquad
+\lvert 1\rangle = \begin{pmatrix}0\\1\end{pmatrix}.
+$$
+
 **General state**
-$$\lvert\psi\rangle = \alpha\lvert 0\rangle + \beta\lvert 1\rangle \quad\text{(same as column } (\alpha,\beta)^T\text{ in this basis).}$$
+
+$$
+\lvert\psi\rangle = \alpha\lvert 0\rangle + \beta\lvert 1\rangle
+\quad\text{(same as column } (\alpha,\beta)^T\text{ in this basis).}
+$$
+
 **Bra** $\langle\psi\rvert$: row vector (conjugate transpose). Used later for inner products $\langle\phi\vert\psi\rangle$. This lecture only needs kets.
 
 **Example from slides — $\lvert+\rangle$ (Hadamard “plus”)**
-$$\lvert+\rangle = \frac{1}{\sqrt2}\lvert 0\rangle + \frac{1}{\sqrt2}\lvert 1\rangle.$$
+
+$$
+\lvert+\rangle = \frac{1}{\sqrt2}\lvert 0\rangle + \frac{1}{\sqrt2}\lvert 1\rangle.
+$$
+
 The factor $1/\sqrt2$ makes the state **unit length** so $\lvert\alpha\rvert^2+\lvert\beta\rvert^2=1$ (here $\tfrac12+\tfrac12=1$).
 
 **Misconception check:** $\lvert+\rangle$ is **one** vector, not “0 and 1 at the same time” as two classical bits. It is one quantum state that yields **random** 0/1 outcomes when measured.
@@ -201,7 +224,13 @@ Read the figure **left to right:**
 **State space:** one qubit lives in $\mathbb{C}^2$ (two complex amplitudes).
 
 **General normalized state**
-$$\lvert\psi\rangle = \alpha\lvert 0\rangle + \beta\lvert 1\rangle, \qquad \lvert\alpha\rvert^2 + \lvert\beta\rvert^2 = 1.$$
+
+$$
+\lvert\psi\rangle = \alpha\lvert 0\rangle + \beta\lvert 1\rangle,
+\qquad
+\lvert\alpha\rvert^2 + \lvert\beta\rvert^2 = 1.
+$$
+
 **Classical vs quantum (picture)**
 
 - **Classical bit:** only the two “corner” states $\lvert 0\rangle$, $\lvert 1\rangle$.
@@ -233,19 +262,13 @@ In formulas, a phase rotation is written $e^{i\phi}$ (Euler’s form). For a qub
 
 **Phase = an angle on the unit circle.** A pure phase is $e^{i\phi}=\cos\phi+i\sin\phi$ — an arrow of length 1 at angle $\phi$. See §7 for wave **interference** (constructive / destructive).
 
-**Interactive phasor explorer** (one arrow, one tone): open [phasor-explorer.html](/quantum-mechanics/module-03-qc-foundations/interactive/phasor-explorer.html) or use the frame below.
+**Interactive phasor explorer** (one arrow, one tone): open [`interactive/phasor-explorer.html`](interactive/phasor-explorer.html) or use the frame below.
 
 <LessonEmbed
   src="/quantum-mechanics/module-03-qc-foundations/interactive/phasor-explorer.html"
   title="Phase and phasor explorer"
   minHeight={620}
 />
-
-### Native phasor sketch (Astro)
-
-Supplementary site component — not a substitute for the HTML explorer above.
-
-<InteractivePhaseDemo />
 
 *Phase is an angle; for interference, **relative** phase between two contributions matters (§9.2–9.3).*
 
@@ -255,7 +278,7 @@ The lecture’s **two-speaker** picture is about **timing**: the same steady ton
 
 ![Signal path: shared delay Δ to both speakers; speaker B has extra delay δ so B arrives at t₀+Δ+δ](/quantum-mechanics/module-03-qc-foundations/images/qc-speaker-shared-extra-delay-path.png)
 
-**Interactive model** (waves + phasors + presets): [speaker-phase-corrected.html](/quantum-mechanics/module-03-qc-foundations/interactive/speaker-phase-corrected.html) — or the frame below if your preview supports it.
+**Interactive model** (waves + phasors + presets): [`interactive/speaker-phase-corrected.html`](interactive/speaker-phase-corrected.html) — or the frame below if your preview supports it.
 
 <LessonEmbed
   src="/quantum-mechanics/module-03-qc-foundations/interactive/speaker-phase-corrected.html"
@@ -276,11 +299,21 @@ The lecture’s **two-speaker** picture is about **timing**: the same steady ton
 ## 9.3 Back to qubits
 
 Compare:
-$$\lvert\psi\rangle=\frac{\lvert 0\rangle+\lvert 1\rangle}{\sqrt2}, \qquad \lvert\chi\rangle=\frac{\lvert 0\rangle-\lvert 1\rangle}{\sqrt2}.$$
+
+$$
+\lvert\psi\rangle=\frac{\lvert 0\rangle+\lvert 1\rangle}{\sqrt2},
+\qquad
+\lvert\chi\rangle=\frac{\lvert 0\rangle-\lvert 1\rangle}{\sqrt2}.
+$$
+
 The **minus** on $\lvert 1\rangle$ is a **180° relative phase** between the two amplitudes. Statistics for a direct $0/1$ measurement are the same for both states, but **gates such as $H$ mix amplitudes differently** — interference can **cancel** or **add** (lecture example: $H\lvert+\rangle\to\lvert 0\rangle$).
 
 **Global phase on the whole state:** multiply everything by $-1$:
-$$-\lvert\psi\rangle=\frac{-\lvert 0\rangle-\lvert 1\rangle}{\sqrt2}.$$
+
+$$
+-\lvert\psi\rangle=\frac{-\lvert 0\rangle-\lvert 1\rangle}{\sqrt2}.
+$$
+
 That is $e^{i\pi}\lvert\psi\rangle$ — **both** amplitudes pick up the same factor. **Same** $P(0)$, $P(1)$ as $\lvert\psi\rangle$; unobservable by measurement alone.
 
 | | What moves? | Effect on $0/1$ measurement odds | Effect after gates / interference |
@@ -302,7 +335,11 @@ That is $e^{i\pi}\lvert\psi\rangle$ — **both** amplitudes pick up the same fac
 2. **Global phase:** drop one overall $e^{i\gamma}$ (unobservable).
 
 **Result:** any qubit state can be drawn as a point on a **unit sphere** (Bloch sphere) with two angles (latitude $\theta$, longitude $\phi$). Slide form (one common convention):
-$$\lvert\psi\rangle = \cos\frac{\theta}{2}\lvert 0\rangle + e^{i\phi}\sin\frac{\theta}{2}\lvert 1\rangle.$$
+
+$$
+\lvert\psi\rangle = \cos\frac{\theta}{2}\lvert 0\rangle + e^{i\phi}\sin\frac{\theta}{2}\lvert 1\rangle.
+$$
+
 - **North pole:** $\lvert 0\rangle$ — measure $\lvert 0\rangle$ with probability 1.
 - **South pole:** $\lvert 1\rangle$ — measure $\lvert 1\rangle$ with probability 1.
 - **Equator:** equal $\lvert 0\rvert$ and $\lvert 1\rvert$ probability (e.g. $\lvert+\rangle$, $\lvert-\rangle$, $\lvert\mathrm{i}\rangle$, $\lvert-\mathrm{i}\rangle$).
@@ -348,9 +385,19 @@ Plus/minus are Hadamard basis vectors (see math notes: $\mathbf{h}_\pm$, coordin
 # 13. The X gate (quantum NOT)
 
 **Action on computational basis**
-$$X\lvert 0\rangle = \lvert 1\rangle, \qquad X\lvert 1\rangle = \lvert 0\rangle.$$
+
+$$
+X\lvert 0\rangle = \lvert 1\rangle,
+\qquad
+X\lvert 1\rangle = \lvert 0\rangle.
+$$
+
 **Matrix (Pauli X)**
-$$X = \begin{pmatrix}0&1\\1&0\end{pmatrix}.$$
+
+$$
+X = \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+$$
+
 **Bloch:** $180^\circ$ rotation about an axis that swaps $\lvert 0\rangle\leftrightarrow\lvert 1\rangle$.
 
 **On $\lvert+\rangle$:** $X$ does **not** simply “flip plus to minus” by the same rule as 0/1 — need algebra or sphere picture ($X\lvert+\rangle = \lvert-\rangle$ up to phase conventions).
@@ -360,9 +407,19 @@ $$X = \begin{pmatrix}0&1\\1&0\end{pmatrix}.$$
 # 14. The H gate (superposition)
 
 **Hadamard gate** — no classical single-bit analog that creates **equal** superposition.
-$$H\lvert 0\rangle = \lvert+\rangle, \qquad H\lvert 1\rangle = \lvert-\rangle.$$
+
+$$
+H\lvert 0\rangle = \lvert+\rangle,
+\qquad
+H\lvert 1\rangle = \lvert-\rangle.
+$$
+
 **Matrix (one convention)**
-$$H = \frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.$$
+
+$$
+H = \frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+$$
+
 **Bloch:** moves pole states to **equator** ($\lvert+\rangle$, $\lvert-\rangle$).
 
 **$H^2 = I$:** apply $H$ twice, return to start — like undoing a rotation.
@@ -376,9 +433,19 @@ $$H = \frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}.$$
 # 15. The Z gate (phase on the equator)
 
 **Action (computational basis)**
-$$Z\lvert 0\rangle = \lvert 0\rangle, \qquad Z\lvert 1\rangle = -\lvert 1\rangle.$$
+
+$$
+Z\lvert 0\rangle = \lvert 0\rangle,
+\qquad
+Z\lvert 1\rangle = -\lvert 1\rangle.
+$$
+
 **Matrix**
-$$Z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$
+
+$$
+Z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+$$
+
 **Bloch:** rotation about **north–south axis** — **latitude $\theta$ unchanged**, **longitude $\phi$ shifts** (phase on equator).
 
 **Effect on Hadamard states:** $Z\lvert+\rangle = \lvert-\rangle$, $Z\lvert-\rangle = \lvert+\rangle$ (swap on equator).
@@ -445,7 +512,11 @@ Combined probability for photons to survive all three can be **$\tfrac14$** in t
 # 19. Two qubits — product vs entangled
 
 **Two independent qubits (no interaction):** state space **$\mathbb{C}^2 \otimes \mathbb{C}^2$** → dimension **4**. Basis kets:
-$$\lvert 00\rangle,\ \lvert 01\rangle,\ \lvert 10\rangle,\ \lvert 11\rangle.$$
+
+$$
+\lvert 00\rangle,\ \lvert 01\rangle,\ \lvert 10\rangle,\ \lvert 11\rangle.
+$$
+
 **Product state:** each qubit has its own story (clock + weighing scale at the shop — independent).
 
 **Entangled state:** cannot write as “qubit A state $\times$ qubit B state.” Measuring one **correlates** the other (sleep at 4 am ↔ jog at 5 am — correlated, not independent).

@@ -1,0 +1,35 @@
+{
+  "lesson_id": "quantum-mechanics/module-07-gates-circuits-algorithms/gates-circuit-design-part-d-quick-revision",
+  "title": "Gates Circuit Design Part D \u2014 quick revision",
+  "destination_mdx": "quantum-mechanics/module-07-gates-circuits-algorithms/gates-circuit-design-part-d-quick-revision.mdx",
+  "lesson_url_path": "/quantum-mechanics/module-07-gates-circuits-algorithms/gates-circuit-design-part-d-quick-revision/",
+  "diff_reason": "body_difference",
+  "difference_categories": [
+    "formatting_only"
+  ],
+  "recommended_decision": "adopt_linefolders_as_is",
+  "most_complete_source_heuristic": "linefolders",
+  "decision_rationale": "Substantive content aligned; notation/format differs only.",
+  "source_path": "C:\\Personal\\QuantumMechanics\\QuantumMechanics-Linefolders\\QuantumMechanics\\ClassNotes\\07 Gates, Circuit Design And Core Algorithms\\01 Gates Circuit Design Part D\\practice\\Quick_Revision.md",
+  "source_sha256": "bc845a8518b1d7fc50e6feca36f92cd5e46a7aba9eafe77e2bba161e83fe29b3",
+  "destination_sha256": "8aad45345cd2a42b6b5a6c4ac12a6e0e3672bd961ecc6120d57fcdd29f30831e",
+  "proposed_staging_path": "docs\\audit\\staging-merges\\quantum-mechanics__module-07-gates-circuits-algorithms__gates-circuit-design-part-d-quick-revision\\proposed-merge.md",
+  "proposed_content_sha256": "6d8223eda98c62f4ccca89265bed5f31804ffe6e4cc63cb0d5ad3233e9cf92ba",
+  "obsidian_historical_path": null,
+  "educational_body_matches_normalized": false,
+  "body_similarity_ratio": 0.9981,
+  "word_counts": {
+    "converted_linefolders": 348,
+    "published_mdx_body": 348,
+    "obsidian_historical": 0
+  },
+  "sections_added_from_website": [],
+  "sections_linefolders_only": [],
+  "sections_modified": [],
+  "missing_asset_refs_in_conversion": [],
+  "asset_status_counts": {
+    "prepared_difference": 10,
+    "identical": 3
+  },
+  "staging_directory": "docs\\audit\\staging-merges\\quantum-mechanics__module-07-gates-circuits-algorithms__gates-circuit-design-part-d-quick-revision"
+}

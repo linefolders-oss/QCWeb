@@ -659,10 +659,3 @@ Remember three stages: H on all controls → controlled powers → inverse QFT �
 13. [Modular arithmetic and cycles](../animations/modular-cycles.html) — Explore multiplication, division and repeated powers. Check whether the multiplier is invertible.
 
 All interactive lessons run offline; if your Markdown viewer blocks iframes, click the link or open the file in your browser.
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

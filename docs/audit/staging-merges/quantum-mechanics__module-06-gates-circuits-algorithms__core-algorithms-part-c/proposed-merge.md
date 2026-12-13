@@ -1223,10 +1223,3 @@ All nine HTML files contain their own CSS and JavaScript and work **offline**. T
 ---
 
 *End of this lecture's notes. Additional worked examples, proofs and diagrams beyond the spoken transcript are labelled or contextualized as teaching supplements; the full QFT circuit and factoring procedures have not been attributed to this lecture.*
-
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->

@@ -3386,9 +3386,3 @@ That is the motivation for the next lecture.
 7. **Why is $|-\rangle$ useful?** It is an X eigenstate with eigenvalue −1, allowing phase kickback.
 8. **What does Deutsch output for $f(0)=1,f(1)=0$?** Measurement 1.
 9. **For $n=5$, how many deterministic classical oracle queries can be needed for Deutsch–Jozsa?** 17.
-
-<!--
-RECONCILIATION REQUIRED: Published MDX body differs from converted Linefolders source.
-Review published-mdx.md and obsidian-historical.md in this folder before merging.
-Do not drop website-only explanations, LessonEmbed blocks, or interactive components.
--->
