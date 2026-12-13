@@ -33,34 +33,26 @@ scripts/content_sync/tests/_guard_*.json
 # Deferred launcher (not part of this release)
 ContentSync.bat
 
-# Local sync transaction history and backups (machine-specific paths)
+# Local sync transaction history, backups and locks (machine-specific paths)
 .sync_backups/
+.content-sync/
 scripts/content_sync/sync_journal.json
+scripts/content_sync/.sync.lock
+*.sync_tmp
 
 # CI / Playwright output
 test-results/
+playwright-report/
 
-# Migration staging copies and Linefolders backups (audit reports stay in docs/audit/*.md)
+# Archived migration staging and temporary plans (kept outside the repo in C:\Personal\QuantumMechanics\Archive)
 docs/audit/staging-historical/
+docs/audit/staging-merges/
 docs/audit/linefolders-backup-*/
-docs/audit/linefolders-backup-matrix-*/
-
-# Redundant per-lesson staging blobs
-docs/audit/staging-merges/**/content-diff.md
-docs/audit/staging-merges/**/linefolders-source.md
-docs/audit/staging-merges/**/published-mdx.md
-docs/audit/staging-merges/**/obsidian-historical.md
-
-# Temporary / preview adoption and batch plans (summaries in *-REPORT.md)
-docs/audit/batch-a-*-plan.json
-docs/audit/batch-a-isolated-*.json
-docs/audit/batch-a-production-*.json
-docs/audit/batch-a-candidate-review.json
-docs/audit/batch-a-html-prealign-analysis.json
-docs/audit/proposed-batch-a-*.json
-docs/audit/proposed-final-adoption-resolutions.json
+docs/audit/batch-a-*.json
+docs/audit/proposed-*.json
 docs/audit/final-adoption-plan-preview.json
 docs/audit/final-content-migration-run.json
 docs/audit/sync_resolutions.*.json
-docs/audit/post-batch-a-blockers-detail.json
-scripts/content_sync/sync_resolutions.batch-a-merged.json
+docs/audit/*.zip
+docs/audit.zip
+scripts/content_sync/sync_resolutions.*.json

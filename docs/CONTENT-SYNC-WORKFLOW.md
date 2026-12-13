@@ -4,7 +4,7 @@ This document describes the **authoring source**, centralized configuration, pat
 
 Default **content** sync behaviour remains dry-run; production apply requires `QM_SYNC_ALLOW_PRODUCTION_APPLY=1`. Default **catalogue** sync is local-only (no database); database writes require `--apply` and `QM_CATALOG_ALLOW_PRODUCTION_APPLY=1`.
 
-See also: [CONTENT-SYNCHRONIZATION-ANALYSIS.md](./CONTENT-SYNCHRONIZATION-ANALYSIS.md) (Phase 1).
+Migration-era reports and one-time migration scripts were retired on 2026-12-13 and archived outside the repository (`C:\Personal\QuantumMechanics\Archive\Repository-Cleanup-20261213T145913Z`). Final record: [audit/FINAL-CONTENT-MIGRATION-REPORT.md](./audit/FINAL-CONTENT-MIGRATION-REPORT.md).
 
 ## Permanent authoring workspace
 
@@ -136,17 +136,12 @@ python scripts/sync-content.py --dry-run
 
 Tests use **temporary directories** only; they do not modify Linefolders.
 
-## Phase 3 — Linefolders migration (implemented)
+## Phase 3 — Content map and conversion
 
 - **Explicit map:** `scripts/content_sync/existing_content_map.json` (64 trackable lessons; regenerate via `generate_existing_content_map.py`).
-- **Shared conversion:** `markdown_converter.py`, `qm_converter.py`, `assets.py`.
+- **Shared conversion:** `markdown_converter.py`, `qm_converter.py`, `assets.py` (plus `scripts/strip_obsolete_embed_instructions.py` and `scripts/strip_learner_pdf_txt.py`, imported by `markdown_converter.py`).
 - **Preview (safe):** `python scripts/preview-content-migration.py --chapter 1` | `--module 5` | `--all`
-- **Production writes blocked** in Phase 3: migrators exit with code 3 unless a future phase lifts `write_guard`.
-- **Retired:** `build-01-vectors-mdx.py` (use preview or `migrate-essence-chapter.py` after write enablement).
-
-See [CONTENT-MIGRATION-PREVIEW-REPORT.md](./CONTENT-MIGRATION-PREVIEW-REPORT.md) for Phase 3 preview diff statistics.
-
-Migrators accept `--source-root` and read **ClassNotes**, **BasicMaths**, **MyNotes**, and **embed** from Linefolders.
+- Publication uses `sync-content.py` only; the legacy `migrate-*.py` migrators have been retired.
 
 ## Phase 4 — Automatic discovery (implemented, read-only)
 
@@ -186,14 +181,12 @@ python scripts/preview-content-migration.py --module 10 --include-new
 
 `--include-new` previews conversion for `new_candidate` manifest rows in memory only. Existing preview behaviour for mapped lessons is unchanged; diff classes now distinguish body, frontmatter/imports, incomplete source, and website-primary content.
 
-Full Linefolders validation numbers and examples: [CONTENT-DISCOVERY-REPORT.md](./CONTENT-DISCOVERY-REPORT.md).
-
 ### Adding a future module (no Python edits)
 
 1. Create `ClassNotes/NN Your Module Title/` in Linefolders.
 2. Add lesson folders using any supported layout (`notes.md`, `notes/lecture-notes.md`, `Lecture_Notes.md`, module `Notes/…`, etc.).
 3. Run `python scripts/discover-content.py --module NN` and optionally `python scripts/preview-content-migration.py --module NN --include-new`.
-4. Publication to `src/content/docs` and `public/` waits for Phase 6+ (incremental sync) with writes still gated by `write_guard.py`.
+4. Publish with a reviewed `npm run sync:content -- --module NN --dry-run --save-plan …` and `--apply --approved-plan …` (see Phase 6 and 9).
 
 ## Phase 5 — Asset synchronization preview (implemented, read-only)
 
@@ -233,8 +226,6 @@ Without `--stage-output`, assets copy to a **temporary** staging directory (dele
 
 `existing_content_map.json` **`destination_assets`** paths are authoritative for published lessons. Global `public/embed/*` helpers are **website-managed** when Linefolders and production differ.
 
-See [CONTENT-ASSET-SYNCHRONIZATION-REPORT.md](./CONTENT-ASSET-SYNCHRONIZATION-REPORT.md) for Linefolders validation totals and known reference gaps.
-
 ## Phase 6 — Incremental synchronization (implemented)
 
 | Module | Role |
@@ -255,7 +246,6 @@ python scripts/sync-content.py --module 10 --apply
 python scripts/sync-content.py --report
 ```
 
-- Legacy `migrate-*.py` / `QM_MIGRATION_ALLOW_WRITE` **does not** authorize bulk writes.
 - Production apply: `QM_SYNC_ALLOW_PRODUCTION_APPLY=1` + reviewed plan.
 
 ### Divergent protected → source managed adoption
@@ -266,8 +256,7 @@ python scripts/sync-content.py --report
 4. Further Linefolders edits plan as normal **`source changed`** updates — no resolution hash maintenance.
 5. Repeat sync with unchanged source and destination → **`skip_unchanged`** (no MDX rewrite when composed bytes are identical).
 
-Isolated tests may set `QM_SYNC_RESOLUTIONS_PATH` to a temp file. Details: [audit/PILOT-SYNCHRONIZATION-FIX-REPORT.md](./audit/PILOT-SYNCHRONIZATION-FIX-REPORT.md).
-- See [CONTENT-INCREMENTAL-SYNC-REPORT.md](./CONTENT-INCREMENTAL-SYNC-REPORT.md).
+Isolated tests may set `QM_SYNC_RESOLUTIONS_PATH` to a temp file.
 
 ## Phase 7 — Registration and dynamic navigation (implemented)
 
@@ -283,8 +272,6 @@ python scripts/sync-content.py --navigation-report
 ```
 
 After a reviewed `sync-content.py … --apply`, commit `registered_content_map.json` when appropriate. Rebuild the site; new modules appear in the sidebar without editing `astro.config.mjs`.
-
-Details: [CONTENT-NAVIGATION-REGISTRATION-REPORT.md](./CONTENT-NAVIGATION-REGISTRATION-REPORT.md).
 
 Fixture tests must not mutate production registry or state. Override paths with:
 
@@ -356,8 +343,6 @@ npm run sync:catalog -- --apply --approved-plan C:\Temp\qm-catalog-plan.json
 
 Catalogue archiving requires `--archive-lesson <lesson-id>` per row (not `--allow-archive` alone).
 
-Details: [CONTENT-WORKFLOW-AUTOMATION-REPORT.md](./CONTENT-WORKFLOW-AUTOMATION-REPORT.md).
-
 ### Example: new lesson → dashboard without losing progress
 
 1. Author notes in Linefolders under `ClassNotes/10 …/01 …/notes/lecture-notes.md`.  
@@ -371,9 +356,9 @@ Details: [CONTENT-WORKFLOW-AUTOMATION-REPORT.md](./CONTENT-WORKFLOW-AUTOMATION-R
 
 | Artifact | Role |
 |----------|------|
-| `scripts/audit/preservation_audit.py` | SHA-256 Obsidian vs Linefolders vs site |
-| `scripts/audit/lesson_ownership_audit.py` | Per-lesson ownership JSON |
-| `scripts/audit/obsidian_backup.py` | Optional archive utility (`--execute` never overwrites) |
+| `scripts/audit/lesson_ownership_audit.py` | Per-lesson ownership JSON (`npm run audit:lessons`; read by the launcher) |
+| `scripts/audit/dependency_audit.py` | Obsidian-reference check (`npm run audit:dependencies`) |
+| `scripts/audit/compile_mdx_check.mjs` | Real MDX + KaTeX compilation of `src/content/docs` (used by `sync:validate`) |
 | `npm run test:browser` | Playwright LessonEmbed + math (requires `npm run build` first) |
 | `docs/CONTENT-SYNC-USER-GUIDE.md` | Beginner daily workflow |
 | `docs/CONTENT-SYNC-FINAL-REPORT.md` | Production-readiness assessment |
@@ -392,26 +377,8 @@ Do not run `--init-baseline --apply` until lesson ownership and divergent protec
 
 ## Known limitations
 
-- 49 divergent protected lessons require per-lesson resolutions before source updates apply
-- Preview does not merge existing frontmatter / manual site components
-- Many Linefolders sources differ from Obsidian-era published bodies (expected; see preview report)
+- 6 lessons stay protected (2 partial-source, 3 website-managed, 1 transcript-only); see the final migration report
 - Discovery does not list every excluded Markdown path in the manifest JSON—only aggregate counts in `summary.excluded_markdown_files`
-
-## Phase 3 integration points (completed)
-
-Migration scripts now use `content_sync` path helpers. When extending migrations:
-
-| Script | Future use of `content_sync` |
-|--------|-------------------------------|
-| `migrate-essence-chapter.py` | `get_source_config().area_path(ESSENCE_LINEAR_ALGEBRA)` + `resolve_chapter(n)` + `scan_lesson_markdown(chapter_dir)` instead of `LEGACY_ELA` + fixed `notes/notes.md` |
-| `migrate-basic-mathematics-topic.py` | `SUMMATION` / `PRODUCTS` area paths |
-| `migrate-qm-modules-01-03.py`, `04`, `05-08` | `resolve_module(n)` + walk lesson children; replace `LEGACY_QC` and Obsidian folder names in `MODULES[]` with discovery or manifest |
-| `migrate-old-notes-phase7.py`, `migrate-phase8-appendix.py` | `SUPPLEMENTARY_NOTES` (`MyNotes`) |
-| `reproduce-public-assets.py` | `SHARED_EMBED` + orchestrate area paths from config |
-| `sync-01-vectors-assets.py` | `resolve_chapter(1)` for asset roots |
-| Verify scripts | Unchanged — operate on in-repo `src/content/docs` and `public/` |
-
-Do **not** run legacy migrators with `--force` against Linefolders until conversion logic understands `lecture-notes.md` and ClassNotes layouts.
 
 ## Application regression checks (after Python changes)
 

@@ -25,7 +25,6 @@ QuantumMechanics-Learning/
 ├── package.json
 ├── README.md              # Quick start commands
 ├── PROJECT-ARCHITECTURE.md
-├── CONTENT-MIGRATION-PLAN.md  # Legacy archive analysis & phased migration (read-only source)
 ├── public/
 │   ├── embed/             # qm-embed-child.js, qm-embed-host.js, qm-embed.css
 │   └── basic-mathematics/…/   # Per-lesson images/ and animations/
@@ -97,9 +96,9 @@ import LessonEmbed from '../../../../components/LessonEmbed.astro';
 />
 ```
 
-`LessonEmbed` appends `?embed=1` to the iframe URL — do **not** put a query string in MDX `src`. Pilot assets: `python scripts/sync-01-vectors-assets.py`; verify embeds: `python scripts/verify-lesson-embed-paths.py`.
+`LessonEmbed` appends `?embed=1` to the iframe URL — do **not** put a query string in MDX `src`. Verify embeds: `python scripts/verify-lesson-embed-paths.py`.
 
-**Learner-facing convention:** Lessons embed interactives and quizzes with `LessonEmbed` on the built site. Learners use the iframe and the component’s **Open … in a new tab** link if a demo fails to load or needs more space. Lesson prose should **not** tell readers to use Obsidian, VS Code Markdown preview, or empty-frame workarounds; migration strips those via `scripts/strip_obsolete_embed_instructions.py` (also called from QM/basic-math/Essence migration).
+**Learner-facing convention:** Lessons embed interactives and quizzes with `LessonEmbed` on the built site. Learners use the iframe and the component’s **Open … in a new tab** link if a demo fails to load or needs more space. Lesson prose should **not** tell readers to use Obsidian, VS Code Markdown preview, or empty-frame workarounds; the converter strips those via `scripts/strip_obsolete_embed_instructions.py`.
 
 ### Shared embed scripts (`public/embed/`)
 
@@ -109,7 +108,7 @@ import LessonEmbed from '../../../../components/LessonEmbed.astro';
 | `qm-embed-host.js` | Parent listener: matches `event.source` to `iframe.contentWindow`, resizes matching `data-qm-embed` frames. Copy adds same-origin check on `postMessage`. |
 | `qm-embed.css` | Tight embed-mode padding; hides optional chrome markers. |
 
-When migrating HTML, replace vault-relative child script paths with:
+Interactive HTML must load the shared child script:
 
 ```html
 <script src="/embed/qm-embed-child.js" defer></script>
@@ -120,7 +119,7 @@ When migrating HTML, replace vault-relative child script paths with:
 1. **`InteractivePhaseDemo.astro`** — native Astro demo (sample QC lesson).
 2. **Future quizzes** — can wrap `LessonEmbed` with taller `minHeight` or port to Astro.
 
-## Migrated lesson layout (convention)
+## Lesson layout (convention)
 
 **Starlight page:** `src/content/docs/basic-mathematics/essence-linear-algebra/01-vectors.mdx`  
 **Images:** `public/basic-mathematics/essence-linear-algebra/01-vectors/images/` — reference as `/basic-mathematics/essence-linear-algebra/01-vectors/images/...`  
@@ -147,70 +146,43 @@ Configured in `astro.config.mjs` → `starlight.sidebar`:
 - **Basic Mathematics** → sample lesson + **Essence of Linear Algebra** (overview + migrated chapters)
 - **Quantum Mechanics** → course overview, Modules 01–08 (autogenerate per module folder), **Supplementary (beginner path)** (`quantum-mechanics/supplementary/`)
 
-Essence chapters live under `basic-mathematics/essence-linear-algebra/`; Starlight autogenerates the nested sidebar from frontmatter `sidebar.order` (overview `1`, chapters `2`–`17` via `scripts/migrate-essence-chapter.py`).
+Essence chapters live under `basic-mathematics/essence-linear-algebra/`; Starlight autogenerates the nested sidebar from frontmatter `sidebar.order` (overview `1`, chapters `2`–`17`).
 
-**Quantum mechanics supplementary:** Phase 7 selectively migrated the legacy Old Notes beginner path. Phase 8 added **reference** pages (interactive study guide, archival transcript/PDF map, QC Foundations Part B Deutsch distillate). All live under `src/content/docs/quantum-mechanics/supplementary/` with Starlight group **Supplementary & reference**. Images: `public/quantum-mechanics/supplementary/images/` (Phase 7). Inventories: `OLD-NOTES-REVIEW.md`, `PHASE-8-APPENDIX-REVIEW.md`. Scripts: `migrate-old-notes-phase7.py`, `migrate-phase8-appendix.py` (verify only).
+**Quantum mechanics supplementary:** Phase 7 selectively migrated the legacy Old Notes beginner path. Phase 8 added **reference** pages (interactive study guide, archival transcript/PDF map, QC Foundations Part B Deutsch distillate). All live under `src/content/docs/quantum-mechanics/supplementary/` with Starlight group **Supplementary & reference**. Images: `public/quantum-mechanics/supplementary/images/` (Phase 7).
 
-## Content migration approach
+## Content publication (Linefolders-driven)
 
-Legacy learning material lives in a **read-only archive** at `C:\Personal\QuantumMechanics\Obsidian\MyLearningNotes` (no Obsidian app required). The detailed inventory, HTML/embed analysis, proposed Starlight tree, risks, and phased sequence are in **[CONTENT-MIGRATION-PLAN.md](./CONTENT-MIGRATION-PLAN.md)**.
+Lessons are authored in **Linefolders** (`C:\Personal\QuantumMechanics\QuantumMechanics-Linefolders\QuantumMechanics`) and published into this repository by the synchronization engine in `scripts/content_sync/`. The site build and the Render deployment read only committed files in this repository; no external authoring directory is required at build or runtime.
 
-Summary:
+| Command | Purpose |
+|---------|---------|
+| `npm run sync:content` | Discover, convert and plan Linefolders → `src/content/docs/` + `public/` (dry-run by default) |
+| `npm run sync:content -- --dry-run --save-plan <plan.json>` / `--apply --approved-plan <plan.json>` | Reviewed publication (`QM_SYNC_ALLOW_PRODUCTION_APPLY=1`) |
+| `npm run sync:learning` | Read-only status (published / unchanged / protected / conflicts) |
+| `npm run sync:validate` | Content, embeds, MDX + KaTeX compilation, tests and production build |
+| `npm run sync:catalog` | Supabase lesson catalogue (local-only by default) |
+| `ContentSync.bat` / `npm run content-sync` | Interactive launcher |
 
-1. Migrate **selectively** — one lesson at a time (`notes.md` as canonical text; not bulk-copying the archive).
-2. Publish assets under `public/` (animations, images, PDFs, shared `/embed/` scripts).
-3. Author Starlight pages as `.md` / `.mdx` under `src/content/docs/`, rewriting links and iframe URLs only as needed.
-4. Use Astro components (e.g. `LessonEmbed`, existing `InteractivePhaseDemo`) instead of Obsidian plugins.
-5. Validate with `npm run dev` and `npm run build`.
+Key state (committed): `existing_content_map.json` and `registered_content_map.json` (lesson ↔ source mapping), `sync_state.json` (ownership and hashes), `sync_resolutions.json` (hash-bound adoptions and shared-asset reconciliations), `navigation_catalog.json` (sidebar labels). New modules (e.g. Module 09) are discovered automatically; see [docs/CONTENT-SYNC-WORKFLOW.md](./docs/CONTENT-SYNC-WORKFLOW.md) and [docs/CONTENT-SYNC-USER-GUIDE.md](./docs/CONTENT-SYNC-USER-GUIDE.md).
 
-**Basic mathematics (on site):**
+Conversion: `markdown_converter.py` (Essence), `qm_converter.py` (QM, Summation, Products), `assets.py` / `asset_sync.py` (HTML patching and asset copies), `mdx_compose.py` (preserves frontmatter and imports). `scripts/strip_obsolete_embed_instructions.py` and `scripts/strip_learner_pdf_txt.py` are imported by the converter.
 
-| Topic | MDX | Public assets |
-|-------|-----|----------------|
-| Essence of Linear Algebra (16 chapters) | `essence-linear-algebra/*.mdx` | `public/basic-mathematics/essence-linear-algebra/<slug>/` |
-| Summation | `summation.mdx` | `public/basic-mathematics/summation/` (quiz + `Summation_Basics.html`) |
-| Products | `products.mdx` | `public/basic-mathematics/products/assets/` (images + HTML demos) |
+**Published areas:**
 
-**Quantum mechanics (modules 01–08):** `src/content/docs/quantum-mechanics/module-0*/` with interactives and images under `public/quantum-mechanics/`. Regenerate modules 01–03 with `scripts/migrate-qm-modules-01-03.py`; module 04 with `scripts/migrate-qm-module-04.py`; modules 05–08 with `scripts/migrate-qm-modules-05-08.py`. Module 01 precourse `notes.md` files are empty in the legacy archive — the site uses interactive `linear-algebra-lecture-with-visualizations.html` (MathJax + Google Fonts CDN).
+| Area | MDX | Public assets |
+|------|-----|---------------|
+| Essence of Linear Algebra (16 chapters) | `basic-mathematics/essence-linear-algebra/*.mdx` | `public/basic-mathematics/essence-linear-algebra/<slug>/` |
+| Summation / Products | `basic-mathematics/summation.mdx`, `products.mdx` | `public/basic-mathematics/summation/`, `public/basic-mathematics/products/assets/` |
+| Quantum mechanics modules 01–08 | `quantum-mechanics/module-0N-*/` | `public/quantum-mechanics/module-0N-*/` (per-lesson or shared `assets/`) |
+| Supplementary & reference | `quantum-mechanics/supplementary/` | `public/quantum-mechanics/supplementary/images/` |
 
-**Learner download policy:** The site does **not** publish lecture slide PDFs or standalone transcript `.txt` files. MDX/Markdown lessons and embedded HTML are canonical. Migration `copy_download()` is a no-op; `scripts/strip_learner_pdf_txt.py` removes stray download links if legacy notes are re-imported.
+Six lessons are intentionally protected (website-managed or incomplete source). The migration record is [docs/audit/FINAL-CONTENT-MIGRATION-REPORT.md](./docs/audit/FINAL-CONTENT-MIGRATION-REPORT.md).
 
-**Module 04 — QC Foundations Continued** (three lessons, no filename collisions across legacy `assets/` folders — all published under one shared public assets directory):
+**Learner download policy:** the site does **not** publish lecture slide PDFs or transcript `.txt` files; MDX lessons and embedded HTML are canonical.
 
-| Lesson MDX | Legacy `notes.md` | `##` sections | `LessonEmbed` |
-|------------|-------------------|---------------|---------------|
-| `module-04-qc-foundations-continued/mathematical-foundations-part-c.mdx` | `04-…/01 Mathematical Foundations Part C/notes.md` | 25 | 11 |
-| `module-04-qc-foundations-continued/qc-foundations-part-c.mdx` | `04-…/02 QC Foundations Part C/notes.md` | 33 | 3 |
-| `module-04-qc-foundations-continued/gates-circuits.mdx` | `04-…/03 Gates Circuits/notes.md` | 29 | 7 |
+## Public assets
 
-Interactive HTML and images: `public/quantum-mechanics/module-04-qc-foundations-continued/assets/` (21 HTML demos/quizzes, 62 raster/GIF images; embed child patched to `/embed/qm-embed-child.js`). MDX pipeline strips legacy `markdownlint` HTML comments and `demo-frame` / `example-box` wrappers; rewrites `assets/` image and link URLs to the module public prefix.
-
-**Modules 05–08 — Core algorithms through Shor / advanced circuits** (per-lesson `public/quantum-mechanics/module-0N-*/<lesson-slug>/{images,animations}/`):
-
-| Lesson MDX | Legacy `notes.md` | `##` sections | `LessonEmbed` |
-|------------|-------------------|---------------|---------------|
-| `module-05-core-algorithms/core-algorithms-part-a.mdx` | `05-…/01 Core Algorithms Part A/notes/notes.md` | 15 | 11 |
-| `module-05-core-algorithms/core-algorithms-part-b.mdx` | `05-…/02 Core Algorithms Part B/notes/notes.md` | 17 | 6 |
-| `module-05-core-algorithms/gates-circuit-design-part-b.mdx` | `05-…/03 Gates… Part B/notes/notes.md` | 9 | 9 |
-| `module-06-gates-circuits-algorithms/gates-circuit-design-part-c.mdx` | `06-…/01 Gates… Part C/notes/notes.md` | 9 | 9 |
-| `module-06-gates-circuits-algorithms/core-algorithms-part-c.mdx` | `06-…/02 Core Algorithms Part C/notes/notes.md` | 9 | 9 |
-| `module-06-gates-circuits-algorithms/core-algorithms-part-c-qft.mdx` | `06-…/03 QFT / Part C cont./notes/notes.md` | 9 | 10 |
-| `module-07-gates-circuits-algorithms/gates-circuit-design-part-d.mdx` | `07-…/01 Gates… Part D/notes/notes.md` | 25 | 9 |
-| `module-07-gates-circuits-algorithms/core-algorithms-part-e.mdx` | `07-…/02 Core Algorithms Part E/notes/notes.md` | 9 | 11 |
-| `module-07-gates-circuits-algorithms/core-algorithms-wrap-up-part-a.mdx` | `07-…/03 Wrap-up Part A/notes/notes.md` | 10 | 8 |
-| `module-08-gates-circuits-algorithms/core-algorithms-part-f.mdx` | `08-…/01 Core Algorithms Part F/notes/notes.md` | 9 | 14 |
-| `module-08-gates-circuits-algorithms/core-algorithms-wrap-up-part-b.mdx` | `08-…/02 Wrap-up Part B/notes/notes.md` | 9 | 15 |
-| `module-08-gates-circuits-algorithms/gates-circuit-design-part-e.mdx` | `08-…/03 Gates… Part E/notes/notes.md` | 23 | 13 |
-
-Supporting MDX (practice, quick revision, solutions): modules 05–07 (nine pages). Module 07 legacy `index.html` navigation hubs are **not** published; Starlight module `index.md` pages link lessons and embeds instead. Modules 05–06 also auto-embed the first markdown link to each `../animations/*.html` where notes reference demos by link only.
-
-Sidebar: Basic Mathematics unchanged; Quantum Mechanics → course overview + autogenerated module folders (`module-01` … `module-08`) in `astro.config.mjs`.
-
-Regenerate: `scripts/migrate-essence-chapter.py`, `scripts/migrate-basic-mathematics-topic.py`, `scripts/migrate-qm-modules-01-03.py`, `scripts/migrate-qm-module-04.py`, `scripts/migrate-qm-modules-05-08.py`. Verify all embeds: `scripts/verify-lesson-embed-paths.py`; post-build: `scripts/verify-dist-embed-assets.py`. Full public sync: `scripts/reproduce-public-assets.py`.
-
-## Public assets and reproducibility
-
-Interactive lessons depend on files under `public/`. **These paths must be committed to git** (or regenerated from the legacy archive before `npm run build`). A clean clone with only `public/favicon.svg` will produce **404 embeds** until assets are restored.
+Interactive lessons depend on files under `public/`, which **must be committed** (the build does not regenerate them).
 
 | Area | Commit under `public/` |
 |------|-------------------------|
@@ -219,36 +191,20 @@ Interactive lessons depend on files under `public/`. **These paths must be commi
 | Summation / Products | `basic-mathematics/summation/*.html`, `basic-mathematics/products/assets/` |
 | Quantum Mechanics | `quantum-mechanics/module-0*/` (HTML, images, per-lesson `assets/`) |
 
-`.gitignore` does **not** exclude `public/` (only `dist/`, `.astro/`, `node_modules/`). Do **not** restore `public/downloads/` for learners; legacy PDFs/transcripts remain in the read-only archive only.
-
 ### Embed URL convention
 
 - MDX `LessonEmbed` **`src`** is a **root-relative path without query string** (e.g. `/basic-mathematics/essence-linear-algebra/01-vectors/animations/animation-01.html`).
 - `LessonEmbed.astro` appends `?embed=1` for iframe height reporting via `qm-embed-child.js`.
-- Copied HTML should reference `<script src="/embed/qm-embed-child.js" defer></script>` (migration scripts rewrite legacy `04-Shared-Resources` paths).
-
-### Synchronization (legacy read-only)
-
-| Command | Purpose |
-|---------|---------|
-| `python scripts/reproduce-public-assets.py` | Full rebuild of embed stack + all migrated lesson assets (no MDX changes) |
-| `python scripts/migrate-essence-chapter.py --sync-assets` | Essence chapters 01–16 only |
-| `python scripts/sync-01-vectors-assets.py` | Chapter 01 only (subset of above) |
-| `python scripts/migrate-basic-mathematics-topic.py --sync-assets` | Summation + Products |
-| `python scripts/migrate-qm-modules-01-03.py --sync-assets` | QM modules 01–03 |
-| `python scripts/migrate-qm-module-04.py --sync-assets` | QM module 04 |
-| `python scripts/migrate-qm-modules-05-08.py --sync-assets` | QM modules 05–08 |
-
-**Daily workflow** uses Linefolders via `npm run sync:content` (see `docs/CONTENT-SYNC-USER-GUIDE.md`). Legacy `migrate-*.py` scripts still mention the read-only vault archive; they are not required for publication. Production apply requires `--approved-plan` and `QM_SYNC_ALLOW_PRODUCTION_APPLY=1`.
+- Copied HTML references `<script src="/embed/qm-embed-child.js" defer></script>` (patched by `assets.copy_and_patch_html()`).
 
 ### Verification
 
 ```bash
-python scripts/verify-lesson-embed-paths.py   # 43 Essence embeds + basics + QM; shared /embed/
+python scripts/verify-lesson-embed-paths.py
+node scripts/audit/compile_mdx_check.mjs src/content/docs
 npm run build
+python scripts/verify-dist-embed-assets.py
 ```
-
-Regenerate MDX (content changes): `scripts/migrate-essence-chapter.py`, `scripts/migrate-basic-mathematics-topic.py`, `scripts/migrate-qm-modules-01-03.py`, `scripts/migrate-qm-module-04.py` (use `--force` to overwrite existing MDX). See [CONTENT-MIGRATION-PLAN.md](./CONTENT-MIGRATION-PLAN.md).
 
 ## Learning platform homepage (Phase 1)
 

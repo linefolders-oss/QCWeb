@@ -101,7 +101,7 @@ npm run sync:content -- --module 10 --dry-run --save-plan C:\Temp\qm-m10-plan.js
 
 Many existing lessons are **divergent protected**: the site MDX differs from Linefolders (often due to Obsidian-era migration). Synchronization will **not** overwrite them until you add a **hash-bound** `adopt_source` resolution in `scripts/content_sync/sync_resolutions.json` and complete a reviewed **`--dry-run --save-plan`** / **`--apply --approved-plan`** cycle.
 
-After a successful adoption, the lesson becomes **`source_managed`** in `sync_state.json` (with an `adoption_resolution_digest`). **You do not edit resolution hashes for normal Linefolders updates** — only for a new reviewed adoption if ownership policy changes. See `docs/audit/PILOT-SYNCHRONIZATION-FIX-REPORT.md`.
+After a successful adoption, the lesson becomes **`source_managed`** in `sync_state.json` (with an `adoption_resolution_digest`). **You do not edit resolution hashes for normal Linefolders updates** — only for a new reviewed adoption if ownership policy changes.
 
 ## Conflicts
 

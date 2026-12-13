@@ -1,7 +1,8 @@
 # Final content migration report
 
 **Generated:** 2026-12-13 (post–Batch A build repair and Linefolders reconciliation prep)  
-**Updated:** 2026-12-13 — final consolidated adoption plan (sections 10–17 supersede sections 4–7 and 9)
+**Updated:** 2026-12-13 — final consolidated adoption plan (sections 10–17 supersede sections 4–7 and 9)  
+**Archived:** 2026-12-13 — staging snapshots, Linefolders backups, intermediate plans/resolutions and the one-time `scripts/audit/*` tools referenced below were moved to `C:\Personal\QuantumMechanics\Archive\Repository-Cleanup-20261213T145913Z` (see its `MANIFEST.json`).
 
 ---
 

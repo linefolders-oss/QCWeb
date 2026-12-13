@@ -130,4 +130,4 @@ Archived lessons: removed from active totals; historical `lesson_progress` retai
 ## Related documentation
 
 - [PROJECT-ARCHITECTURE.md](./PROJECT-ARCHITECTURE.md) — stack, layout, **learning platform** and future Supabase sections.
-- [CONTENT-MIGRATION-PLAN.md](./CONTENT-MIGRATION-PLAN.md) — legacy content migration (complete); unrelated to billing.
+- [docs/audit/FINAL-CONTENT-MIGRATION-REPORT.md](./docs/audit/FINAL-CONTENT-MIGRATION-REPORT.md) — legacy content migration (complete); unrelated to billing.
