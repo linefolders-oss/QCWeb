@@ -20,8 +20,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Preview Linefolders migration vs published MDX.")
     add_source_root_argument(parser)
     parser.add_argument("--chapter", type=int, help="Essence chapter number (1–16).")
-    parser.add_argument("--module", type=int, help="ClassNotes module number (1–8).")
+    parser.add_argument("--module", type=int, help="ClassNotes module number.")
     parser.add_argument("--all", action="store_true", help="Preview all mapped trackable lessons.")
+    parser.add_argument(
+        "--include-new",
+        action="store_true",
+        help="Also preview newly discovered lesson candidates (not on website).",
+    )
     parser.add_argument(
         "--keep-temp",
         action="store_true",
@@ -30,15 +35,12 @@ def main() -> int:
     args = parser.parse_args()
     apply_source_root_from_args(args)
 
-    if args.module == 9:
-        print("Module 09 is excluded (source material only).", file=sys.stderr)
-        return 0
-
     report = run_preview(
         source_root=args.source_root,
         chapter=args.chapter,
         module=args.module,
         all_entries=args.all,
+        include_new=args.include_new,
     )
 
     config = get_source_config(args.source_root)

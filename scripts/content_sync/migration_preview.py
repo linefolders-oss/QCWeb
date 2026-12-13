@@ -18,6 +18,8 @@ from content_sync.markdown_converter import (
     EssenceConvertContext,
     convert_essence_markdown_body,
 )
+from content_sync.discovery import run_discovery
+from content_sync.discovery_manifest import DiscoveryEntryStatus, ManifestEntry
 from content_sync.migration_paths import set_migration_source_root
 from content_sync.qm_converter import collect_images, convert_qm_lesson_body
 
@@ -28,12 +30,15 @@ class DiffClass(str, Enum):
     IDENTICAL = "identical"
     FORMATTING_ONLY = "formatting_only"
     FRONTMATTER_ONLY = "frontmatter_only"
+    FRONTMATTER_AND_IMPORTS = "frontmatter_and_imports"
     BODY_DIFFERENCE = "body_difference"
     WEBSITE_PRIMARY = "website_primary"
     PLACEHOLDER = "placeholder"
+    INCOMPLETE_SOURCE = "incomplete_source"
     MISSING_SOURCE = "missing_source"
     MISSING_WEBSITE = "missing_website"
     CONVERSION_ERROR = "conversion_error"
+    NEW_CANDIDATE_PREVIEW = "new_candidate_preview"
     SKIPPED = "skipped"
 
 
@@ -97,32 +102,47 @@ def _preview_entry(entry: ContentMapEntry, config) -> PreviewResult:
         return PreviewResult(slug, DiffClass.MISSING_WEBSITE, str(dest))
 
     if status == "linefolders_empty_source":
-        generated = _module_01_placeholder_body(entry)
-        _, existing_body = _split_mdx(dest.read_text(encoding="utf-8"))
-        if _normalize_for_compare(generated) in _normalize_for_compare(existing_body):
-            return PreviewResult(slug, DiffClass.PLACEHOLDER, "empty Linefolders source; site placeholder")
-        return PreviewResult(slug, DiffClass.BODY_DIFFERENCE, "placeholder pattern differs from site")
+        src = entry.source_markdown_path(config)
+        if src is None or not src.is_file() or src.stat().st_size == 0:
+            return PreviewResult(
+                slug,
+                DiffClass.INCOMPLETE_SOURCE,
+                "empty or missing Linefolders source; site content is not fully reproducible from source",
+            )
+        return PreviewResult(slug, DiffClass.INCOMPLETE_SOURCE, "mapping marked empty_source but file has content")
 
     src = entry.source_markdown_path(config)
     if src is None or not src.is_file():
         return PreviewResult(slug, DiffClass.MISSING_SOURCE, str(src))
+    if src.stat().st_size == 0:
+        return PreviewResult(slug, DiffClass.INCOMPLETE_SOURCE, "empty source file")
 
     try:
         generated_body, missing = _convert_entry_body(entry, src, config)
     except Exception as exc:  # noqa: BLE001 — report conversion errors in preview
         return PreviewResult(slug, DiffClass.CONVERSION_ERROR, str(exc))
 
-    _, existing_body = _split_mdx(dest.read_text(encoding="utf-8"))
+    raw_existing = dest.read_text(encoding="utf-8")
+    fm, existing_body = _split_mdx(raw_existing)
     gen_n = _normalize_for_compare(generated_body)
     ex_n = _normalize_for_compare(existing_body)
+    has_imports = "import " in raw_existing.split("---", 2)[-1][:800]
+    has_components = "<InteractivePhaseDemo" in raw_existing or "LessonEmbed" in raw_existing
 
     if gen_n == ex_n:
+        if has_imports or fm.strip():
+            msg = "body identical; site has frontmatter/imports not in source markdown"
+            kind = DiffClass.FRONTMATTER_AND_IMPORTS if has_imports else DiffClass.FRONTMATTER_ONLY
+            return PreviewResult(slug, kind, msg, missing_assets=missing)
         return PreviewResult(slug, DiffClass.IDENTICAL, missing_assets=missing)
 
     if gen_n.replace("\n\n", "\n") == ex_n.replace("\n\n", "\n"):
         return PreviewResult(slug, DiffClass.FORMATTING_ONLY, missing_assets=missing)
 
-    return PreviewResult(slug, DiffClass.BODY_DIFFERENCE, "content differs", missing_assets=missing)
+    msg = "content differs"
+    if has_components:
+        msg += "; site includes components not generated from markdown alone"
+    return PreviewResult(slug, DiffClass.BODY_DIFFERENCE, msg, missing_assets=missing)
 
 
 def _convert_entry_body(
@@ -130,12 +150,26 @@ def _convert_entry_body(
     src: Path,
     config,
 ) -> tuple[str, list[str]]:
+    return _convert_source_at_path(
+        entry.slug,
+        entry.conversion_profile,
+        src,
+        embed_animation_links=bool(entry.raw.get("embed_animation_links", False)),
+    )
+
+
+def _convert_source_at_path(
+    slug: str,
+    profile: str,
+    src: Path,
+    *,
+    embed_animation_links: bool = False,
+) -> tuple[str, list[str]]:
     text = src.read_text(encoding="utf-8")
-    profile = entry.conversion_profile
     missing_assets: list[str] = []
 
     if profile == "essence_chapter":
-        slug = entry.slug.split("/")[-1]
+        slug = slug.split("/")[-1]
         ctx = EssenceConvertContext(
             chapter_slug=slug,
             img_url_prefix=f"/basic-mathematics/essence-linear-algebra/{slug}/images",
@@ -157,18 +191,17 @@ def _convert_entry_body(
         return body, missing_assets
 
     if profile in ("qm_lesson", "qm_supplement", "supplementary_md"):
-        parts = entry.slug.split("/")
-        if "quantum-mechanics/" in entry.slug:
+        parts = slug.split("/")
+        if "quantum-mechanics/" in slug:
             idx = parts.index("quantum-mechanics")
             rest = "/".join(parts[idx:])
             public_url_root = "/" + rest.rsplit("/", 1)[0] if "/" in rest else "/quantum-mechanics"
         else:
             public_url_root = "/quantum-mechanics/supplementary"
-        embed_links = bool(entry.raw.get("embed_animation_links", False))
         body, _ = convert_qm_lesson_body(
             text,
             public_url_root=public_url_root,
-            embed_animation_links=embed_links,
+            embed_animation_links=embed_animation_links,
         )
         lesson_dir = src.parent
         if src.parent.name == "notes":
@@ -184,14 +217,35 @@ def _convert_entry_body(
         return body, missing_assets
 
     if profile in ("summation_topic", "products_topic"):
-        public_url_root = f"/basic-mathematics/{entry.slug.split('/')[-1]}"
+        public_url_root = f"/basic-mathematics/{slug.split('/')[-1]}"
         body, _ = convert_qm_lesson_body(text, public_url_root=public_url_root)
         return body, missing_assets
 
     if profile == "module_01_placeholder":
-        return _module_01_placeholder_body(entry), []
+        title = slug.split("/")[-1]
+        return f"# {title}\n\n> Placeholder topic page (module 01).\n", []
 
     raise ValueError(f"Unsupported conversion profile: {profile}")
+
+
+def _preview_manifest_new(entry: ManifestEntry, config, source_root: Path) -> PreviewResult:
+    src = source_root / Path(entry.source_markdown)
+    if not src.is_file():
+        return PreviewResult(
+            entry.slug or entry.source_markdown,
+            DiffClass.MISSING_SOURCE,
+            str(src),
+        )
+    try:
+        _, missing = _convert_source_at_path(entry.slug, entry.conversion_profile, src)
+    except Exception as exc:  # noqa: BLE001
+        return PreviewResult(entry.slug, DiffClass.CONVERSION_ERROR, str(exc))
+    return PreviewResult(
+        entry.slug,
+        DiffClass.NEW_CANDIDATE_PREVIEW,
+        f"proposed {entry.destination_mdx} (not on website)",
+        missing_assets=missing,
+    )
 
 
 def run_preview(
@@ -200,6 +254,7 @@ def run_preview(
     chapter: int | None = None,
     module: int | None = None,
     all_entries: bool = False,
+    include_new: bool = False,
 ) -> PreviewReport:
     set_migration_source_root(source_root)
     config = get_source_config(source_root)
@@ -223,6 +278,20 @@ def run_preview(
 
     for entry in entries:
         report.results.append(_preview_entry(entry, config))
+
+    if include_new:
+        manifest = run_discovery(
+            config,
+            module_filter=module,
+            chapter_filter=chapter,
+            new_only=True,
+        )
+        for me in manifest.entries:
+            if me.discovery_status != DiscoveryEntryStatus.NEW_CANDIDATE:
+                continue
+            report.results.append(
+                _preview_manifest_new(me, config, config.source.root)
+            )
 
     return report
 

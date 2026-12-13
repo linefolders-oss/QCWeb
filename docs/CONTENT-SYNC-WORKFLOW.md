@@ -1,6 +1,6 @@
-# Content synchronization workflow (Phases 2–3)
+# Content synchronization workflow (Phases 2–4)
 
-This document describes the **authoring source**, centralized configuration, path resolution (Phase 2), and Linefolders migration preview / refactored migrators (Phase 3). **Incremental sync is not implemented yet** — published site content is unchanged until a later write-enabled phase.
+This document describes the **authoring source**, centralized configuration, path resolution (Phase 2), Linefolders migration preview / refactored migrators (Phase 3), and **automatic content discovery** (Phase 4). **Incremental sync and production writes are not implemented yet** — published site content is unchanged until a later write-enabled phase.
 
 See also: [CONTENT-SYNCHRONIZATION-ANALYSIS.md](./CONTENT-SYNCHRONIZATION-ANALYSIS.md) (Phase 1).
 
@@ -125,6 +125,7 @@ From the project root:
 
 ```cmd
 python -m unittest discover -s scripts/content_sync/tests -p "test_*.py" -v
+python scripts/discover-content.py
 python scripts/preview-content-migration.py --all
 ```
 
@@ -138,16 +139,65 @@ Tests use **temporary directories** only; they do not modify Linefolders.
 - **Production writes blocked** in Phase 3: migrators exit with code 3 unless a future phase lifts `write_guard`.
 - **Retired:** `build-01-vectors-mdx.py` (use preview or `migrate-essence-chapter.py` after write enablement).
 
-See [CONTENT-MIGRATION-PREVIEW-REPORT.md](./CONTENT-MIGRATION-PREVIEW-REPORT.md) for preview diff statistics.
+See [CONTENT-MIGRATION-PREVIEW-REPORT.md](./CONTENT-MIGRATION-PREVIEW-REPORT.md) for Phase 3 preview diff statistics.
 
 Migrators accept `--source-root` and read **ClassNotes**, **BasicMaths**, **MyNotes**, and **embed** from Linefolders.
 
+## Phase 4 — Automatic discovery (implemented, read-only)
+
+Discovery inspects the configured Linefolders tree and builds a **deterministic manifest** of modules, Essence chapters, mapped lessons, and **new lesson candidates**—without modifying the website, the map file, or the source tree.
+
+| Module | Responsibility |
+|--------|----------------|
+| `discovery.py` | `run_discovery()` — module/chapter/lesson scans + map merge |
+| `discovery_manifest.py` | Structured manifest types and JSON |
+| `discovery_config.py` | Skip lists, asset dir names, override loading |
+| `discovery_overrides.json` | Optional include/exclude/slug/`assign_to_lesson` exceptions |
+| `slug_utils.py` | Proposed slugs for **new** content only; collision keys |
+
+### Discovery command
+
+```cmd
+python scripts/discover-content.py
+python scripts/discover-content.py --module 9
+python scripts/discover-content.py --new-only
+python scripts/discover-content.py --json
+python scripts/discover-content.py --output discovery-manifest.json
+python scripts/discover-content.py --source-root "D:\Alt\QuantumMechanics"
+```
+
+Without `--output`, nothing is written to disk except console output. Exit code **3** indicates blocking slug/module conflicts.
+
+`existing_content_map.json` remains authoritative for published lesson IDs and URLs. Discovery preserves `website_primary`, `linefolders_empty_source`, `linefolders_partial`, and `transcript_reference_only` statuses.
+
+Module **09** is reported as **source-material-only** until eligible educational Markdown exists; it is **not** published in this phase.
+
+### Preview integration
+
+```cmd
+python scripts/preview-content-migration.py --all
+python scripts/preview-content-migration.py --module 10 --include-new
+```
+
+`--include-new` previews conversion for `new_candidate` manifest rows in memory only. Existing preview behaviour for mapped lessons is unchanged; diff classes now distinguish body, frontmatter/imports, incomplete source, and website-primary content.
+
+Full Linefolders validation numbers and examples: [CONTENT-DISCOVERY-REPORT.md](./CONTENT-DISCOVERY-REPORT.md).
+
+### Adding a future module (no Python edits)
+
+1. Create `ClassNotes/NN Your Module Title/` in Linefolders.
+2. Add lesson folders using any supported layout (`notes.md`, `notes/lecture-notes.md`, `Lecture_Notes.md`, module `Notes/…`, etc.).
+3. Run `python scripts/discover-content.py --module NN` and optionally `python scripts/preview-content-migration.py --module NN --include-new`.
+4. Publication to `src/content/docs` and `public/` waits for Phase 5+ (assets) and Phase 6+ (incremental sync) with writes still gated by `write_guard.py`.
+
 ## Known limitations (deferred to later phases)
 
-- No automatic incremental sync or hash-based publication
+- No automatic incremental sync or hash-based publication (Phase 6)
+- No generalized asset synchronization (Phase 5)
 - No watch mode
 - Preview does not merge existing frontmatter / manual site components
 - Many Linefolders sources differ from Obsidian-era published bodies (expected; see preview report)
+- Discovery does not list every excluded Markdown path in the manifest JSON—only aggregate counts in `summary.excluded_markdown_files`
 
 ## Phase 3 integration points (completed)
 
