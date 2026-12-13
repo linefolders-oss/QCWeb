@@ -2,9 +2,7 @@
 
 from __future__ import annotations
 
-import importlib.util
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -16,7 +14,7 @@ _ROOT = _SCRIPTS.parent
 if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
-from content_sync.config import ENV_SOURCE_ROOT, get_source_config
+from content_sync.config import get_source_config
 from content_sync.mapping import load_content_map, validate_content_map
 from content_sync.markdown_converter import apply_essence_math_pipeline
 from content_sync.migration_paths import resolve_notes_file, set_migration_source_root
@@ -24,29 +22,7 @@ from content_sync.qm_converter import convert_qm_lesson_body
 from content_sync.write_guard import MigrationWriteBlockedError, require_migration_write_permission
 
 
-def _import_script(name: str) -> object:
-    path = _SCRIPTS / name
-    spec = importlib.util.spec_from_file_location(name.replace("-", "_"), path)
-    mod = importlib.util.module_from_spec(spec)
-    assert spec.loader is not None
-    spec.loader.exec_module(mod)
-    return mod
-
-
 class TestMigrationPhase3(unittest.TestCase):
-    def test_migrate_modules_import_without_source(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            os.environ[ENV_SOURCE_ROOT] = tmp
-            try:
-                _import_script("migrate-essence-chapter.py")
-                _import_script("migrate-qm-modules-01-03.py")
-            finally:
-                os.environ.pop(ENV_SOURCE_ROOT, None)
-
-    def test_explicit_source_root_on_migrate_essence(self) -> None:
-        essence = _import_script("migrate-essence-chapter.py")
-        self.assertTrue(hasattr(essence, "essence_root"))
-
     def test_content_map_has_64_trackable_slugs(self) -> None:
         cm = load_content_map()
         slugs = {e.slug for e in cm.trackable_lesson_entries()}
@@ -159,11 +135,6 @@ class TestMigrationPhase3(unittest.TestCase):
         after = {p: p.stat().st_mtime_ns for p in docs.rglob("*.mdx")}
         self.assertEqual(before, after)
 
-    def test_no_obsidian_paths_in_migrate_essence_source(self) -> None:
-        text = (_SCRIPTS / "migrate-essence-chapter.py").read_text(encoding="utf-8")
-        self.assertNotIn("MyLearningNotes", text)
-        self.assertNotIn("Obsidian", text)
-
     def test_mapping_json_loads(self) -> None:
         data = json.loads(
             (_SCRIPTS / "content_sync" / "existing_content_map.json").read_text(encoding="utf-8")
@@ -179,15 +150,6 @@ class TestMigrationPhase3(unittest.TestCase):
             cm = validate_content_map(cm, cfg, project_root=_ROOT)
             missing = [i for i in cm.issues if "Source markdown missing" in i]
             self.assertGreater(len(missing), 0)
-
-    def test_build_01_vectors_deprecated(self) -> None:
-        proc = subprocess.run(
-            [sys.executable, str(_SCRIPTS / "build-01-vectors-mdx.py")],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        self.assertEqual(proc.returncode, 2)
 
 
 if __name__ == "__main__":

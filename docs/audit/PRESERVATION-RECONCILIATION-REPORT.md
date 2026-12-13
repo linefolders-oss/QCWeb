@@ -61,8 +61,8 @@ Evidence per file: `preservation-decisions.json` → `linefolders_candidates`, `
 ## Task 6 — Machine-readable output
 
 - `docs/audit/preservation-decisions.json` — per-file classification + paths + evidence
-- Re-run: `python scripts/audit/generate_reconciliation_reports.py`
+- Generator `scripts/audit/generate_reconciliation_reports.py` and `docs/audit/staging-merges/` were retired and archived on 2026-12-13 (`C:\Personal\QuantumMechanics\Archive\Repository-Cleanup-20261213T145913Z`).
 
 ## Restrictions observed
 
-No changes to Obsidian, Linefolders, published MDX, or `public/`. Staging under `docs/audit/staging-merges/` is review-only.
+No changes to Obsidian, Linefolders, published MDX, or `public/`.

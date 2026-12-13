@@ -46,7 +46,7 @@ Do **not** bulk-adopt the 49 divergent lessons without per-lesson hash-bound res
 |----------|---------|
 | Runtime / build | **None** — `npm run build` does not read Obsidian |
 | Permanent sync workflow | **Linefolders only** — `content_sync` defaults to Linefolders |
-| Legacy / optional | `migrate-*.py`, `sync-01-vectors-assets.py`, `strip_obsolete_embed_instructions.py` (not required for daily `npm run sync:content`) |
+| Legacy / optional | Legacy `migrate-*.py` scripts retired 2026-12-13 (archived outside the repository) |
 | Documentation | Historical references in phase reports and migration plans |
 
 **No synchronization Obsidian dependency** for the supported daily workflow.
@@ -57,7 +57,7 @@ Do **not** bulk-adopt the 49 divergent lessons without per-lesson hash-bound res
 
 ## Backup and restoration
 
-**Utility:** `scripts/audit/obsidian_backup.py`
+**Utility (retired 2026-12-13 after the verified backup; archived in `C:\Personal\QuantumMechanics\Archive\Repository-Cleanup-20261213T145913Z`):** `scripts/audit/obsidian_backup.py`
 
 **Dry-run plan:** `docs/audit/obsidian-backup-plan.json` (created on first run with `--execute` absent).
 

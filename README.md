@@ -50,6 +50,6 @@ Use Astro components (see `src/components/InteractivePhaseDemo.astro`) or files 
 
 Author in **Linefolders**; publish with `npm run sync:content` (dry-run by default). See [docs/CONTENT-SYNC-USER-GUIDE.md](./docs/CONTENT-SYNC-USER-GUIDE.md) and [docs/CONTENT-SYNC-WORKFLOW.md](./docs/CONTENT-SYNC-WORKFLOW.md).
 
-Obsidian is **not** used by the permanent workflow. Do not delete `C:\Personal\QuantumMechanics\Obsidian` until [docs/OBSIDIAN-RETIREMENT-REPORT.md](./docs/OBSIDIAN-RETIREMENT-REPORT.md) blockers are cleared and a verified backup exists.
+Obsidian is **not** used by the permanent workflow; it has been retired (see [docs/OBSIDIAN-RETIREMENT-REPORT.md](./docs/OBSIDIAN-RETIREMENT-REPORT.md)). The completed migration is recorded in [docs/audit/FINAL-CONTENT-MIGRATION-REPORT.md](./docs/audit/FINAL-CONTENT-MIGRATION-REPORT.md); migration-era scripts and staging artifacts are archived outside the repository.
 
-Browser embed checks (dev): `npm run build` then `npm run test:browser`.
+Validation: `npm run sync:validate` (includes MDX + KaTeX compilation via `scripts/audit/compile_mdx_check.mjs` and the production build). Browser embed checks: `npm run build` then `npm run test:browser`.
