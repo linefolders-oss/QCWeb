@@ -7,10 +7,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from content_sync.paths import DEFAULT_STATE_FILE, resolve_sync_state_path
 from content_sync.sync_fingerprints import converter_fingerprint, mapping_fingerprint
 
 STATE_VERSION = 1
-STATE_FILE = Path(__file__).with_name("sync_state.json")
+STATE_FILE = DEFAULT_STATE_FILE
 JOURNAL_FILE = Path(__file__).with_name("sync_journal.json")
 LOCK_FILE = Path(__file__).with_name(".sync.lock")
 
@@ -113,7 +114,7 @@ class SyncState:
 
 
 def load_sync_state(path: Path | None = None) -> SyncState | None:
-    p = path or STATE_FILE
+    p = resolve_sync_state_path(path)
     if not p.is_file():
         return None
     try:
@@ -124,7 +125,7 @@ def load_sync_state(path: Path | None = None) -> SyncState | None:
 
 
 def save_sync_state(state: SyncState, path: Path | None = None) -> None:
-    p = path or STATE_FILE
+    p = resolve_sync_state_path(path)
     p.write_text(json.dumps(state.to_dict(), indent=2) + "\n", encoding="utf-8")
 
 

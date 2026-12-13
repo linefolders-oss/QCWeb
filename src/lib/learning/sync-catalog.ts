@@ -2,33 +2,59 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '../../types/database';
 import { getCourses } from './catalog';
 import { discoverCatalogFromDocsRoot, type CatalogDiscoveryReport } from './discover-catalog';
+import { planCatalogSync, fetchAllLessons, type CatalogPlan } from './catalog-plan';
+
+export { planCatalogSync, fetchAllLessons } from './catalog-plan';
+export type { CatalogPlan, CatalogPlanOperation, CatalogOpType } from './catalog-plan';
 
 export type CatalogSyncReport = {
 	discovery: CatalogDiscoveryReport;
+	plan?: CatalogPlan;
 	coursesUpserted: number;
 	lessonsAdded: number;
 	lessonsUpdated: number;
 	lessonsArchived: number;
 	lessonsUnchanged: number;
+	archiveCandidatesReported: number;
 	errors: string[];
+	dryRun: boolean;
+};
+
+export type CatalogSyncOptions = {
+	apply?: boolean;
+	allowArchive?: boolean;
+	/** When set, only these lesson IDs may be archived (explicit review). */
+	archiveLessonIds?: string[];
+	plan?: CatalogPlan;
 };
 
 export async function syncCatalogToDatabase(
 	admin: SupabaseClient<Database>,
 	discovery: CatalogDiscoveryReport = discoverCatalogFromDocsRoot(),
+	options: CatalogSyncOptions = {},
 ): Promise<CatalogSyncReport> {
+	const dryRun = !options.apply;
+	const plan = options.plan ?? (await planCatalogSync(admin, discovery));
 	const errors: string[] = [];
+
 	if (discovery.issues.some((i) => i.severity === 'error')) {
 		errors.push('Content validation failed — fix discovery errors before syncing.');
-		return {
+		return report(discovery, plan, 0, 0, 0, 0, 0, 0, errors, dryRun);
+	}
+
+	if (dryRun) {
+		return report(
 			discovery,
-			coursesUpserted: 0,
-			lessonsAdded: 0,
-			lessonsUpdated: 0,
-			lessonsArchived: 0,
-			lessonsUnchanged: 0,
+			plan,
+			0,
+			plan.lessonsToCreate,
+			plan.lessonsToUpdate,
+			0,
+			plan.lessonsUnchanged,
+			plan.archiveCandidates,
 			errors,
-		};
+			true,
+		);
 	}
 
 	const courseDefs = getCourses();
@@ -57,33 +83,13 @@ export async function syncCatalogToDatabase(
 	}
 
 	if (errors.length > 0) {
-		return {
-			discovery,
-			coursesUpserted,
-			lessonsAdded: 0,
-			lessonsUpdated: 0,
-			lessonsArchived: 0,
-			lessonsUnchanged: 0,
-			errors,
-		};
+		return report(discovery, plan, coursesUpserted, 0, 0, 0, 0, 0, errors, false);
 	}
 
-	const discoveredIds = new Set(discovery.lessons.map((l) => l.id));
-	const { data: existingLessons, error: existingError } = await admin
-		.from('lessons')
-		.select('id, title, path, sort_order, course_id, status');
-
-	if (existingError || !existingLessons) {
-		errors.push(`Failed to read lessons: ${existingError?.message ?? 'unknown'}`);
-		return {
-			discovery,
-			coursesUpserted,
-			lessonsAdded: 0,
-			lessonsUpdated: 0,
-			lessonsArchived: 0,
-			lessonsUnchanged: 0,
-			errors,
-		};
+	const { lessons: existingLessons, error: existingError } = await fetchAllLessons(admin);
+	if (existingError) {
+		errors.push(`Failed to read lessons: ${existingError}`);
+		return report(discovery, plan, coursesUpserted, 0, 0, 0, 0, 0, errors, false);
 	}
 
 	const existingById = new Map(existingLessons.map((l) => [l.id, l]));
@@ -91,7 +97,14 @@ export async function syncCatalogToDatabase(
 	let lessonsUpdated = 0;
 	let lessonsUnchanged = 0;
 
-	for (const lesson of discovery.lessons) {
+	for (const op of plan.operations) {
+		if (op.opType === 'unchanged' && op.lessonId) {
+			lessonsUnchanged += 1;
+			continue;
+		}
+		if (op.opType !== 'create_lesson' && op.opType !== 'update_metadata') continue;
+		const lesson = discovery.lessons.find((l) => l.id === op.lessonId);
+		if (!lesson) continue;
 		const courseId = courseIdBySlug.get(lesson.courseSlug);
 		if (!courseId) {
 			errors.push(`Missing course row for slug ${lesson.courseSlug}`);
@@ -114,16 +127,6 @@ export async function syncCatalogToDatabase(
 			else lessonsAdded += 1;
 			continue;
 		}
-		const changed =
-			prev.title !== row.title ||
-			prev.path !== row.path ||
-			prev.sort_order !== row.sort_order ||
-			prev.course_id !== row.course_id ||
-			prev.status !== 'active';
-		if (!changed) {
-			lessonsUnchanged += 1;
-			continue;
-		}
 		const { error } = await admin
 			.from('lessons')
 			.update({
@@ -139,20 +142,57 @@ export async function syncCatalogToDatabase(
 	}
 
 	let lessonsArchived = 0;
-	for (const existing of existingLessons) {
-		if (discoveredIds.has(existing.id) || existing.status === 'archived') continue;
-		const { error } = await admin.from('lessons').update({ status: 'archived' }).eq('id', existing.id);
-		if (error) errors.push(`Archive lesson ${existing.id}: ${error.message}`);
-		else lessonsArchived += 1;
+	let archiveCandidatesReported = plan.archiveCandidates;
+	const archiveAllowSet = new Set(options.archiveLessonIds ?? []);
+	if (options.allowArchive && archiveAllowSet.size > 0) {
+		for (const op of plan.operations) {
+			if (op.opType !== 'archive_candidate' || !op.lessonId) continue;
+			if (!archiveAllowSet.has(op.lessonId)) continue;
+			const { error } = await admin
+				.from('lessons')
+				.update({ status: 'archived' })
+				.eq('id', op.lessonId);
+			if (error) errors.push(`Archive lesson ${op.lessonId}: ${error.message}`);
+			else lessonsArchived += 1;
+		}
 	}
 
-	return {
+	return report(
 		discovery,
+		plan,
 		coursesUpserted,
 		lessonsAdded,
 		lessonsUpdated,
 		lessonsArchived,
 		lessonsUnchanged,
+		archiveCandidatesReported,
 		errors,
+		false,
+	);
+}
+
+function report(
+	discovery: CatalogDiscoveryReport,
+	plan: CatalogPlan | undefined,
+	coursesUpserted: number,
+	lessonsAdded: number,
+	lessonsUpdated: number,
+	lessonsArchived: number,
+	lessonsUnchanged: number,
+	archiveCandidatesReported: number,
+	errors: string[],
+	dryRun: boolean,
+): CatalogSyncReport {
+	return {
+		discovery,
+		plan,
+		coursesUpserted,
+		lessonsAdded,
+		lessonsUpdated,
+		lessonsArchived,
+		lessonsUnchanged,
+		archiveCandidatesReported,
+		errors,
+		dryRun,
 	};
 }

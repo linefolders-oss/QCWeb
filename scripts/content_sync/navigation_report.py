@@ -48,6 +48,7 @@ def navigation_diagnostics(*, project_root: Path | None = None) -> dict:
 
     return {
         "published_modules": count_published_modules(docs),
+        "published_trackable_lessons": len(content_map.trackable_lesson_entries()),
         "published_trackable_lessons_baseline": len(content_map.trackable_lesson_entries()),
         "registered_new_lessons": len(registry.get("entries", [])),
         "navigation_groups_qm_modules": count_published_modules(docs),

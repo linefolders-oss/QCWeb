@@ -27,6 +27,8 @@ from content_sync.sync_baseline import (
 )
 from content_sync.sync_conflicts import load_resolutions, resolution_allows_adopt
 from content_sync.sync_fingerprints import converter_fingerprint, mapping_fingerprint
+from content_sync.content_registry import entries_by_slug, load_registry
+from content_sync.paths import resolve_registry_path
 from content_sync.sync_state import SyncState, load_sync_state
 
 _PROJECT = Path(__file__).resolve().parents[2]
@@ -206,6 +208,7 @@ def build_sync_plan(
         return plan
 
     plan.scope_lesson_ids = [e.slug for e in entries]
+    registered_by_slug = entries_by_slug(load_registry(resolve_registry_path()))
 
     # Asset validation for scope
     asset_report = run_asset_preview(
@@ -271,7 +274,41 @@ def build_sync_plan(
 
         classification = rec.classification if rec else "unverified"
 
+        recorded_src_early = rec.source_sha256 if rec else None
+        src_changed_early = source_hash != recorded_src_early if recorded_src_early else True
+
         if entry.mapping_status == "new_candidate" or classification == CLASS_NEW_CANDIDATE:
+            if entry.slug in registered_by_slug and dest_path.is_file():
+                if (
+                    not src_changed_early
+                    and published_hash is not None
+                    and published_hash == prepared_hash
+                    and rec
+                    and source_hash == rec.source_sha256
+                ):
+                    plan.operations.append(
+                        SyncOperation(
+                            SyncOpType.SKIP_UNCHANGED,
+                            lesson_id=entry.slug,
+                            reason="registered_lesson_unchanged",
+                            source_sha256=source_hash,
+                            published_sha256=published_hash,
+                        )
+                    )
+                    continue
+                if dest_path.is_file() and src and src.is_file():
+                    plan.operations.append(
+                        SyncOperation(
+                            SyncOpType.UPDATE,
+                            lesson_id=entry.slug,
+                            destination_mdx=entry.raw["destination_mdx"],
+                            source_sha256=source_hash,
+                            prepared_sha256=prepared_hash,
+                            published_sha256=published_hash,
+                            reason="registered_lesson_update",
+                        )
+                    )
+                    continue
             if not invalid_by_lesson.get(entry.slug):
                 plan.operations.append(
                     SyncOperation(

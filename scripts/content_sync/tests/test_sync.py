@@ -58,6 +58,61 @@ class TestIncrementalSync(unittest.TestCase):
             save_sync_state(state, Path(tmp) / "state.json")
             self.assertEqual(mdx.read_text(), before)
 
+    def test_registered_lesson_skips_repeat_create(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            reg = Path(tmp) / "registered_content_map.json"
+            site = Path(tmp) / "site"
+            slug = "quantum-mechanics/module-10-future/example"
+            mdx = site / "src/content/docs" / slug.replace("/", os.sep)
+            mdx.parent.mkdir(parents=True)
+            mdx.write_text("---\ntitle: Example\n---\n# X\n", encoding="utf-8")
+            from content_sync.mapping import ContentMapEntry
+
+            entry = ContentMapEntry(
+                raw={
+                    "slug": slug,
+                    "area": "quantum-mechanics",
+                    "module": 10,
+                    "role": "lesson",
+                    "conversion_profile": "qm_classnotes",
+                    "source_directory": "ClassNotes/10 Future/01 Example",
+                    "source_markdown": "notes/lecture-notes.md",
+                    "destination_mdx": f"{slug}.mdx",
+                    "destination_assets": f"{slug}/assets",
+                    "mapping_status": "new_candidate",
+                    "title": "Example",
+                }
+            )
+            register_published_lesson(
+                registration_from_entry(entry),
+                registry_path=reg,
+            )
+            from content_sync.sync_state import empty_state, LessonSyncRecord
+
+            state = empty_state()
+            state.lessons[slug] = LessonSyncRecord(
+                lesson_id=slug,
+                classification="new_candidate",
+                destination_mdx=f"{slug}.mdx",
+                source_sha256="abc",
+                published_mdx_sha256="def",
+            )
+            state_path = Path(tmp) / "state.json"
+            save_sync_state(state, state_path)
+
+            os.environ["QM_CONTENT_REGISTRY_PATH"] = str(reg)
+            try:
+                plan = build_sync_plan(
+                    project_root=site,
+                    state=load_sync_state(state_path),
+                    module=10,
+                    new_only=True,
+                )
+                create_ops = [o for o in plan.operations if o.op_type == SyncOpType.CREATE and o.lesson_id == slug]
+                self.assertEqual(create_ops, [])
+            finally:
+                os.environ.pop("QM_CONTENT_REGISTRY_PATH", None)
+
     def test_dry_run_does_not_register(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             reg = Path(tmp) / "registered_content_map.json"
@@ -171,7 +226,13 @@ class TestIncrementalSync(unittest.TestCase):
                             new_only=True,
                         )
                         t0 = time.perf_counter()
-                        apply_sync_plan(plan2, project_root=site, apply=True, state_path=state_path)
+                        apply_sync_plan(
+                            plan2,
+                            project_root=site,
+                            apply=True,
+                            state_path=state_path,
+                            registry_path=reg_path,
+                        )
                         elapsed = time.perf_counter() - t0
                         self.assertLess(elapsed, 30.0)
                 finally:

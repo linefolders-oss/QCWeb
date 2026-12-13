@@ -1,6 +1,8 @@
-# Content synchronization workflow (Phases 2–7)
+# Content synchronization workflow (Phases 2–10)
 
-This document describes the **authoring source**, centralized configuration, path resolution (Phase 2), Linefolders migration preview / refactored migrators (Phase 3), **automatic content discovery** (Phase 4), **asset synchronization preview** (Phase 5), **incremental synchronization with controlled apply** (Phase 6), and **persistent registration + dynamic navigation** (Phase 7). Default sync behaviour remains **dry-run**; production apply requires explicit authorization.
+This document describes the **authoring source**, centralized configuration, path resolution (Phase 2), Linefolders migration preview / refactored migrators (Phase 3), **automatic content discovery** (Phase 4), **asset synchronization preview** (Phase 5), **incremental synchronization with controlled apply** (Phase 6), **persistent registration + dynamic navigation** (Phase 7), and **safe Supabase catalogue integration** (Phase 8). Linefolders content sync and Supabase catalogue sync are **separate** operations: publication to `src/content/docs` does not automatically write the database.
+
+Default **content** sync behaviour remains dry-run; production apply requires `QM_SYNC_ALLOW_PRODUCTION_APPLY=1`. Default **catalogue** sync is local-only (no database); database writes require `--apply` and `QM_CATALOG_ALLOW_PRODUCTION_APPLY=1`.
 
 See also: [CONTENT-SYNCHRONIZATION-ANALYSIS.md](./CONTENT-SYNCHRONIZATION-ANALYSIS.md) (Phase 1).
 
@@ -274,12 +276,113 @@ After a reviewed `sync-content.py … --apply`, commit `registered_content_map.j
 
 Details: [CONTENT-NAVIGATION-REGISTRATION-REPORT.md](./CONTENT-NAVIGATION-REGISTRATION-REPORT.md).
 
-## Known limitations (deferred to later phases)
+Fixture tests must not mutate production registry or state. Override paths with:
 
-- No automatic incremental sync or hash-based publication (Phase 6)
-- Supabase catalogue sync (`npm run sync:catalog`) — Phase 8
-- No npm watch / unified npm sync command — Phase 9
-- No watch mode
+- `QM_CONTENT_REGISTRY_PATH` → `registered_content_map.json`
+- `QM_CONTENT_SYNC_STATE_PATH` → `sync_state.json`
+
+## Phase 8 — Supabase catalogue (implemented)
+
+Source of truth: **published** `src/content/docs` (trackable lessons only). Linefolders discovery candidates are not catalogue rows until they are published on the website.
+
+| Module | Role |
+|--------|------|
+| `discover-catalog.ts` | Trackable lessons, course assignment, validation |
+| `catalog-manifest.ts` | Deterministic local manifest (no Supabase) |
+| `catalog-plan.ts` | Plan vs database (pagination, no writes) |
+| `sync-catalog.ts` | Execute plan on apply; no routine auto-archive |
+| `catalog-safety.ts` | Production apply gate + project label |
+| `scripts/sync-learning-catalog.ts` | CLI |
+
+```cmd
+npm run sync:catalog
+npm run sync:catalog -- --local-only
+npm run sync:catalog -- --local-only --json
+npm run sync:catalog -- --dry-run
+npm run sync:catalog -- --report
+npm run sync:catalog -- --apply
+```
+
+| Flag / variable | Meaning |
+|-----------------|---------|
+| (default) | Same as `--local-only` — report from published docs only |
+| `--dry-run` / `--report` | Read database, print plan, **no writes** |
+| `--apply` | Upsert courses/lessons per plan |
+| `QM_CATALOG_ALLOW_PRODUCTION_APPLY=1` | Required for `--apply` (with valid Supabase env) |
+| `--allow-archive` | Optional explicit archive of `archive_candidate` rows |
+
+**Stable identities:** `lessons.id` is the Starlight content slug (see `lesson-id.ts`). All **64** existing trackable IDs are preserved; metadata updates do not delete `lesson_progress` rows.
+
+**Production rollout (safe order):**
+
+1. `sync-content.py` publish (reviewed apply) → commit MDX, assets, registry, state  
+2. `npm run build` and deploy the site  
+3. Verify new routes on Render  
+4. `npm run sync:catalog -- --dry-run`  
+5. `QM_CATALOG_ALLOW_PRODUCTION_APPLY=1 npm run sync:catalog -- --apply`  
+
+See [CONTENT-CATALOGUE-INTEGRATION-REPORT.md](./CONTENT-CATALOGUE-INTEGRATION-REPORT.md).
+
+## Phase 9 — Unified npm workflow (implemented)
+
+| npm command | Backend |
+|-------------|---------|
+| `npm run sync:content` | `scripts/sync-content.py` via `scripts/npm/sync-content.mjs` |
+| `npm run sync:learning` | `scripts/sync-learning.py` |
+| `npm run sync:validate` | `scripts/sync-validate.py` (`--quick`, `--repo-only`) |
+| `npm run sync:catalog` | Phase 8 catalogue CLI |
+
+**Watch (preview-only):** `npm run sync:content -- --watch [--debounce-ms 1000] [--poll-ms 1500]`
+
+**Approved plans:**
+
+```cmd
+npm run sync:content -- --dry-run --save-plan C:\Temp\qm-content-plan.json
+npm run sync:content -- --apply --approved-plan C:\Temp\qm-content-plan.json
+
+npm run sync:catalog -- --dry-run --save-plan C:\Temp\qm-catalog-plan.json
+npm run sync:catalog -- --apply --approved-plan C:\Temp\qm-catalog-plan.json
+```
+
+Catalogue archiving requires `--archive-lesson <lesson-id>` per row (not `--allow-archive` alone).
+
+Details: [CONTENT-WORKFLOW-AUTOMATION-REPORT.md](./CONTENT-WORKFLOW-AUTOMATION-REPORT.md).
+
+### Example: new lesson → dashboard without losing progress
+
+1. Author notes in Linefolders under `ClassNotes/10 …/01 …/notes/lecture-notes.md`.  
+2. `python scripts/sync-content.py --module 10 --dry-run` then reviewed `--apply` (isolated or production with `QM_SYNC_ALLOW_PRODUCTION_APPLY=1`).  
+3. Commit new MDX, `registered_content_map.json`, and navigation-related outputs; deploy.  
+4. `npm run sync:catalog -- --local-only` — manifest lists the new slug under course `quantum-mechanics`.  
+5. After deploy verification, `npm run sync:catalog -- --dry-run` shows `create_lesson` for that ID only.  
+6. Approved `--apply` inserts the row; existing `lesson_progress` rows for the other 64 lessons are untouched. Course completion % may drop until the learner completes the new lesson.
+
+## Phase 10 — Final regression, audits, browser tests
+
+| Artifact | Role |
+|----------|------|
+| `scripts/audit/preservation_audit.py` | SHA-256 Obsidian vs Linefolders vs site |
+| `scripts/audit/lesson_ownership_audit.py` | Per-lesson ownership JSON |
+| `scripts/audit/obsidian_backup.py` | Optional archive utility (`--execute` never overwrites) |
+| `npm run test:browser` | Playwright LessonEmbed + math (requires `npm run build` first) |
+| `docs/CONTENT-SYNC-USER-GUIDE.md` | Beginner daily workflow |
+| `docs/CONTENT-SYNC-FINAL-REPORT.md` | Production-readiness assessment |
+| `docs/OBSIDIAN-RETIREMENT-REPORT.md` | Retirement decision evidence |
+
+**Production baseline init (state only, user-authorized):**
+
+```cmd
+npm run sync:content -- --init-baseline --dry-run
+set QM_SYNC_ALLOW_PRODUCTION_APPLY=1
+npm run sync:content -- --init-baseline --apply
+set QM_SYNC_ALLOW_PRODUCTION_APPLY=
+```
+
+Do not run `--init-baseline --apply` until lesson ownership and divergent protections are reviewed (`docs/audit/lesson-ownership.json`).
+
+## Known limitations
+
+- 49 divergent protected lessons require per-lesson resolutions before source updates apply
 - Preview does not merge existing frontmatter / manual site components
 - Many Linefolders sources differ from Obsidian-era published bodies (expected; see preview report)
 - Discovery does not list every excluded Markdown path in the manifest JSON—only aggregate counts in `summary.excluded_markdown_files`

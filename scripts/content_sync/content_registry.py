@@ -7,8 +7,9 @@ from pathlib import Path
 from typing import Any
 
 from content_sync.mapping import ContentMapEntry
+from content_sync.paths import DEFAULT_REGISTRY_FILE, resolve_registry_path
 
-REGISTRY_FILE = Path(__file__).with_name("registered_content_map.json")
+REGISTRY_FILE = DEFAULT_REGISTRY_FILE
 REGISTRY_VERSION = 1
 
 
@@ -17,7 +18,7 @@ class ContentRegistryError(RuntimeError):
 
 
 def load_registry(path: Path | None = None) -> dict[str, Any]:
-    p = path or REGISTRY_FILE
+    p = resolve_registry_path(path)
     if not p.is_file():
         return {"version": REGISTRY_VERSION, "schema": "qm-registered-content", "entries": []}
     data = json.loads(p.read_text(encoding="utf-8"))
@@ -27,7 +28,7 @@ def load_registry(path: Path | None = None) -> dict[str, Any]:
 
 
 def save_registry(data: dict[str, Any], path: Path | None = None) -> None:
-    p = path or REGISTRY_FILE
+    p = resolve_registry_path(path)
     data["version"] = REGISTRY_VERSION
     data["schema"] = "qm-registered-content"
     p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

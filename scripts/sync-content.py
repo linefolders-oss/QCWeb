@@ -68,7 +68,36 @@ def main() -> int:
         type=str,
         help="Override sync state JSON path (for isolated tests).",
     )
+    parser.add_argument(
+        "--save-plan",
+        type=str,
+        help="Write reviewed plan fingerprint to JSON (use with --dry-run).",
+    )
+    parser.add_argument(
+        "--approved-plan",
+        type=str,
+        help="Apply only if fingerprint matches saved plan (required for production apply).",
+    )
+    parser.add_argument("--watch", action="store_true", help="Preview-only watch mode (Linefolders).")
+    parser.add_argument("--debounce-ms", type=int, default=800)
+    parser.add_argument("--poll-ms", type=int, default=1500)
     args = parser.parse_args()
+
+    if args.watch:
+        from content_sync.source_watch import run_watch
+
+        return run_watch(
+            [
+                "--debounce-ms",
+                str(args.debounce_ms),
+                "--poll-ms",
+                str(args.poll_ms),
+                *(["--source-root", args.source_root] if args.source_root else []),
+                *(["--project-root", args.project_root] if args.project_root else []),
+                *(["--state-file", args.state_file] if args.state_file else []),
+                *(["--json"] if args.json else []),
+            ]
+        )
 
     if not any(
         [
@@ -85,6 +114,11 @@ def main() -> int:
 
     if args.dry_run and args.apply:
         print("Use either --dry-run or --apply, not both.", file=sys.stderr)
+        return 2
+    if args.save_plan and not args.dry_run and not args.apply:
+        args.dry_run = True
+    if args.approved_plan and not args.apply:
+        print("--approved-plan requires --apply.", file=sys.stderr)
         return 2
 
     apply_source_root_from_args(args)
@@ -178,9 +212,50 @@ def main() -> int:
     summary = summarize_plan(plan)
     elapsed = time.perf_counter() - t0
 
+    from content_sync.plan_approval import (
+        PlanApprovalError,
+        assert_safe_plan_path,
+        build_content_plan_snapshot,
+        require_approved_plan_for_apply,
+        save_approved_plan,
+    )
+
+    scope = {
+        "all": args.all,
+        "module": args.module,
+        "chapter": args.chapter,
+        "lesson": args.lesson,
+        "new_only": args.new_only,
+    }
+    snapshot = build_content_plan_snapshot(
+        plan=plan,
+        state=load_sync_state(state_path),
+        config=get_source_config(),
+        project_root=project_root,
+        scope=scope,
+    )
+    if args.save_plan:
+        plan_path = Path(args.save_plan)
+        assert_safe_plan_path(plan_path, project_root)
+        save_approved_plan(plan_path, snapshot, human_summary=summarize_plan(plan))
+        if not args.json:
+            print(f"Approved plan saved: {plan_path}")
+
     apply_result = None
-    if apply and not plan.blocking_count:
-        apply_result = apply_sync_plan(plan, project_root=project_root, apply=True, state_path=state_path)
+    if apply:
+        try:
+            require_approved_plan_for_apply(
+                apply=True,
+                project_root=project_root,
+                production_root=_PROJECT,
+                approved_plan_path=Path(args.approved_plan) if args.approved_plan else None,
+                current_snapshot=snapshot,
+            )
+        except PlanApprovalError as exc:
+            print(exc, file=sys.stderr)
+            return 3
+        if not plan.blocking_count:
+            apply_result = apply_sync_plan(plan, project_root=project_root, apply=True, state_path=state_path)
 
     if args.json:
         out = {"plan": summary, "operations": [o.to_dict() for o in plan.operations], "elapsed_s": elapsed}
