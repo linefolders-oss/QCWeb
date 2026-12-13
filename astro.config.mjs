@@ -5,6 +5,7 @@ import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import { buildStarlightSidebar } from './src/lib/navigation/build-starlight-sidebar.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -40,133 +41,7 @@ export default defineConfig({
 				remarkPlugins: [remarkMath],
 				rehypePlugins: [rehypeKatex],
 			},
-			sidebar: [
-				{ label: 'Home', link: '/' },
-				{
-					label: 'Basic Mathematics',
-					items: [
-						{
-							label: 'Essence of Linear Algebra',
-							items: [
-								{
-									autogenerate: {
-										directory: 'basic-mathematics/essence-linear-algebra',
-									},
-								},
-							],
-						},
-						{
-							label: 'Summation',
-							link: '/basic-mathematics/summation/',
-						},
-						{
-							label: 'Products',
-							link: '/basic-mathematics/products/',
-						},
-					],
-				},
-				{
-					label: 'Quantum Mechanics',
-					items: [
-						{ label: 'Course overview', link: '/quantum-mechanics/' },
-						{
-							label: 'Module 01 — Pre-Course Videos and Notes',
-							items: [
-								{
-									autogenerate: {
-										directory: 'quantum-mechanics/module-01-pre-course',
-									},
-								},
-							],
-						},
-						{
-							label: 'Module 02 — Mathematical Foundations Part A',
-							items: [
-								{
-									autogenerate: {
-										directory:
-											'quantum-mechanics/module-02-mathematical-foundations-part-a',
-									},
-								},
-							],
-						},
-						{
-							label: 'Module 03 — QC Foundations',
-							items: [
-								{
-									autogenerate: {
-										directory: 'quantum-mechanics/module-03-qc-foundations',
-									},
-								},
-							],
-						},
-						{
-							label: 'Module 04 — QC Foundations Continued',
-							items: [
-								{
-									autogenerate: {
-										directory:
-											'quantum-mechanics/module-04-qc-foundations-continued',
-									},
-								},
-							],
-						},
-						{
-							label: 'Module 05 — Core Algorithms',
-							items: [
-								{
-									autogenerate: {
-										directory: 'quantum-mechanics/module-05-core-algorithms',
-									},
-								},
-							],
-						},
-						{
-							label: 'Module 06 — Gates, Circuits and Algorithms',
-							items: [
-								{
-									autogenerate: {
-										directory:
-											'quantum-mechanics/module-06-gates-circuits-algorithms',
-									},
-								},
-							],
-						},
-						{
-							label: 'Module 07 — Gates, Circuits and Algorithms',
-							items: [
-								{
-									autogenerate: {
-										directory:
-											'quantum-mechanics/module-07-gates-circuits-algorithms',
-									},
-								},
-							],
-						},
-						{
-							label: 'Module 08 — Gates, Circuits and Algorithms',
-							items: [
-								{
-									autogenerate: {
-										directory:
-											'quantum-mechanics/module-08-gates-circuits-algorithms',
-									},
-								},
-							],
-						},
-						{
-							label: 'Supplementary & reference',
-							items: [
-								{
-									autogenerate: {
-										directory: 'quantum-mechanics/supplementary',
-									},
-								},
-							],
-						},
-					],
-				},
-			],
+			sidebar: buildStarlightSidebar(),
 			social: [],
 		}),
 	],

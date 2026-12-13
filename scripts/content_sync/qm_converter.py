@@ -110,12 +110,31 @@ def sanitize_for_mdx(text: str) -> str:
     return strip_learner_pdf_txt(text)
 
 
+def public_url_for_embed_path(public_url_root: str, src_rel: str) -> str:
+    """Map iframe/link paths; avoid /assets/assets/ when root is a shared module assets folder."""
+    clean = "/".join(
+        p for p in Path(src_rel.replace("\\", "/")).parts if p not in ("..", ".", "")
+    )
+    root = public_url_root.rstrip("/")
+    if clean.startswith("assets/") and root.split("/")[-1] == "assets":
+        clean = clean[len("assets/") :]
+    return f"{root}/{clean}"
+
+
+def _assets_href_prefix(public_url_root: str) -> str:
+    """Avoid /assets/assets/ when lessons map to a shared module assets root."""
+    root = public_url_root.rstrip("/")
+    if root.endswith("/assets"):
+        return f"{root}/"
+    return f"{root}/assets/"
+
+
 def rewrite_images(text: str, public_img_prefix: str, public_url_root: str = "") -> str:
-    text = text.replace("](../images/", f"]({public_img_prefix}/")
+    text = text.replace("]](../images/", f"]({public_img_prefix}/")
     text = text.replace("](../../images/", f"]({public_img_prefix}/")
     text = text.replace("](images/", f"]({public_img_prefix}/")
     if public_url_root:
-        text = text.replace("](assets/", f"]({public_url_root}/assets/")
+        text = text.replace("](assets/", f"]({_assets_href_prefix(public_url_root)}")
     return text
 
 
@@ -163,8 +182,7 @@ def convert_qm_lesson_body(
         if embed_url_map and src_rel in embed_url_map:
             page_url = embed_url_map[src_rel]
         else:
-            clean = "/".join(p for p in Path(src_rel).parts if p != "..")
-            page_url = f"{public_url_root}/{clean}"
+            page_url = public_url_for_embed_path(public_url_root, src_rel)
         h = estimate_min_height(Path(page_url).name, title_t)
         if "quiz" in page_url.lower() or "speaker" in page_url.lower():
             h = max(h, 680)

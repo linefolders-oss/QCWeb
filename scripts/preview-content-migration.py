@@ -13,7 +13,7 @@ if str(_SCRIPTS) not in sys.path:
 
 from content_sync.cli_bootstrap import add_source_root_argument, apply_source_root_from_args  # noqa: E402
 from content_sync.config import get_source_config  # noqa: E402
-from content_sync.migration_preview import DiffClass, run_preview  # noqa: E402
+from content_sync.migration_preview import DiffClass, PreviewReportWithAssets, run_preview  # noqa: E402
 
 
 def main() -> int:
@@ -28,6 +28,11 @@ def main() -> int:
         help="Also preview newly discovered lesson candidates (not on website).",
     )
     parser.add_argument(
+        "--include-assets",
+        action="store_true",
+        help="Run asset plan, staging preview, and reference validation.",
+    )
+    parser.add_argument(
         "--keep-temp",
         action="store_true",
         help="Reserved for future use; preview does not write MDX.",
@@ -35,13 +40,20 @@ def main() -> int:
     args = parser.parse_args()
     apply_source_root_from_args(args)
 
-    report = run_preview(
+    preview_result = run_preview(
         source_root=args.source_root,
         chapter=args.chapter,
         module=args.module,
         all_entries=args.all,
         include_new=args.include_new,
+        include_assets=args.include_assets,
     )
+    asset_report = None
+    if isinstance(preview_result, PreviewReportWithAssets):
+        report = preview_result.preview
+        asset_report = preview_result.asset_report
+    else:
+        report = preview_result
 
     config = get_source_config(args.source_root)
     print("=" * 60)
@@ -72,9 +84,21 @@ def main() -> int:
         for issue in report.map_issues:
             print(f"  - {issue}")
 
+    if asset_report is not None:
+        s = asset_report.manifest.summary
+        print()
+        print("Asset preview:")
+        print(f"  planned assets: {len(asset_report.manifest.entries)}")
+        print(f"  identical: {s.identical_assets}  new: {s.new_assets}  diff: {s.prepared_differences}")
+        print(f"  embed refs valid: {s.valid_references}  invalid: {s.invalid_references}")
+        print(f"  publication_ready: {asset_report.publication_ready}")
+
     print("=" * 60)
     _ = args.keep_temp
-    return report.exit_code
+    code = report.exit_code
+    if asset_report is not None and asset_report.exit_code > code:
+        code = asset_report.exit_code
+    return code
 
 
 if __name__ == "__main__":

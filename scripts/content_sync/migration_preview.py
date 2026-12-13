@@ -145,6 +145,24 @@ def _preview_entry(entry: ContentMapEntry, config) -> PreviewResult:
     return PreviewResult(slug, DiffClass.BODY_DIFFERENCE, msg, missing_assets=missing)
 
 
+def _destination_public_root(entry: ContentMapEntry | None, slug: str, profile: str) -> str | None:
+    if entry is not None:
+        dest_assets = (entry.raw.get("destination_assets") or "").replace("\\", "/").strip("/")
+        if dest_assets:
+            return f"/{dest_assets}"
+    if profile == "essence_chapter":
+        ch_slug = slug.split("/")[-1]
+        return f"/basic-mathematics/essence-linear-algebra/{ch_slug}"
+    if profile in ("summation_topic", "products_topic"):
+        return f"/basic-mathematics/{slug.split('/')[-1]}"
+    if "quantum-mechanics/" in slug:
+        parts = slug.split("/")
+        idx = parts.index("quantum-mechanics")
+        rest = "/".join(parts[idx:])
+        return "/" + rest.rsplit("/", 1)[0] if "/" in rest else "/quantum-mechanics"
+    return "/quantum-mechanics/supplementary"
+
+
 def _convert_entry_body(
     entry: ContentMapEntry,
     src: Path,
@@ -155,6 +173,7 @@ def _convert_entry_body(
         entry.conversion_profile,
         src,
         embed_animation_links=bool(entry.raw.get("embed_animation_links", False)),
+        entry=entry,
     )
 
 
@@ -164,17 +183,20 @@ def _convert_source_at_path(
     src: Path,
     *,
     embed_animation_links: bool = False,
+    entry: ContentMapEntry | None = None,
 ) -> tuple[str, list[str]]:
     text = src.read_text(encoding="utf-8")
     missing_assets: list[str] = []
 
     if profile == "essence_chapter":
-        slug = slug.split("/")[-1]
+        ch_slug = slug.split("/")[-1]
+        root = _destination_public_root(entry, slug, profile) or f"/basic-mathematics/essence-linear-algebra/{ch_slug}"
         ctx = EssenceConvertContext(
-            chapter_slug=slug,
-            img_url_prefix=f"/basic-mathematics/essence-linear-algebra/{slug}/images",
-            anim_url_prefix=f"/basic-mathematics/essence-linear-algebra/{slug}/animations",
+            chapter_slug=ch_slug,
+            img_url_prefix=f"{root}/images",
+            anim_url_prefix=f"{root}/animations",
         )
+        slug = ch_slug
         legacy_dir = src.parent.parent
 
         def img_exists(name: str) -> bool:
@@ -191,13 +213,7 @@ def _convert_source_at_path(
         return body, missing_assets
 
     if profile in ("qm_lesson", "qm_supplement", "supplementary_md"):
-        parts = slug.split("/")
-        if "quantum-mechanics/" in slug:
-            idx = parts.index("quantum-mechanics")
-            rest = "/".join(parts[idx:])
-            public_url_root = "/" + rest.rsplit("/", 1)[0] if "/" in rest else "/quantum-mechanics"
-        else:
-            public_url_root = "/quantum-mechanics/supplementary"
+        public_url_root = _destination_public_root(entry, slug, profile) or "/quantum-mechanics"
         body, _ = convert_qm_lesson_body(
             text,
             public_url_root=public_url_root,
@@ -248,6 +264,12 @@ def _preview_manifest_new(entry: ManifestEntry, config, source_root: Path) -> Pr
     )
 
 
+@dataclass
+class PreviewReportWithAssets:
+    preview: PreviewReport
+    asset_report: object | None = None
+
+
 def run_preview(
     *,
     source_root: str | Path | None = None,
@@ -255,7 +277,8 @@ def run_preview(
     module: int | None = None,
     all_entries: bool = False,
     include_new: bool = False,
-) -> PreviewReport:
+    include_assets: bool = False,
+) -> PreviewReport | PreviewReportWithAssets:
     set_migration_source_root(source_root)
     config = get_source_config(source_root)
     content_map = validate_content_map(load_content_map(), config, project_root=_PROJECT)
@@ -292,6 +315,24 @@ def run_preview(
             report.results.append(
                 _preview_manifest_new(me, config, config.source.root)
             )
+
+    if include_assets:
+        from content_sync.asset_preview import run_asset_preview
+
+        asset_report = run_asset_preview(
+            source_root=source_root,
+            module=module,
+            chapter=chapter,
+            all_entries=all_entries,
+            include_new=include_new,
+            stage_in_memory=True,
+        )
+        for ar in report.results:
+            if asset_report.validation:
+                for v in asset_report.validation.results:
+                    if v.lesson_slug == ar.slug and not v.valid:
+                        ar.missing_assets.append(f"ref:{v.reference}")
+        return PreviewReportWithAssets(preview=report, asset_report=asset_report)
 
     return report
 

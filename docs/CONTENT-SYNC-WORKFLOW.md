@@ -1,6 +1,6 @@
-# Content synchronization workflow (Phases 2–4)
+# Content synchronization workflow (Phases 2–7)
 
-This document describes the **authoring source**, centralized configuration, path resolution (Phase 2), Linefolders migration preview / refactored migrators (Phase 3), and **automatic content discovery** (Phase 4). **Incremental sync and production writes are not implemented yet** — published site content is unchanged until a later write-enabled phase.
+This document describes the **authoring source**, centralized configuration, path resolution (Phase 2), Linefolders migration preview / refactored migrators (Phase 3), **automatic content discovery** (Phase 4), **asset synchronization preview** (Phase 5), **incremental synchronization with controlled apply** (Phase 6), and **persistent registration + dynamic navigation** (Phase 7). Default sync behaviour remains **dry-run**; production apply requires explicit authorization.
 
 See also: [CONTENT-SYNCHRONIZATION-ANALYSIS.md](./CONTENT-SYNCHRONIZATION-ANALYSIS.md) (Phase 1).
 
@@ -126,7 +126,10 @@ From the project root:
 ```cmd
 python -m unittest discover -s scripts/content_sync/tests -p "test_*.py" -v
 python scripts/discover-content.py
+python scripts/preview-content-assets.py --all
 python scripts/preview-content-migration.py --all
+python scripts/sync-content.py --init-baseline --dry-run
+python scripts/sync-content.py --dry-run
 ```
 
 Tests use **temporary directories** only; they do not modify Linefolders.
@@ -188,12 +191,94 @@ Full Linefolders validation numbers and examples: [CONTENT-DISCOVERY-REPORT.md](
 1. Create `ClassNotes/NN Your Module Title/` in Linefolders.
 2. Add lesson folders using any supported layout (`notes.md`, `notes/lecture-notes.md`, `Lecture_Notes.md`, module `Notes/…`, etc.).
 3. Run `python scripts/discover-content.py --module NN` and optionally `python scripts/preview-content-migration.py --module NN --include-new`.
-4. Publication to `src/content/docs` and `public/` waits for Phase 5+ (assets) and Phase 6+ (incremental sync) with writes still gated by `write_guard.py`.
+4. Publication to `src/content/docs` and `public/` waits for Phase 6+ (incremental sync) with writes still gated by `write_guard.py`.
+
+## Phase 5 — Asset synchronization preview (implemented, read-only)
+
+Reusable engine under `scripts/content_sync/`:
+
+| Module | Role |
+|--------|------|
+| `asset_discovery.py` | Files under lesson asset dirs + HTML dependency closure |
+| `asset_manifest.py` | Planned copies, comparison status, embed audit |
+| `asset_sync.py` | Build manifest, stage copies, embed audit |
+| `asset_validation.py` | LessonEmbed / image reference checks |
+| `asset_preview.py` | Orchestration |
+| `html_dependencies.py` | Static HTML/CSS/JS reference extraction |
+| `staging.py` | Safe staging roots (never production `docs/` or `public/`) |
+
+Existing `assets.copy_and_patch_html()` / `prepare_html_content()` patch interactive HTML for `/embed/qm-embed-child.js` (idempotent). Production `qm-embed-host.js` / `LessonEmbed.astro` height protocol is unchanged.
+
+### Commands
+
+```cmd
+python scripts/preview-content-assets.py --all
+python scripts/preview-content-assets.py --chapter 1
+python scripts/preview-content-assets.py --module 4
+python scripts/preview-content-assets.py --module 9
+python scripts/preview-content-assets.py --all --json
+python scripts/preview-content-assets.py --chapter 1 --stage-output "C:\Temp\QM-Asset-Preview"
+python scripts/preview-content-migration.py --all --include-assets
+```
+
+| Exit code | Meaning |
+|-----------|---------|
+| 0 | Preview completed; no blocking conflicts |
+| 2 | Destination or global conflicts |
+| 4 | Invalid references, embed protocol issues, or not publication-ready |
+
+Without `--stage-output`, assets copy to a **temporary** staging directory (deleted after the run). Production files are never modified.
+
+`existing_content_map.json` **`destination_assets`** paths are authoritative for published lessons. Global `public/embed/*` helpers are **website-managed** when Linefolders and production differ.
+
+See [CONTENT-ASSET-SYNCHRONIZATION-REPORT.md](./CONTENT-ASSET-SYNCHRONIZATION-REPORT.md) for Linefolders validation totals and known reference gaps.
+
+## Phase 6 — Incremental synchronization (implemented)
+
+| Module | Role |
+|--------|------|
+| `sync_state.py` | Versioned `sync_state.json` |
+| `sync_baseline.py` | Classify 64 lessons; `--init-baseline` |
+| `sync_planner.py` | SHA-256 plan (read-only) |
+| `sync_conflicts.py` | Hash-bound `sync_resolutions.json` |
+| `sync_executor.py` | Apply with journal/backups |
+| `sync_report.py` | Reference fix report |
+| `mdx_compose.py` | Preserve frontmatter on update |
+
+```cmd
+python scripts/sync-content.py
+python scripts/sync-content.py --init-baseline --apply
+python scripts/sync-content.py --all
+python scripts/sync-content.py --module 10 --apply
+python scripts/sync-content.py --report
+```
+
+- Legacy `migrate-*.py` / `QM_MIGRATION_ALLOW_WRITE` **does not** authorize bulk writes.
+- Production apply: `QM_SYNC_ALLOW_PRODUCTION_APPLY=1` + reviewed plan.
+- See [CONTENT-INCREMENTAL-SYNC-REPORT.md](./CONTENT-INCREMENTAL-SYNC-REPORT.md).
+
+## Phase 7 — Registration and dynamic navigation (implemented)
+
+| Artifact | Role |
+|----------|------|
+| `registered_content_map.json` | New lessons after first successful **apply** (historical map unchanged) |
+| `navigation_catalog.json` | Preserved sidebar labels for modules 01–08 |
+| `content_registry.py` | Register / rollback with sync executor |
+| `build-starlight-sidebar.ts` | Sidebar from **published** `src/content/docs` only |
+
+```cmd
+python scripts/sync-content.py --navigation-report
+```
+
+After a reviewed `sync-content.py … --apply`, commit `registered_content_map.json` when appropriate. Rebuild the site; new modules appear in the sidebar without editing `astro.config.mjs`.
+
+Details: [CONTENT-NAVIGATION-REGISTRATION-REPORT.md](./CONTENT-NAVIGATION-REGISTRATION-REPORT.md).
 
 ## Known limitations (deferred to later phases)
 
 - No automatic incremental sync or hash-based publication (Phase 6)
-- No generalized asset synchronization (Phase 5)
+- Supabase catalogue sync (`npm run sync:catalog`) — Phase 8
+- No npm watch / unified npm sync command — Phase 9
 - No watch mode
 - Preview does not merge existing frontmatter / manual site components
 - Many Linefolders sources differ from Obsidian-era published bodies (expected; see preview report)

@@ -32,8 +32,18 @@ def patch_html_embed_script(text: str) -> str:
     return text
 
 
+def prepare_html_content(text: str) -> str:
+    """Patch HTML for production embed helpers (idempotent)."""
+    return patch_html_embed_script(text)
+
+
 def copy_and_patch_html(src: Path, dest: Path) -> None:
     text = src.read_text(encoding="utf-8")
-    text = patch_html_embed_script(text)
+    text = prepare_html_content(text)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(text, encoding="utf-8")
+
+
+def prepared_html_bytes(src: Path) -> bytes:
+    text = prepare_html_content(src.read_text(encoding="utf-8"))
+    return text.encode("utf-8")
