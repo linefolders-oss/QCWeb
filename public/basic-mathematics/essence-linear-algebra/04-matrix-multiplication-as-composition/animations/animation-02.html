@@ -46,7 +46,7 @@ const arrow=(v,color,label)=>{let ex=p(...v),radius=Math.atan2(ex[1]-oy,ex[0]-ox
 arrow(endpoint,'#8750a2','v');arrow(i,'#2167b2','i');arrow(j,'#dc7722','j');
 g.fillStyle='#213a52';g.beginPath();g.arc(ox,oy,2.9,0,2*Math.PI);g.fill();
 }
-function loop(now){if(playing&&now-advAt>2200){if(current===stages-1){playing=false;q('#play').textContent='▶ Play again'}else toStage(current+1)}
+function loop() {const now = performance.now();if(playing&&now-advAt>2200){if(current===stages-1){playing=false;q('#play').textContent='▶ Play again'}else toStage(current+1)}
 const t=started===-Infinity?1:Math.min(1,(now-started)/800);
 ui.forEach(o=>{const MA=o.lane.stages[previous],MB=o.lane.stages[current],MM=mix(MA,MB,ease(t));draw(o.canvas,MM,vec);o.pts.textContent='At step '+current+': i → '+fmt(mul(MB,[1,0]))+'   |   j → '+fmt(mul(MB,[0,1]))+'   |   v → '+fmt(mul(MB,vec))});requestAnimationFrame(loop)}
 q('#play').onclick=()=>{if(current===stages-1){previous=0;current=0;started=-Infinity;updateLabels()}playing=true;advAt=performance.now();q('#play').textContent='▶ Playing'};

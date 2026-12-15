@@ -174,7 +174,7 @@ function goTo(target){
   stop();
   const startT=performance.now(), duration=1000;
   const from=currentProgress;
-  function step(now){
+  function step() {const now = performance.now();
     const u=Math.min((now-startT)/duration,1);
     const eased=1-Math.pow(1-u,3);
     const t=from+(target-from)*eased;
@@ -189,7 +189,7 @@ function animateTo(){
   currentProgress=0;
   render(0);
   const start=performance.now(),duration=2600;
-  function step(now){
+  function step() {const now = performance.now();
     const u=Math.min((now-start)/duration,1);
     const eased=1-Math.pow(1-u,3);
     currentProgress=eased;

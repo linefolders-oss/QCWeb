@@ -356,7 +356,7 @@ function animateNext(done) {
   const target = step + 1;
   const duration = reducedMotion ? 0 : 1800;
 
-  function tick(now) {
+  function tick() {const now = performance.now();
     const t = duration ? Math.min(1, (now - start) / duration) : 1;
     const eased = t * t * (3 - 2 * t);
 

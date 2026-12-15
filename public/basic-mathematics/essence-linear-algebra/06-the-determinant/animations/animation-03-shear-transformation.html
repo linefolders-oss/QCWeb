@@ -239,7 +239,7 @@ function playShearAnimation() {
   const duration = 2200;
   const start = performance.now();
 
-  function step(now) {
+  function step() {const now = performance.now();
     const t = Math.min((now - start) / duration, 1);
     slider.value = t;
     draw(t);

@@ -49,8 +49,13 @@
 .sl-markdown-content .katex-display {
 	margin: 1.75rem 0;
 	overflow-x: auto;
-	overflow-y: hidden;
-	padding: 0.25rem 0;
+	/* Do not clip vertically: KaTeX \\boxed{} draws borders with negative vlist offsets. */
+	padding: 0.6rem 0.35rem 0.45rem;
+}
+
+.sl-markdown-content .katex-display > .katex {
+	overflow: visible;
+	padding: 0.12em 0.08em;
 }
 
 .sl-markdown-content p + .katex-display,

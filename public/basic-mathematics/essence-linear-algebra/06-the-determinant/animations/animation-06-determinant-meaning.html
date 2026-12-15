@@ -191,7 +191,7 @@ function choose(index) {
   render(0);
   const start = performance.now();
   const duration = 900;
-  function frame(now) {
+  function frame() {const now = performance.now();
     const t = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - t, 3);
     render(eased);
