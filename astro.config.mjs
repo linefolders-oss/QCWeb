@@ -5,7 +5,12 @@ import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildStarlightSidebar } from './src/lib/navigation/build-starlight-sidebar.ts';
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+const katexRoot = path.join(projectRoot, 'node_modules/katex');
 
 // https://astro.build/config
 export default defineConfig({
@@ -23,8 +28,13 @@ export default defineConfig({
 		rehypePlugins: [rehypeKatex],
 	},
 	vite: {
+		resolve: {
+			alias: {
+				katex: katexRoot,
+			},
+		},
 		ssr: {
-			noExternal: ['katex'],
+			noExternal: ['katex', 'rehype-katex'],
 		},
 	},
 	integrations: [

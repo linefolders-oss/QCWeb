@@ -58,6 +58,23 @@
 	padding: 0.12em 0.08em;
 }
 
+/*
+ * SSR uses KaTeX from rehype-katex; site CSS is katex@0.19 (.katex-stretchy).
+ * KaTeX 0.16 emitted `.stretchy` for \\boxed{} borders — without width:100% the
+ * fbox collapses to ~2px (vertical line). Mirror 0.16 stretchy layout rules.
+ */
+.katex .stretchy {
+	width: 100%;
+	display: block;
+	position: relative;
+	overflow: hidden;
+}
+
+.katex .stretchy::before,
+.katex .stretchy::after {
+	content: '';
+}
+
 .sl-markdown-content p + .katex-display,
 .sl-markdown-content .katex-display + p {
 	margin-top: 1.25rem;

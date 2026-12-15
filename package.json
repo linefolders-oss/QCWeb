@@ -15,6 +15,7 @@
     "sync:learning": "node scripts/npm/sync-learning.mjs",
     "sync:catalog": "tsx scripts/sync-learning-catalog.ts",
     "test:browser": "playwright test",
+    "postinstall": "node scripts/dedupe-katex.mjs",
     "audit:lessons": "python scripts/audit/lesson_ownership_audit.py",
     "audit:dependencies": "python scripts/audit/dependency_audit.py",
     "content-sync": "py -3 scripts/launcher/content_sync_menu.py"
@@ -35,5 +36,13 @@
     "@playwright/test": "^1.57.0",
     "tsx": "^4.21.0",
     "vitest": "^4.0.15"
+  },
+  "overrides": {
+    "rehype-katex": {
+      "katex": "$katex"
+    },
+    "micromark-extension-math": {
+      "katex": "$katex"
+    }
   }
 }

@@ -16,30 +16,17 @@ test.describe('Core algorithms part A (production checks)', () => {
 			.filter({ hasText: /λ=\s*\+i/ })
 			.first();
 		await expect(display).toBeVisible({ timeout: 30_000 });
-		const box = await display.boundingBox();
-		expect(box).not.toBeNull();
-		expect(box!.width).toBeGreaterThan(40);
-		expect(box!.height).toBeGreaterThan(20);
-		const boxed = display.locator('.stretchy.fbox, .fbox').first();
-		const border = await boxed.evaluate((el) => {
-			const s = getComputedStyle(el as HTMLElement);
-			return {
-				borderTopWidth: s.borderTopWidth,
-				borderTopStyle: s.borderTopStyle,
-				overflowParent: (() => {
-					let node = el.parentElement;
-					while (node) {
-						const cs = getComputedStyle(node);
-						if (cs.overflowY === 'hidden' || cs.overflow === 'hidden') {
-							return node.className;
-						}
-						node = node.parentElement;
-					}
-					return '';
-				})(),
-			};
+		const fbox = await display.evaluate((el) => {
+			const box = el.querySelector(
+				'.katex-stretchy.fbox, .stretchy.fbox',
+			) as HTMLElement | null;
+			const r = box?.getBoundingClientRect();
+			const s = box ? getComputedStyle(box) : null;
+			return { w: r?.width ?? 0, h: r?.height ?? 0, border: s?.borderTopStyle ?? 'none' };
 		});
-		expect(border.borderTopStyle).not.toBe('none');
+		expect(fbox.w).toBeGreaterThan(48);
+		expect(fbox.h).toBeGreaterThan(12);
+		expect(fbox.border).not.toBe('none');
 	});
 
 	test('matrix A embed canvas draws pixels', async ({ page }) => {
