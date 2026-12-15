@@ -662,7 +662,8 @@
       }
     }
 
-    function advance(now) {
+    function advance() {
+      const now = performance.now();
       state.t = Math.max(0, Math.min(1, (now - state.startTime) / duration));
       state.frame = state.t < 1 ? requestAnimationFrame(advance) : null;
       readout();
@@ -711,6 +712,9 @@
     updateSelection();
     readout();
     new ResizeObserver(drawPlane).observe(plane);
+    window.addEventListener("qm-embed-layout", () => {
+      drawPlane();
+    });
   </script>
 <script src="/embed/qm-embed-child.js" defer></script>
 </body>

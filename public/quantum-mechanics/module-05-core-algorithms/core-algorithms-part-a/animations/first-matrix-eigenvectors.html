@@ -592,7 +592,9 @@
       render();
     }
 
-    function animate(now) {
+  /* Use performance.now() — rAF timestamps can disagree with performance.now() in nested iframes. */
+    function animate() {
+      const now = performance.now();
       state.progress = Math.max(0, Math.min(1, (now - state.start) / duration));
       state.frame = state.progress < 1 ? requestAnimationFrame(animate) : null;
       render();
@@ -631,6 +633,10 @@
     updateCalculation();
     render();
     new ResizeObserver(draw).observe(canvas);
+
+    window.addEventListener("qm-embed-layout", () => {
+      draw();
+    });
   </script>
 <script src="/embed/qm-embed-child.js" defer></script>
 </body>

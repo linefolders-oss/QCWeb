@@ -1,6 +1,10 @@
 /**
  * Workspace embed child: layout height of [data-qm-embed-root] → parent postMessage.
  * Standalone: inactive unless ?embed=1 or running inside an iframe.
+ *
+ * Canvas demos: if you set animation start with performance.now(), advance the
+ * timeline with performance.now() inside the rAF loop — not the rAF timestamp
+ * (it can disagree with performance.now() when the doc runs in a lesson iframe).
  */
 (function () {
   "use strict";
@@ -82,6 +86,12 @@
         return;
       }
       lastSent = height;
+
+      if (typeof window.dispatchEvent === "function") {
+        try {
+          window.dispatchEvent(new CustomEvent("qm-embed-layout"));
+        } catch (ignore) {}
+      }
 
       try {
         var frame = window.frameElement;

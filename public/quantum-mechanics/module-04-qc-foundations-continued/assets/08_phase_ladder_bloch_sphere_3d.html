@@ -228,7 +228,7 @@ play.addEventListener('click',()=>{
   const initial = angle >= target ? 0 : angle;
   const start = performance.now();
   play.textContent = 'Pause rotation';
-  function tick(now) {
+  function tick() {const now = performance.now();
     setAngle(Math.min(target,initial + (now-start)*target/2500));
     if (angle < target) frame = requestAnimationFrame(tick);
     else stop();
